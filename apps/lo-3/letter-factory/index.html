@@ -33,9 +33,17 @@ h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.07em;line-height:1.04;marg
 .factory-stage{min-width:0;position:relative;border:4px solid #3a5a66;border-radius:48% 48% 26px 26px;background:linear-gradient(#6eb9d4,#c6e8de 65%,#f9d895 65%,#e7aa6c);box-shadow:7px 8px #453b3540,inset 0 0 0 7px #fff6d798;overflow:hidden}
 .factory-stage svg{display:block;width:100%;max-height:72vh}
 .asset-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.factory-stage>.asset-fill{object-fit:cover}
+.factory-stage>.asset-fill{object-fit:contain}
+.factory-stage:has(>[data-image="factory-post-machine"]:not([hidden])){background:radial-gradient(ellipse at 55% 66%,#f9e8b9e8 14%,#e1f0e1b8 52%,#d5eadcaa 74%,#9ec9c7a8);border-radius:40% 40% 26px 26px}
+.factory-stage:has(>[data-image="factory-post-machine"]:not([hidden]))>svg{visibility:hidden}
+.factory-stage>[data-image="factory-post-machine"]{inset:5% 22% 0 10%;width:68%;height:95%}
+.factory-stage>[data-image="postal-mailbox"]{inset:auto auto 6% 2%;width:24%;height:44%}
+.intro-copy{background:linear-gradient(110deg,#fff4d8f5,#fff4d8e8);border:3px solid #926744;border-radius:28px;box-shadow:6px 7px #643e3454;padding:clamp(16px,2.7vw,90px)}
+main:has(.backdrop:not([hidden]))::after{background:linear-gradient(105deg,#fff3d1b0,#fff4d160 50%,#f6e6b57a)}
+.reading h2,.ending h2,.ending>p{background:#fff1d6ed;border-radius:16px;padding-inline:.24em;width:fit-content;max-width:100%}
 .foreman{position:absolute;bottom:5%;right:5%;width:26%;aspect-ratio:1;background:#fff5db;border:3px dashed #36728c;border-radius:50%;display:grid;place-items:center;font-size:clamp(13px,1.1vw,32px);font-weight:850;text-align:center}
-.foreman:has(img:not([hidden])){background:none;border-color:transparent}
+.foreman:has(img:not([hidden])){background:none;border-color:transparent;width:36%;right:1%;bottom:3%}
+.foreman:has(img:not([hidden])) span{visibility:hidden}
 .gear{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
 .smoke{animation:float 4s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -61,7 +69,9 @@ h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.07em;line-height:1.04;marg
 .belt .stamp-card:disabled{opacity:.58}
 .protect{position:relative;display:grid;place-content:center;justify-items:center;gap:5px;background:linear-gradient(#c2e6b1,#85bd8c);border-color:#234b41;font-size:clamp(15px,1.03vw,36px);padding:2px;isolation:isolate}
 .protect svg{width:1.8em;height:1.8em}
-.protect img{opacity:.48;z-index:-1}
+.protect img{position:static;width:100%;height:clamp(37px,5.5vw,142px)}
+.protect:has(img:not([hidden])) svg{display:none}
+.protect:has(img:not([hidden])){grid-template-rows:auto auto;gap:0}
 .reaction{display:inline-block;align-self:stretch;position:relative;width:2em;flex:none;margin-right:.35em}
 .reaction:has(img[hidden]){display:none}
 .feedback{min-height:2.7em;display:flex;align-items:center;padding:.32em .6em;font-size:clamp(16px,1.28vw,44px);font-weight:800}
@@ -86,7 +96,13 @@ h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.07em;line-height:1.04;marg
 .envelope{width:58%;aspect-ratio:1.7;background:linear-gradient(151deg,transparent 49%,#bf9a62 50% 51%,transparent 52%),linear-gradient(209deg,transparent 49%,#bf9a62 50% 51%,transparent 52%),linear-gradient(#fff2c6,#f5d8a3);border:8px solid transparent;border-image:var(--mail) 8;box-shadow:0 10px #6948314a;display:grid;place-items:center;border-radius:6px;animation:fold .8s both;position:relative}
 .envelope strong,.award{border:4px double #8a372c;border-radius:50%;background:#fff1c9;color:#843325;padding:.55em;transform:rotate(-9deg);font-size:clamp(18px,2vw,66px);text-align:center}
 .flight{position:absolute;width:55%;height:54%;left:22%;top:13%;animation:fly 1s .75s both}
-.flight img{object-position:left center}
+.envelope:has(>img:not([hidden])){background:none;border-color:transparent;border-image:none;box-shadow:none}
+.envelope>[data-image]{inset:-9% 0 0;width:100%;height:118%}
+.envelope strong{position:relative;z-index:1;align-self:end;margin-bottom:-.2em;font-size:clamp(18px,1.45vw,52px)}
+.flight [data-image="porong-postbag"]{inset:0 auto 0 0;width:66%}
+.flight [data-image="postal-airplane"]{inset:auto 0 0 auto;width:54%;height:56%}
+.flight:has([data-image="postal-airplane"]:not([hidden])) svg{display:none}
+.award-art{width:2.15em;height:1.1em;object-fit:contain;display:block;margin:0 auto}
 .flight svg{position:absolute;right:0;bottom:0;width:50%;fill:#fff6cd;stroke:#425d72;stroke-width:2}
 .particle:nth-child(3n){clip-path:polygon(50% 100%,0 43%,0 20%,20% 0,40% 0,50% 14%,60% 0,80% 0,100% 20%,100% 43%)}
 .particle:nth-child(3n + 1){clip-path:polygon(0 30%,100% 0,74% 100%,54% 62%,34% 80%,36% 49%)}
@@ -103,6 +119,7 @@ h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.07em;line-height:1.04;marg
 .awards{display:flex;justify-content:center;gap:12px;margin:.32em 0}
 .award:last-child{color:#234d8e;border-color:currentColor;transform:rotate(7deg)}
 .turn{margin:0 0 8px;padding:.33em .7em;background:#fff3ce;border-radius:12px;font-size:clamp(17px,1.4vw,46px);font-weight:850}
+.reading h2,.ending h2,.ending>p{margin-inline:auto}
 .rotate{display:none;padding:8px;background:#ffefb7;text-align:center;font-weight:850}
 dialog{width:min(760px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:3px solid var(--ink);border-radius:22px;background:var(--cream);padding:18px;box-shadow:0 8px #2f2a26;touch-action:auto;user-select:text}
 dialog::backdrop{background:#273747a6}
@@ -121,7 +138,7 @@ dialog footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 @media(max-width:1450px) and (orientation:landscape){.scene{padding-block:12px}}
 @media(max-width:1150px) and (orientation:landscape){header{padding:5px 10px;gap:5px}header nav{gap:5px}header nav button{padding-inline:8px}.scene{padding:10px}.play .feedback{min-height:2.5em}.machine{padding:7px;gap:5px}.belt{gap:4px}}
 @media(min-width:2500px){.play .slot{min-height:8.05vh}.play .stamp-card{min-height:15vh}.play .postcard{padding:24px}.play .slots{gap:12px}}
-@media(max-height:850px){.ending h2{font-size:clamp(29px,3.15vw,52px)}.ending .award{padding:.35em}.ending .letters{margin-block:6px}.ending p{margin:.35em 0}}
+@media(max-height:850px){.ending h2{font-size:clamp(29px,3.15vw,52px)}.ending .award{padding:.35em}.ending .letters{margin-block:6px}.ending p{margin-block:.35em}}
 @media(orientation:portrait){.rotate{display:block}.intro{grid-template-columns:1fr;gap:10px}.intro-copy{padding:12px}.factory-stage{max-width:650px;width:100%;margin:auto}.play,.reading,.ending{touch-action:pan-y}.letters{grid-template-columns:1fr}.play .stamp-card{font-size:clamp(15px,2.35vw,18px)}}
 @media(max-width:620px) and (orientation:portrait){.teams{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition:none!important}}
@@ -209,7 +226,11 @@ function save() {
   catch { return false; }
 }
 // Add approved WebP basenames here once the files are installed in assets/.
-const installedArt = new Set([]);
+const installedArt = new Set([
+  "factory-background", "factory-post-machine", "factory-protection-box", "factory-porong-hat",
+  "porong-default", "porong-happy", "porong-curious", "porong-surprised", "porong-cheer", "porong-postbag",
+  "postal-envelope", "postal-airplane", "postal-mailbox", "postal-stamp-heart"
+]);
 const imageCache = new Map();
 function art(name, className = "asset-fill") {
   return '<img class="' + className + '" alt="" data-image="' + name + '" hidden>';
@@ -223,7 +244,7 @@ function mountArt(element) {
         const probe = new Image();
         probe.onload = () => resolve(probe.src);
         probe.onerror = () => resolve(null);
-        probe.src = "assets/" + name + ".webp";
+        probe.src = "./assets/" + name + ".webp";
       }));
     }
     imageCache.get(name).then(src => {
@@ -315,7 +336,7 @@ function clearPointers() {
 function intro() {
   clearPointers();
   phase = "intro";
-  main.innerHTML = art("factory-background","backdrop") + '<section class="scene intro"><div class="intro-copy"><span class="eyebrow">포롱의 세계 우체국</span><h1>편지 조립 공장</h1><p>편지 조각을 차례대로 모아 소개 편지를 완성해요.</p><button class="major" data-action="start">공장 가동!</button></div><div class="factory-stage">' + factory() + art("factory-post-machine") + '<div class="foreman"><span>포롱 공장장</span>' + art("factory-porong-hat") + '</div></div></section>';
+  main.innerHTML = art("factory-background","backdrop") + '<section class="scene intro"><div class="intro-copy"><span class="eyebrow">포롱의 세계 우체국</span><h1>편지 조립 공장</h1><p>편지 조각을 차례대로 모아 소개 편지를 완성해요.</p><button class="major" data-action="start">공장 가동!</button></div><div class="factory-stage">' + factory() + art("factory-post-machine") + art("postal-mailbox") + '<div class="foreman"><span>포롱 공장장</span>' + art("factory-porong-hat") + '</div></div></section>';
   mountArt(main);
 }
 function teamState() {
@@ -461,7 +482,7 @@ function dispatch(index) {
   const panel = teamElement(index).querySelector(".dispatch");
   state.launchUntil = machineTime + 2000;
   panel.hidden = false;
-  panel.innerHTML = '<div class="envelope">' + art("postal-envelope") + '<strong>편지 완성!</strong></div><div class="flight">' + art("factory-porong-hat") + plane + art("postal-airplane") + '</div>';
+  panel.innerHTML = '<div class="envelope">' + art("postal-envelope") + '<strong>편지 완성!</strong></div><div class="flight">' + art("porong-postbag") + plane + art("postal-airplane") + '</div>';
   for (let number = 0; number < 40; number++) {
     const fleck = document.createElement("i");
     fleck.className = "particle";
@@ -501,7 +522,7 @@ function highlightLine() {
 function ending() {
   phase = "ending";
   main.innerHTML = art("factory-background","backdrop") + '<section class="scene ending"><h2>읽을 친구를 생각하며 나를 자세히 소개해요</h2><div class="awards">' +
-    teams.map(name => '<strong class="award">' + name + '<br>멋진 응원 소인</strong>').join("") +
+    teams.map(name => '<strong class="award">' + name + '<br>멋진 응원 소인' + art('postal-stamp-heart', 'award-art') + '</strong>').join("") +
     '</div><div class="letters">' + states.map(postcard).join("") + '</div><p>이제 활동지 ③-4에 나만의 소개 편지를 써요.</p><button class="major" data-action="start">한 판 더</button> <button class="major" data-action="home">처음으로</button></section>';
   mountArt(main);
 }

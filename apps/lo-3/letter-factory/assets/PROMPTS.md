@@ -1,16 +1,59 @@
-# 편지 조립 공장 이미지 제작 지시문
+# 이미지 제작 프롬프트
 
-최종 그림은 따뜻하고 밝은 레트로 우표 그림책의 판화풍으로 제작합니다. 부드러운 종이 결, 따뜻한 면색, 약간 어긋난 색판을 사용합니다. 글자, 국기, 실제 소인 및 로고를 그리지 않습니다. 한 장씩 300KB 이하의 WebP로 내보내고, 소품은 알파 채널을 유지합니다.
+포롱의 세계 우체국 · OpenAI 이미지 생성 도구
 
-| 파일 | 제작 지시문 |
-| --- | --- |
-| factory-background.webp | 가로 16:9. 하늘빛 둥근 창과 굵은 파이프, 전구 줄, 큼직한 톱니가 있는 밝은 우편 공장 작업장. 편지와 버튼이 올라올 중앙 두 작업 구역은 대비가 약하도록 그립니다. |
-| factory-post-machine.webp | 두 굴뚝, 하트 연기, 둥근 창, 세 톱니와 우체통을 갖춘 장난감 편지 공장. 위쪽에 구름, 아래쪽에 따뜻한 노을빛. 투명 배경. |
-| factory-protection-box.webp | 부드러운 초록색 둥근 보호 상자, 금빛 자물쇠와 연두 방패 무늬. 위에서 살짝 내려다본 구도. 투명 배경. |
-| factory-porong-hat.webp | 공통 포롱 원본과 같은 하늘빛 몸, 흰 배, 노란 부리, 동그란 검은 눈, 분홍 볼, 빨간 우편 가방. 노란 작업모를 쓰고 짧은 날개를 펼친 공장장. 투명 배경. |
-| postal-envelope.webp | 글자 없이 빨강·파랑 항공 우편 테두리가 있는 크림색 봉투. 투명 배경. |
-| postal-airplane.webp | 부드러운 크림색 종이비행기, 붉고 푸른 인쇄 면을 작게 사용. 투명 배경. |
-| porong-default.webp, porong-happy.webp, porong-curious.webp, porong-surprised.webp, porong-cheer.webp | 동일한 공통 포롱 원본에서 표정만 기본·기쁨·호기심·놀람·응원으로 바꿉니다. 공장용 표정 컷은 같은 노란 작업모와 구도를 유지합니다. 투명 배경. |
-| postal-mailbox.webp, postal-stamp-heart.webp | 붉은 우체통과 하트가 찍힌 초록 우표를 각각 분리 제작합니다. 투명 배경. |
+## porong-default.webp
 
-최종 이미지 파일을 받으면 이 폴더에 넣고, index.html의 `installedArt` 목록에 확장자를 뺀 파일명을 추가합니다. 파일을 넣기 전에는 공장 구조용 임시 그림과 이름표가 보입니다.
+Standalone transparent game sprite for Korean grade-two picturebook Porong's World Post Office. Porong, an original tiny plump sky-blue migratory baby bird, round powder-blue head and body, white oval belly, tiny golden yellow beak, round dark ink eyes, pink cheeks, very short wings, small red postal satchel worn crossbody, no other clothing. Friendly neutral smile, 3/4 front view, both feet visible. Warm vintage children's picture-book risograph, bold clean paper shapes, subtle fine colored ink grain, gentle shading, cream highlights, crisp silhouette. One single full-body sprite centered with 10% transparent margin. No stage, text, symbols, logos or shadow. This is the canonical character model.
+
+## porong-happy.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong as reference, eyes happily closed and beak open in a big delighted smile.
+
+## porong-curious.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong, tilts head noticeably to one side, one wing lifted in a questioning gesture.
+
+## porong-surprised.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong, eyes wide, tiny round open beak, both wing tips raised.
+
+## porong-cheer.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong, happily jumps with wings spread up and out, both feet visible.
+
+## porong-postbag.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong holding the open flap of its red crossbody satchel, a blank cream envelope peeking out.
+
+## postal-envelope.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Cream airmail envelope with alternating red and blue edge and coral wax heart seal, three-quarter view.
+
+## postal-airplane.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Folded cream paper airplane with small red and sky blue edges, pointing upper right.
+
+## postal-mailbox.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Round-topped teal vintage freestanding postal collection box, with yellow slot and envelope symbol, no lettering.
+
+## postal-stamp-heart.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Circular coral postal cancellation mark with an open heart in its center and three gently wavy lines to the right, transparent between all strokes.
+
+## factory-background.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. Landscape 16:9 composition, full bleed. 16:9 cozy toy letter factory interior with warm mail sorting cubbies, pale teal walls, looping overhead pipes and patches of cream and coral paper, open central work space. Leave separate machine and conveyor out.
+
+## factory-post-machine.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Entire isolated toy postmark machine, turquoise rounded body, red lever and golden gears, wide paper slot and blank envelope in slot, front three-quarter view.
+
+## factory-protection-box.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Isolated child-friendly lidded purple and teal privacy chest with a large simple gold shield and keyhole, front three-quarter view.
+
+## factory-porong-hat.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong as reference, wear tiny teal factory work cap and keep original red satchel, wings on sides, full body.
