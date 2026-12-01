@@ -37,7 +37,8 @@ main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap)
 .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .heading p{color:var(--ink)}
 .home{position:relative;isolation:isolate;display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:var(--gap);flex:1;min-height:550px;padding:clamp(25px,5vw,145px);border:3px solid #fffdf3;border-radius:clamp(24px,3vw,70px);overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(174deg,#dff5ed 0%,#bbebe4 52%,#f8deb1 53%,#ffeaca 100%)}
-.home:before,.beach:before,.postcard:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scene,none) center/contain no-repeat;pointer-events:none}
+.home:before,.beach:before,.postcard:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scene,none) center/cover no-repeat;pointer-events:none}
+.postcard:before{background-position:center bottom}
 .home-copy{background:#fff9efed;border:3px solid white;border-radius:35px;padding:clamp(22px,3vw,80px);box-shadow:var(--shadow);z-index:1}
 .home h1{font-size:clamp(42px,5vw,150px);color:var(--ink);text-wrap:balance}
 .home p{font-size:clamp(24px,2.4vw,66px);margin:.35em 0 .7em}
@@ -61,6 +62,7 @@ main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap)
 .beach{isolation:isolate;position:relative;display:grid;grid-template-rows:1fr auto minmax(120px,1fr);flex:1;min-height:450px;border-radius:32px;border:3px solid white;box-shadow:var(--shadow);overflow:hidden;background:linear-gradient(180deg,#c6f0e9 0%,#8fd3d6 28%,#2fa4a9 59%,#fdf5dc 63%,#f5dbac 67%,#ffe8c3 100%);padding:var(--gap)}
 .sea-lines,.wave{position:absolute;pointer-events:none;left:-7%;width:114%;z-index:-1}
 .sea-lines{top:46%;height:19%;border-radius:48% 40% 42% 35%;border-bottom:clamp(8px,1.5vw,38px) solid #fffcf1;background:#2fa4a9a6;box-shadow:0 -12px 0 #92dde3ad,inset 0 -9px 0 #8fd3d6}
+.beach[data-illustrated] .sea-lines{display:none}
 .wave{z-index:3;top:5%;height:63%;border-radius:20% 17% 47% 49%;border-bottom:14px solid #fffef6;background:#50bbc6e8;box-shadow:0 10px 0 #b3e8e4;transform:translateY(-135%)}
 .wave.roll{animation:wave .76s ease-in-out}
 @keyframes wave{45%,59%{transform:translateY(27%) rotate(-2deg)}}
@@ -122,7 +124,7 @@ body.duel-mode{overscroll-behavior:none;touch-action:none}
 .lane .bin .placeholder{font-size:clamp(16px,2vw,49px)}
 .duel-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:8px;min-height:210px}
 .duel-items .item{padding:5px 2px;border-radius:16px;font-size:clamp(14px,1.2vw,33px);overflow-wrap:anywhere}
-.duel-items .art{width:clamp(27px,4.7vw,110px);height:clamp(27px,4.7vw,110px)}
+.duel-items .art{width:clamp(27px,5.6vw,130px);height:clamp(27px,5.6vw,130px)}
 .duel-items .placeholder{font-size:clamp(23px,3.4vw,84px)}
 .sorted-slot{border:2px dashed #34706535;border-radius:16px;display:grid;place-items:center;min-height:56px;color:#216a5d;background:#fff9ed6e}
 .stamp{display:inline-block;transform:rotate(-5deg);border:3px double #9a511f;color:#8b4118;background:#ffefce;border-radius:12px;padding:3px .5em;animation:stamp .33s ease-out}
@@ -148,6 +150,8 @@ input[type="checkbox"]{min-height:0;width:1.25em;height:1.25em;vertical-align:mi
   .top{flex-wrap:wrap}.tools{width:100%;justify-content:flex-end}
   .home{grid-template-columns:1fr;align-content:center;padding:22px}.home-art{grid-row:1}.home .art{width:min(58vw,440px)}
   .duel-items{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);min-height:340px}
+  .duel-items .art{width:clamp(27px,8vw,72px);height:clamp(27px,8vw,72px)}
+  .lane .bin .art{width:clamp(25px,5vw,55px);height:clamp(25px,5vw,55px)}
 }
 @media(max-height:850px){
   .promises{gap:clamp(9px,1.15vw,15px)}
@@ -227,7 +231,14 @@ const friends = [
 const duelIds = ["01", "02", "03", "04", "07", "08", "11", "09"];
 
 // Add delivered filenames here. Unlisted illustrations use the local fallback without a network request.
-const installedArtwork = new Set([]);
+const installedArtwork = new Set([
+  "bg-home.webp", "bg-beach.webp", "bg-postcard.webp",
+  "toto-happy.webp", "toto-surprised.webp", "toto-thinking.webp", "toto-cheer.webp", "toto-worried.webp", "toto-celebrate.webp",
+  "friend-fish.webp", "friend-seagull.webp", "friend-whale.webp", "basket-gift.webp", "bag-trash.webp", "reward-star.webp", "reward-shell.webp",
+  "item-01.webp", "item-02.webp", "item-03.webp", "item-04.webp", "item-05.webp", "item-06.webp",
+  "item-07.webp", "item-08.webp", "item-09.webp", "item-10.webp", "item-11.webp", "item-12.webp",
+  "promise-01.webp", "promise-02.webp", "promise-03.webp", "promise-04.webp", "promise-05.webp", "promise-06.webp"
+]);
 const artworkKeys = [
   "bg-home", "bg-beach", "bg-postcard", "toto-happy", "toto-surprised", "toto-thinking",
   "toto-cheer", "toto-worried", "toto-celebrate", "friend-fish", "friend-seagull",
@@ -260,7 +271,7 @@ game.addEventListener("error", event => {
   }
 }, true);
 function scene(key) {
-  return artwork[key] ? ' style="--scene:url(assets/' + artwork[key] + ')"' : "";
+  return artwork[key] ? ' data-illustrated style="--scene:url(assets/' + artwork[key] + ')"' : "";
 }
 function readConfig() {
   const fallback = { items: originalItems, promises: originalPromises, showNews: true };
