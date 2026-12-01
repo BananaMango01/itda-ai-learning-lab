@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9ef">
+<link rel="icon" href="data:,">
+<title>파도가 두고 간 것 | 잇:다 AI 러닝랩</title>
+<style>
+:root{
+  --paper:#fff9ef;--ink:#1b6e7d;--deep:#15505c;--sea:#2fa4a9;--sky:#8fd3d6;
+  --coral:#f28c6b;--sand:#f5dbac;--line:#a4ced0;--shadow:0 6px 0 #22667429,0 13px 22px #264f5019;
+  --gap:clamp(12px,1.5vw,36px);--text:clamp(17px,1.45vw,38px);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--deep);background:var(--paper) radial-gradient(#bc92781f 1px,transparent 1px) 0 0/7px 7px;font:700 var(--text)/1.4 system-ui,"Malgun Gothic",sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{border:2px solid #236f7545;min-height:56px;border-radius:22px;padding:.37em .84em;background:#fffcf3;box-shadow:var(--shadow);cursor:pointer;transition:transform .16s,background .16s;touch-action:manipulation}
+button:hover{background:#fff}
+button:active{transform:translateY(3px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #8d430c;outline-offset:3px}
+button:disabled{cursor:default;opacity:.6}
+.primary{background:#19747e;color:white;border-color:#175e66}
+.primary:hover{background:#21626e}
+.coral{background:#ffd0bb;border-color:#c8775c}
+.cool{background:#d8f1eb}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,3.25vw,88px);line-height:1.12;letter-spacing:-.045em}
+h2{font-size:clamp(23px,2vw,55px);line-height:1.22;letter-spacing:-.03em}
+img{display:block;max-width:100%;object-fit:contain}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gap);background:#e5f4ef;border-bottom:3px solid #abd6d2;font-size:clamp(15px,1.14vw,28px);z-index:2}
+.brand{color:var(--ink);white-space:nowrap;margin-left:auto}
+.tools,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.tools button{box-shadow:0 3px 0 #22667422;border-radius:16px}
+main{flex:1;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap);min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.heading p{color:var(--ink)}
+.home{position:relative;isolation:isolate;display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:var(--gap);flex:1;min-height:550px;padding:clamp(25px,5vw,145px);border:3px solid #fffdf3;border-radius:clamp(24px,3vw,70px);overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(174deg,#dff5ed 0%,#bbebe4 52%,#f8deb1 53%,#ffeaca 100%)}
+.home:before,.beach:before,.postcard:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--scene,none) center/contain no-repeat;pointer-events:none}
+.home-copy{background:#fff9efed;border:3px solid white;border-radius:35px;padding:clamp(22px,3vw,80px);box-shadow:var(--shadow);z-index:1}
+.home h1{font-size:clamp(42px,5vw,150px);color:var(--ink);text-wrap:balance}
+.home p{font-size:clamp(24px,2.4vw,66px);margin:.35em 0 .7em}
+.home .actions button{flex:1;min-width:max-content;min-height:64px}
+.home-art{display:grid;place-items:center;min-width:0}
+.home .art{width:min(100%,clamp(440px,37vw,1420px));height:auto;aspect-ratio:1.15}
+.art{display:grid;place-items:center;position:relative;min-width:0;flex-shrink:0}
+.art img{position:absolute;width:100%;height:100%;filter:drop-shadow(0 5px 3px #1e57532b)}
+.placeholder{display:grid;place-items:center;width:87%;height:86%;font-size:clamp(35px,5.6vw,156px);line-height:1;color:#287672;border-radius:50% 46% 48% 44%;background:radial-gradient(ellipse at 38% 30%,#fbfff3 5%,#cbe8b0 75%);border:3px solid #fff9ef;box-shadow:0 7px 0 #86ad7e,0 15px 19px #17656a27}
+.home .placeholder{font-size:clamp(120px,16vw,440px)}
+.character-fallback{position:relative;isolation:isolate;transform:rotate(-7deg)}
+.character-fallback:before,.character-fallback:after{content:"";position:absolute}
+.character-fallback.turtle:before{width:62%;height:48%;left:12%;top:28%;border-radius:53% 45% 43% 44%;background:radial-gradient(ellipse at 48% 36%,#e0edb0 0 32%,#a2c485 34% 40%,#c3dc9c 42% 61%,#5b8e70 63%);box-shadow:0 .055em 0 #467f70,inset 0 3px 0 #edf4c1}
+.character-fallback.turtle:after{width:28%;height:32%;right:10%;top:20%;border-radius:46% 54% 50% 46%;background:radial-gradient(circle at 66% 35%,#284a43 0 8%,transparent 10%),radial-gradient(circle at 73% 64%,#edb19a 0 9%,transparent 10%),#91c29e;box-shadow:0 .025em 0 #5f937d}
+.character-fallback.turtle i{position:absolute;inset:37% 20% 21% 18%;z-index:-1;background:#79ad8a;border-radius:50%;transform:rotate(24deg);box-shadow:0 .075em 0 #6c9878}
+.character-fallback.fish:before,.character-fallback.whale:before{width:64%;height:52%;right:10%;top:22%;border-radius:57% 48% 49% 45%;background:radial-gradient(circle at 74% 37%,#284a43 0 6%,transparent 8%),linear-gradient(150deg,#a0d9d9,#52aab1);box-shadow:0 .055em 0 #36868c}
+.character-fallback.fish:after,.character-fallback.whale:after{width:35%;height:53%;left:8%;top:27%;background:#62b4b3;clip-path:polygon(0 0,100% 50%,0 100%,13% 50%);z-index:-1}
+.character-fallback.whale:before{height:47%;top:35%;background:radial-gradient(circle at 74% 36%,#274b54 0 6%,transparent 8%),linear-gradient(#92c6d5 68%,#d9edf0 70%);box-shadow:0 .055em 0 #548ca3}
+.character-fallback.bird:before{width:76%;height:33%;left:12%;top:38%;background:#fffaf2;clip-path:polygon(0 0,33% 18%,50% 44%,68% 14%,100% 0,70% 47%,50% 83%,28% 49%);filter:drop-shadow(0 4px 2px #517f82)}
+.teacher{position:absolute;bottom:16px;right:16px;z-index:2;min-width:56px;user-select:none}
+.beach{isolation:isolate;position:relative;display:grid;grid-template-rows:1fr auto minmax(120px,1fr);flex:1;min-height:450px;border-radius:32px;border:3px solid white;box-shadow:var(--shadow);overflow:hidden;background:linear-gradient(180deg,#c6f0e9 0%,#8fd3d6 28%,#2fa4a9 59%,#fdf5dc 63%,#f5dbac 67%,#ffe8c3 100%);padding:var(--gap)}
+.sea-lines,.wave{position:absolute;pointer-events:none;left:-7%;width:114%;z-index:-1}
+.sea-lines{top:46%;height:19%;border-radius:48% 40% 42% 35%;border-bottom:clamp(8px,1.5vw,38px) solid #fffcf1;background:#2fa4a9a6;box-shadow:0 -12px 0 #92dde3ad,inset 0 -9px 0 #8fd3d6}
+.wave{z-index:3;top:5%;height:63%;border-radius:20% 17% 47% 49%;border-bottom:14px solid #fffef6;background:#50bbc6e8;box-shadow:0 10px 0 #b3e8e4;transform:translateY(-135%)}
+.wave.roll{animation:wave .76s ease-in-out}
+@keyframes wave{45%,59%{transform:translateY(27%) rotate(-2deg)}}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.bin{position:relative;display:flex;align-items:center;justify-content:center;gap:.4em;background:#dbf5ec;border:3px solid #399599;min-width:0;text-align:center;text-wrap:balance}
+.bin[data-kind="trash"]{background:#ffe2d2;border-color:#cc8167}
+.bin .art{width:clamp(42px,6vw,164px);height:clamp(39px,6vw,150px)}
+.bin .placeholder{background:#bde5d5;box-shadow:0 4px 0 #47938b44;font-size:clamp(28px,4vw,103px)}
+.bin[data-kind="trash"] .placeholder{color:#854329;background:#f5b398}
+.bin small{display:block;line-height:1.1;color:#42585b}
+.bin.hit{animation:bounce .38s ease}
+@keyframes bounce{35%{transform:translateY(-10px) rotate(-2deg)}70%{transform:translateY(2px) rotate(2deg)}}
+.wave-controls{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;z-index:1}
+.status{background:#fffaf0;border:2px solid #d5b68a;border-radius:22px;padding:.32em .7em;min-height:1.6em;text-align:center}
+.wave-feedback{display:flex;align-items:center;gap:.45em;max-width:100%}
+.wave-feedback .art{width:clamp(31px,3.8vw,90px);height:clamp(31px,3.8vw,90px)}
+.wave-feedback .placeholder{font-size:1em}
+.collected{display:inline-flex;align-items:center;gap:.35em;animation:stamp .24s ease}
+.collected .art{width:2em;height:2em}
+.sand-items{align-self:center;display:flex;justify-content:center;align-items:center;gap:var(--gap);min-width:0}
+.item{position:relative;display:grid;justify-items:center;align-content:center;gap:.18em;min-width:0;text-align:center;background:#fff9eb;border-color:#d5b68a;line-height:1.17;touch-action:none;user-select:none;-webkit-user-select:none}
+.sand-items .item{width:clamp(110px,16vw,420px);min-height:clamp(100px,13vw,340px);transform:rotate(-2deg)}
+.sand-items .item:nth-child(even){transform:rotate(2deg)}
+.item .art{width:clamp(53px,7vw,190px);height:clamp(48px,6vw,160px)}
+.item .placeholder{background:#f3ead0;box-shadow:0 4px 0 #ae875859}
+.item[aria-pressed="true"]{background:#ffedb8;outline:3px dashed #a4632b;outline-offset:2px}
+.item.dragging{opacity:.42}
+.drag-ghost{position:fixed;z-index:12;pointer-events:none;display:flex;align-items:center;gap:8px;background:#fff9ef;border:3px solid #b29155;border-radius:20px;padding:8px 16px;box-shadow:var(--shadow);transform:translate(-50%,-50%)}
+.drag-ghost .art{width:55px;height:55px}
+.finish,.friends,.promises,.postcard{flex:1;display:grid;gap:var(--gap);align-content:center}
+.finish .bins{align-items:stretch}
+.result-bin{border:3px solid #66aaa5;background:#e3f4e9;border-radius:28px;padding:var(--gap);box-shadow:var(--shadow)}
+.result-bin.trash{background:#ffe2d2;border-color:#cf866e}
+.result-bin ul{margin:.5em 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.result-bin li{border-radius:16px;background:#fffcf3;padding:.28em .52em}
+.label{display:inline-block;background:#fff1b5;border:1px solid #a16d1c;color:#643e03;padding:.06em .36em;border-radius:8px;font-size:.72em;white-space:nowrap}
+.friend-speech{display:flex;align-items:center;gap:var(--gap);border:3px solid #aad1cd;border-radius:30px;background:#fffcf4;padding:.55em 1em;min-height:100px}
+.friend-speech .art{width:clamp(65px,12vw,320px);height:clamp(65px,12vw,290px)}
+.friend-cards,.promise-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.friend-cards button,.promise-cards button{display:grid;justify-items:center;align-content:center;gap:.35em;min-width:0;border:3px solid #a6ccca}
+.friend-cards button[aria-pressed="true"]{background:#d5eee5;border-color:#478f8c}
+.friend-cards .art{width:100%;height:clamp(70px,12vw,290px)}
+.friend-cards .placeholder,.promise-cards .placeholder{width:auto;max-width:85%;aspect-ratio:1.4}
+.promise-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.promise-cards button{background:#fffdf4;border-color:#e1bd93}
+.promise-cards button:nth-child(even){background:#eaf6ed;border-color:#a8c9b4}
+.promise-cards .art{width:100%;height:clamp(60px,10vw,255px)}
+.votes{display:flex;align-items:center;justify-content:center;gap:6px;min-height:1.6em;border-radius:999px;background:#f9e4c0;padding:2px .6em;font-variant-numeric:tabular-nums}
+.shell-pile{display:inline-flex;align-items:center}
+.shell-pile .art+.art{margin-left:-.35em}
+.votes .art,.star .art{width:1.15em;height:1.15em}
+.votes .placeholder,.star .placeholder{border:0;background:none;box-shadow:none;font-size:1em;width:100%;height:100%}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);flex:1;touch-action:none;user-select:none;-webkit-user-select:none}
+body.duel-mode{overscroll-behavior:none;touch-action:none}
+.lane{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;min-width:0;border:3px solid #90c6bd;border-radius:28px;padding:clamp(10px,1.4vw,35px);background:linear-gradient(160deg,#c9eee4,#fdf2d8 68%);box-shadow:var(--shadow)}
+.lane:nth-child(2){background:linear-gradient(160deg,#ffe1cc,#fff3e0 68%);border-color:#e4a58e}
+.lane .bin{touch-action:none;padding:.25em;box-shadow:0 3px 0 #22667429;font-size:.83em}
+.lane .bin .art{width:clamp(25px,3vw,70px);height:clamp(24px,3vw,70px)}
+.lane .bin .placeholder{font-size:clamp(16px,2vw,49px)}
+.duel-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,1fr);gap:8px;min-height:210px}
+.duel-items .item{padding:5px 2px;border-radius:16px;font-size:clamp(14px,1.2vw,33px);overflow-wrap:anywhere}
+.duel-items .art{width:clamp(27px,4.7vw,110px);height:clamp(27px,4.7vw,110px)}
+.duel-items .placeholder{font-size:clamp(23px,3.4vw,84px)}
+.sorted-slot{border:2px dashed #34706535;border-radius:16px;display:grid;place-items:center;min-height:56px;color:#216a5d;background:#fff9ed6e}
+.stamp{display:inline-block;transform:rotate(-5deg);border:3px double #9a511f;color:#8b4118;background:#ffefce;border-radius:12px;padding:3px .5em;animation:stamp .33s ease-out}
+@keyframes stamp{from{opacity:0;transform:scale(1.35) rotate(-9deg)}}
+.star{display:inline-flex;gap:.08em;align-items:center;color:#8b4d05}
+.stars{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.postcard{isolation:isolate;position:relative;width:min(100%,1800px);margin:0 auto;padding:clamp(22px,4vw,115px);border:clamp(5px,1vw,18px) double #489c9d;border-radius:30px;grid-template-columns:minmax(0,1fr) minmax(100px,30%);align-items:center;background:linear-gradient(160deg,#fffcf1,#fff3dc 58%,#d4f1e8);box-shadow:var(--shadow);animation:open-postcard .4s ease;overflow-wrap:anywhere}
+@keyframes open-postcard{from{opacity:0;transform:scale(.96)}}
+.postcard .art{width:100%;height:auto;aspect-ratio:1}
+.postcard ul{margin:.35em 0;padding-left:1.2em}
+.postcard h2{font-size:clamp(24px,3vw,84px)}
+dialog{width:min(90vw,880px);max-height:88dvh;border:4px solid #8bc8c4;border-radius:28px;background:var(--paper);color:var(--deep);padding:var(--gap);box-shadow:0 12px 60px #173d4970}
+dialog::backdrop{background:#153d4b86}
+dialog form{display:grid;gap:14px}
+dialog fieldset{border:2px solid var(--line);border-radius:16px;min-width:0}
+dialog label{display:block}
+.settings-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:8px}
+input,select{min-height:56px;border:2px solid #8db9b6;border-radius:12px;background:white;padding:.25em .45em;max-width:100%;min-width:0}
+input[type="checkbox"]{min-height:0;width:1.25em;height:1.25em;vertical-align:middle;accent-color:var(--sea)}
+.settings-promises input{width:100%;margin-bottom:6px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-aspect-ratio:1/1){
+  .top{flex-wrap:wrap}.tools{width:100%;justify-content:flex-end}
+  .home{grid-template-columns:1fr;align-content:center;padding:22px}.home-art{grid-row:1}.home .art{width:min(58vw,440px)}
+  .duel-items{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);min-height:340px}
+}
+@media(max-height:850px){
+  .promises{gap:clamp(9px,1.15vw,15px)}
+  .promise-cards .art{height:clamp(60px,12vh,130px)}
+  .promise-cards .votes .art{height:1.15em}
+}
+@media(max-width:580px){
+  .top .brand{margin:0}.tools{justify-content:flex-start}
+  .home{min-height:420px}.home .actions button{min-width:0}
+  .friend-cards,.promise-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sand-items{gap:6px}.sand-items .item{width:30vw;max-width:100%;padding:4px}
+  .bin{flex-direction:column}.duel{gap:6px}.lane{padding:6px}.lane .bins{gap:4px}
+  .settings-item{grid-template-columns:1fr auto}.settings-item input[type="text"]{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  body{display:block;background:white;color:#15505c}
+  body *{visibility:hidden}
+  body.print-ready .postcard,body.print-ready .postcard *{visibility:visible}
+  body.print-ready .postcard{position:absolute;left:0;top:0;width:100%;height:178mm;margin:0;box-shadow:none;break-inside:avoid;padding:13mm;animation:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .postcard h2{font-size:28pt}.postcard li{font-size:15pt;overflow-wrap:anywhere}
+  .top,.no-print,dialog{display:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span>우리 반 목소리로 다시 쓰는 바다 그림책</span><strong class="brand">잇:다 AI 러닝랩</strong>
+  <div class="tools">
+    <button id="fullscreen" type="button">전체 화면</button><button id="home" type="button">처음으로</button><button id="sound" type="button">소리 끄기</button>
+  </div>
+</header>
+<main id="game"></main>
+<div id="announce" class="visually-hidden" aria-live="polite"></div>
+<dialog id="news" aria-labelledby="news-title">
+  <form method="dialog">
+    <h2 id="news-title">부산항 소식</h2>
+    <p>부산항 바닷속에서도 버려진 타이어를 건져 냈어요.</p>
+    <button class="primary" value="ok">계속하기</button>
+  </form>
+</dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form id="settings-form">
+    <h2 id="settings-title">선생님 설정</h2>
+    <fieldset><legend>물건 (최대 16개)</legend><div id="settings-items"></div><button type="button" id="add-item">물건 더하기</button></fieldset>
+    <fieldset class="settings-promises"><legend>약속 카드</legend><div id="settings-promises"></div></fieldset>
+    <label><input type="checkbox" name="news"> 부산항 소식 카드 보기</label>
+    <div class="actions"><button class="primary">저장하기</button><button type="button" id="close-settings">닫기</button></div>
+  </form>
+</dialog>
+<script>
+"use strict";
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const game = $("#game");
+const news = $("#news");
+const settings = $("#settings");
+const form = $("#settings-form");
+const storageKey = "itda-wave-left-behind-v1";
+const kinds = { gift: "바다의 선물", trash: "사람이 버린 것" };
+const originalItems = [
+  ["조개껍데기", "◉"], ["불가사리", "✶"], ["소라 껍데기", "◔"], ["미역", "❧"],
+  ["조약돌", "⬭"], ["게 껍데기", "♧"], ["페트병", "♙"], ["비닐봉지", "▱"],
+  ["플라스틱 컵", "▽"], ["빨대", "╱"], ["타이어", "◯"], ["과자 봉지", "▥"]
+].map(([name, symbol], index) => ({
+  id: String(index + 1).padStart(2, "0"), name, symbol,
+  kind: index < 6 ? "gift" : "trash", plastic: index >= 6 && index !== 10
+}));
+const originalPromises = ["물병 들고 다니기", "장바구니 쓰기", "그릇 챙겨 가기(용기 내!)", "빨대 안 쓰기", "쓰레기는 쓰레기통에", "풍선 날리지 않기"];
+const friends = [
+  { name: "토토", art: "toto-happy", symbol: "🐢", request: "비닐은 먹이가 아니에요." },
+  { name: "물고기", art: "friend-fish", symbol: "🐟", request: "빨대가 코에 걸리면 아파요." },
+  { name: "갈매기", art: "friend-seagull", symbol: "◡", request: "바닷가 쓰레기는 쓰레기통에 넣어 주세요." },
+  { name: "고래", art: "friend-whale", symbol: "🐋", request: "물병을 들고 다니면 페트병이 줄어요." }
+];
+const duelIds = ["01", "02", "03", "04", "07", "08", "11", "09"];
+
+// Add delivered filenames here. Unlisted illustrations use the local fallback without a network request.
+const installedArtwork = new Set([]);
+const artworkKeys = [
+  "bg-home", "bg-beach", "bg-postcard", "toto-happy", "toto-surprised", "toto-thinking",
+  "toto-cheer", "toto-worried", "toto-celebrate", "friend-fish", "friend-seagull",
+  "friend-whale", "reward-star", "reward-shell", "basket-gift", "bag-trash",
+  ...originalItems.map(item => "item-" + item.id), ...originalPromises.map((_, index) => "promise-0" + (index + 1))
+];
+const artwork = Object.fromEntries(artworkKeys.map(key => [
+  key, ["webp", "png"].map(ext => key + "." + ext).find(file => installedArtwork.has(file))
+]));
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+function art(key, symbol) {
+  const character = key.startsWith("toto-") ? "turtle"
+    : { "friend-fish": "fish", "friend-seagull": "bird", "friend-whale": "whale" }[key];
+  const fallback = character
+    ? '<span class="placeholder character-fallback ' + character + '"><i></i></span>'
+    : '<span class="placeholder">' + escapeHTML(symbol) + '</span>';
+  return '<span class="art" aria-hidden="true">' + (artwork[key]
+    ? '<img src="assets/' + artwork[key] + '" alt="">' + fallback.replace('<span ', '<span hidden ')
+    : fallback) + '</span>';
+}
+game.addEventListener("error", event => {
+  if (event.target instanceof HTMLImageElement) {
+    event.target.hidden = true;
+    event.target.nextElementSibling.hidden = false;
+  }
+}, true);
+function scene(key) {
+  return artwork[key] ? ' style="--scene:url(assets/' + artwork[key] + ')"' : "";
+}
+function readConfig() {
+  const fallback = { items: originalItems, promises: originalPromises, showNews: true };
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    if (!stored || !Array.isArray(stored.items) || !Array.isArray(stored.promises)) return fallback;
+    const items = Array.from({ length: Math.min(16, Math.max(12, stored.items.length)) }, (_, index) => {
+      const base = originalItems[index] || { id: String(index + 1), symbol: "✦", kind: "gift" };
+      const value = stored.items[index];
+      if (!value || typeof value.name !== "string" || !value.name.trim()) return base;
+      const kind = value.kind === "trash" ? "trash" : "gift";
+      return { ...base, name: value.name.trim().slice(0, 28), kind, plastic: kind === "trash" && value.plastic === true };
+    });
+    return {
+      items,
+      promises: originalPromises.map((name, index) => typeof stored.promises[index] === "string"
+        && stored.promises[index].trim() ? stored.promises[index].trim().slice(0, 55) : name),
+      showNews: stored.showNews !== false
+    };
+  } catch { return fallback; }
+}
+let config = readConfig();
+let view = "home";
+let solo;
+let lanes;
+let votes;
+let selectedFriend = 0;
+let muted = false;
+let audio;
+let waveTimer;
+let holdTimer;
+const pointers = new Map();
+const focusAfter = { home: "start-solo", solo: "wave", friends: "friend-0", duel: "duel-heading", promises: "promise-0", postcard: "postcard-heading", result: "see-friends", duelResult: "duel-result-heading" };
+
+function play(name) {
+  if (muted) return;
+  const melody = {
+    click: [510], good: [520, 780], wrong: [360, 270], stamp: [440, 590, 740], postcard: [490, 620, 740, 980]
+  };
+  try {
+    if (!audio) audio = new AudioContext();
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+    const now = audio.currentTime;
+    if (name === "wave") {
+      const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * .55), audio.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let index = 0; index < samples.length; index++) samples[index] = Math.random() * 2 - 1;
+      const source = audio.createBufferSource();
+      const filter = audio.createBiquadFilter();
+      const volume = audio.createGain();
+      source.buffer = buffer;
+      filter.type = "lowpass";
+      filter.frequency.value = 650;
+      volume.gain.setValueAtTime(.001, now);
+      volume.gain.exponentialRampToValueAtTime(.16, now + .21);
+      volume.gain.exponentialRampToValueAtTime(.001, now + .54);
+      source.connect(filter).connect(volume).connect(audio.destination);
+      source.start(now);
+      return;
+    }
+    melody[name].forEach((frequency, index) => {
+      const start = now + index * .09;
+      const tone = audio.createOscillator();
+      const volume = audio.createGain();
+      tone.type = "sine";
+      tone.frequency.value = frequency;
+      volume.gain.setValueAtTime(.001, start);
+      volume.gain.exponentialRampToValueAtTime(.11, start + .02);
+      volume.gain.exponentialRampToValueAtTime(.001, start + .15);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(start);
+      tone.stop(start + .16);
+    });
+  } catch { /* The activity still works without audio. */ }
+}
+function shuffle(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swap]] = [result[swap], result[index]];
+  }
+  return result;
+}
+function newLane(order) {
+  return { order, sorted: new Set(), tried: new Set(), stars: 0, selected: null, lastKind: "", message: "" };
+}
+function clearPointers() {
+  for (const [id, pointer] of pointers) {
+    pointer.ghost?.remove();
+    if (game.hasPointerCapture(id)) game.releasePointerCapture(id);
+  }
+  pointers.clear();
+}
+function show(next) {
+  clearTimeout(waveTimer);
+  clearTimeout(holdTimer);
+  clearPointers();
+  if (next === "solo") {
+    solo = { ...newLane([]), queue: shuffle(config.items.map(item => item.id)), rolling: false, newsSeen: false, pendingNews: false, feedback: "", collected: null };
+  }
+  if (next === "duel") {
+    const left = shuffle(duelIds);
+    const right = shuffle(duelIds);
+    if (left.every((id, index) => id === right[index])) right.push(right.shift());
+    lanes = [newLane(left), newLane(right)];
+  }
+  if (next === "promises" && view !== "postcard") votes = originalPromises.map(() => 0);
+  if (next === "friends") selectedFriend = 0;
+  view = next;
+  render();
+  document.getElementById(focusAfter[next])?.focus({ preventScroll: true });
+}
+function home() {
+  return '<section class="home"' + scene("bg-home") + '><div class="home-copy"><h1>파도가 두고 간 것</h1><p>모두 선물일까?</p><div class="actions">' +
+    '<button id="start-solo" class="primary" data-go="solo">함께 나누기</button><button class="coral" data-go="duel">두 사람 대결</button><button class="cool" data-go="promises">우리 반 약속</button></div></div>' +
+    '<div class="home-art">' + art("toto-happy", "🐢") + '</div><button class="teacher" type="button" aria-label="선생님 설정, 2초 길게 누르기" title="선생님 설정 · 2초 길게 누르기">⚙</button></section>';
+}
+function star(count) {
+  return '<span class="star" aria-label="별 ' + count + '개">' + art("reward-star", "★") + '<span aria-hidden="true">' + count + '</span></span>';
+}
+function bins(lane, state) {
+  return '<div class="bins">' + Object.entries(kinds).map(([kind, name]) => {
+    const count = [...state.sorted].filter(id => getItem(id).kind === kind).length;
+    return '<button class="bin' + (state.lastKind === kind ? ' hit' : '') + '" data-lane="' + lane + '" data-kind="' + kind + '">' +
+      art(kind === "gift" ? "basket-gift" : "bag-trash", kind === "gift" ? "▤" : "▧") +
+      '<span>' + name + '<small>' + count + '개</small></span></button>';
+  }).join("") + '</div>';
+}
+function getItem(id) {
+  return config.items.find(item => item.id === id);
+}
+function itemButton(id, lane, state) {
+  const item = getItem(id);
+  const dragging = [...pointers.values()].some(pointer => pointer.lane === lane && pointer.id === id && pointer.moved);
+  return '<button class="item' + (dragging ? ' dragging' : '') + '" data-id="' + id + '" data-lane="' + lane +
+    '" aria-pressed="' + (state.selected === id) + '">' + art("item-" + id, item.symbol) + '<span>' + escapeHTML(item.name) + '</span></button>';
+}
+function soloScreen() {
+  const visible = solo.order.filter(id => !solo.sorted.has(id));
+  const disabled = solo.rolling || visible.length || !solo.queue.length;
+  const item = solo.collected;
+  const feedback = item?.plastic
+    ? '<span class="collected">' + art("item-" + item.id, item.symbol) + escapeHTML(item.name) + ' <span class="label">플라스틱</span></span>'
+    : solo.feedback || (visible.length ? '물건을 골라 옮겨요.' : '파도를 불러요.');
+  return '<div class="heading"><h1>함께 나누기</h1><p>' + star(solo.stars) + ' · ' + solo.sorted.size + ' / ' + config.items.length + '</p></div>' +
+    '<section class="beach"' + scene("bg-beach") + '><div class="sea-lines"></div><div class="wave' + (solo.rolling ? ' roll' : '') + '"></div>' +
+    bins("solo", solo) + '<div class="wave-controls"><button id="wave" class="primary"' + (disabled ? ' disabled' : '') + '>파도야, 와라!</button>' +
+    (solo.rolling ? '' : '<div class="status wave-feedback">' +
+      (solo.feedback.startsWith("토토:") ? art("toto-thinking", "🐢") : '') + feedback + '</div>') +
+    '</div><div class="sand-items">' + visible.map(id => itemButton(id, "solo", solo)).join("") + '</div></section>';
+}
+function result() {
+  return '<section class="finish"><h1>다 나누었어요!</h1><p>바다에는 바다의 선물과 사람이 버린 것이 함께 밀려와요.</p>' +
+    '<div class="bins">' + Object.entries(kinds).map(([kind, name]) =>
+      '<section class="result-bin ' + kind + '"><h2>' + name + '</h2><ul>' +
+      config.items.filter(item => item.kind === kind).map(item => '<li>' + escapeHTML(item.name) +
+        (item.plastic ? ' <span class="label">플라스틱</span>' : '') + '</li>').join("") + '</ul></section>'
+    ).join("") + '</div><div class="friend-speech">' + art("toto-worried", "🐢") + '<h2>사람이 버린 것을 줄여 줄래?</h2></div>' +
+    '<div class="actions"><button id="see-friends" class="primary" data-go="friends">바다 친구의 부탁 듣기</button><button data-go="solo">다시 하기</button></div></section>';
+}
+function friendsScreen() {
+  const friend = friends[selectedFriend];
+  return '<section class="friends"><h1>바다 친구의 부탁</h1><p>짝과 함께 따라 말해요.</p><div class="friend-cards">' +
+    friends.map((entry, index) => '<button id="friend-' + index + '" data-friend="' + index + '" aria-pressed="' + (index === selectedFriend) + '">' +
+      art(entry.art, entry.symbol) + '<span>' + entry.name + '</span></button>').join("") +
+    '</div><div class="friend-speech" aria-live="polite">' + art(friend.art, friend.symbol) + '<div><p>' + friend.name + '</p><h2>' + friend.request + '</h2></div></div>' +
+    '<div class="actions"><button data-go="result">결과로</button><button data-go="solo">다시 하기</button></div></section>';
+}
+function duelScreen() {
+  return '<div class="heading"><h1 id="duel-heading" tabindex="-1">두 사람 대결</h1><p>각자 자기 쪽 물건을 옮겨요.</p></div><section class="duel">' +
+    lanes.map(duelLane).join("") + '</section>';
+}
+function duelLane(lane, index) {
+  const done = lane.sorted.size === duelIds.length;
+  return '<section class="lane" id="lane-' + index + '"><h2>' + (index === 0 ? '왼쪽' : '오른쪽') + ' · ' + lane.sorted.size +
+    ' / 8</h2>' + bins(String(index), lane) + '<div class="duel-items">' + lane.order.map(id => lane.sorted.has(id)
+      ? '<div class="sorted-slot" aria-label="' + escapeHTML(getItem(id).name) + ' 분류 완료">✓</div>'
+      : itemButton(id, String(index), lane)).join("") +
+    '</div><p class="status">' + (done ? '<span class="stamp">다 했어요!</span>' : lane.message || '&nbsp;') + '</p></section>';
+}
+function duelResult() {
+  return '<section class="finish"><h1 id="duel-result-heading" tabindex="-1">두 사람 모두 바다 지킴이!</h1><div class="stars">' +
+    lanes.map((lane, index) => '<div class="result-bin"><h2>' + (index === 0 ? '왼쪽' : '오른쪽') + '</h2><p class="stamp">다 했어요!</p><p>' +
+      star(lane.stars) + ' / 8</p></div>').join("") + '</div><div class="friend-speech">' + art("toto-celebrate", "🐢") +
+    '<p>한 번에 맞힌 물건마다 별 하나를 얻었어요.</p></div><div class="actions"><button class="primary" data-go="promises">우리 반 약속</button><button data-go="duel">다시 하기</button></div></section>';
+}
+function promiseScreen() {
+  const symbols = ["♙", "▧", "◒", "╱", "▥", "◯"];
+  return '<section class="promises"><h1>우리 반 약속</h1><p>지키고 싶은 약속에 조개를 올려요.</p><div class="promise-cards">' +
+    config.promises.map((name, index) => '<button id="promise-' + index + '" data-vote="' + index + '">' +
+      art("promise-0" + (index + 1), symbols[index]) + '<span>' + escapeHTML(name) + '</span><span class="votes">' +
+      '<span class="shell-pile" aria-hidden="true">' + art("reward-shell", "◉").repeat(Math.min(4, Math.max(1, votes[index]))) +
+      '</span><span aria-label="조개 ' + votes[index] + '개">' + votes[index] + '</span></span></button>').join("") +
+    '</div><div class="actions"><button id="choose" class="primary"' + (votes.some(Boolean) ? '' : ' disabled') + '>약속 정하기</button><button id="reset-votes">처음부터</button></div></section>';
+}
+function postcard() {
+  const top = Math.max(...votes);
+  const winners = config.promises.filter((_, index) => votes[index] === top);
+  const sentence = winners.length === 1
+    ? '<h2 id="postcard-heading" tabindex="-1">우리 반은 바다를 위해<br>‘' + escapeHTML(winners[0]) + '’ 약속을 지키겠습니다.</h2>'
+    : '<h2 id="postcard-heading" tabindex="-1">우리 반은 바다를 위해<br>아래 약속을 함께 지키겠습니다.</h2><ul>' +
+      winners.map(name => '<li>' + escapeHTML(name) + '</li>').join("") + '</ul>';
+  return '<article class="postcard"' + scene("bg-postcard") + '><div>' + sentence + '</div>' + art("toto-celebrate", "🐢") +
+    '</article><p class="no-print">활동지 ③-10에 나의 약속을 그림과 한 문장으로 나타내요.</p>' +
+    '<div class="actions no-print"><button id="print" class="primary">인쇄하기</button><button data-go="promises">약속 고르기로</button></div>';
+}
+const screens = { home, solo: soloScreen, result, friends: friendsScreen, duel: duelScreen, duelResult, promises: promiseScreen, postcard };
+
+function render() {
+  document.body.classList.toggle("duel-mode", view === "duel");
+  document.body.classList.toggle("print-ready", view === "postcard");
+  game.innerHTML = screens[view]();
+}
+function announce(message) {
+  $("#announce").textContent = message;
+}
+function callWave() {
+  if (solo.rolling || solo.order.some(id => !solo.sorted.has(id)) || !solo.queue.length) return;
+  solo.rolling = true;
+  solo.feedback = "";
+  solo.collected = null;
+  solo.lastKind = "";
+  play("wave");
+  render();
+  waveTimer = setTimeout(() => {
+    const remaining = solo.queue.length;
+    const count = remaining === 3 || remaining >= 5 ? 3 : 2;
+    solo.order = solo.queue.splice(0, count);
+    solo.rolling = false;
+    render();
+    $(".sand-items .item")?.focus({ preventScroll: true });
+    announce("모래사장에 물건 " + solo.order.length + "개가 나타났어요.");
+  }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 30 : 730);
+}
+function stateFor(lane) {
+  if (view === "solo" && lane === "solo") return solo;
+  if (view === "duel" && (lane === "0" || lane === "1")) return lanes[Number(lane)];
+  return null;
+}
+function renderLane(lane) {
+  if (lane === "solo") render();
+  else $("#lane-" + lane).outerHTML = duelLane(lanes[Number(lane)], Number(lane));
+}
+function completeSoloDrop() {
+  const finished = solo.sorted.size === config.items.length;
+  const batchDone = solo.order.every(id => solo.sorted.has(id));
+  if (solo.pendingNews) {
+    solo.pendingNews = false;
+    news.showModal();
+    news.addEventListener("close", () => {
+      if (view !== "solo") return;
+      if (finished) show("result");
+      else if (batchDone) $("#wave")?.focus({ preventScroll: true });
+      else $(".sand-items .item")?.focus({ preventScroll: true });
+    }, { once: true });
+  } else if (finished) {
+    show("result");
+  } else if (batchDone) {
+    $("#wave")?.focus({ preventScroll: true });
+  }
+}
+function drop(lane, id, kind, keyboard = false) {
+  const state = stateFor(lane);
+  const item = getItem(id);
+  if (!state || !item || state.sorted.has(id) || !state.order.includes(id)) return;
+  if (state.selected === id) state.selected = null;
+  const correct = item.kind === kind;
+  state.lastKind = correct ? kind : "";
+  if (!correct) {
+    state.tried.add(id);
+    state.message = "다시 볼까?";
+    if (lane === "solo") {
+      solo.collected = null;
+      solo.feedback = '토토: 다시 볼까? 누가 만들었을까? 바다일까, 사람일까?';
+    }
+    play("wrong");
+    announce(lane === "solo" ? solo.feedback : state.message);
+  } else {
+    state.sorted.add(id);
+    if (lane === "solo" || !state.tried.has(id)) state.stars++;
+    const done = lane !== "solo" && state.sorted.size === duelIds.length;
+    play(done ? "stamp" : "good");
+    state.message = "";
+    if (lane === "solo") {
+      solo.collected = item;
+      solo.feedback = "별을 얻었어요!";
+      if (id === "11" && kind === "trash" && config.showNews && !solo.newsSeen) {
+        solo.newsSeen = true;
+        solo.pendingNews = true;
+      }
+    }
+    announce(done ? "다 했어요!" : item.name + (lane === "solo" && item.plastic ? ", 플라스틱" : "") + ", " + kinds[kind]);
+  }
+  renderLane(lane);
+  if (lane === "solo" && correct) completeSoloDrop();
+  if (lane !== "solo" && lanes.every(entry => entry.sorted.size === duelIds.length)) show("duelResult");
+  if (keyboard && view === (lane === "solo" ? "solo" : "duel") && !news.open) {
+    const target = !correct ? $('.item[data-lane="' + lane + '"][data-id="' + id + '"]')
+      : $('.item[data-lane="' + lane + '"]');
+    target?.focus({ preventScroll: true });
+  }
+}
+function select(lane, id) {
+  const state = stateFor(lane);
+  if (!state || state.sorted.has(id)) return;
+  state.selected = state.selected === id ? null : id;
+  play("click");
+  renderLane(lane);
+  $('.item[data-lane="' + lane + '"][data-id="' + id + '"]')?.focus({ preventScroll: true });
+}
+game.addEventListener("pointerdown", event => {
+  const button = event.target.closest(".item");
+  if (!button || event.button !== 0) return;
+  const { lane, id } = button.dataset;
+  if ([...pointers.values()].some(pointer => pointer.lane === lane && pointer.id === id)) return;
+  event.preventDefault();
+  pointers.set(event.pointerId, { lane, id, x: event.clientX, y: event.clientY, moved: false, ghost: null });
+  game.setPointerCapture(event.pointerId);
+});
+game.addEventListener("pointermove", event => {
+  const pointer = pointers.get(event.pointerId);
+  if (!pointer) return;
+  if (!pointer.moved && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) >= 9) {
+    pointer.moved = true;
+    const item = getItem(pointer.id);
+    pointer.ghost = document.createElement("div");
+    pointer.ghost.className = "drag-ghost";
+    pointer.ghost.setAttribute("aria-hidden", "true");
+    pointer.ghost.innerHTML = art("item-" + item.id, item.symbol) + escapeHTML(item.name);
+    const image = $("img", pointer.ghost);
+    image?.addEventListener("error", () => { image.hidden = true; image.nextElementSibling.hidden = false; });
+    document.body.append(pointer.ghost);
+    $('.item[data-lane="' + pointer.lane + '"][data-id="' + pointer.id + '"]')?.classList.add("dragging");
+  }
+  if (pointer.moved) {
+    pointer.ghost.style.left = event.clientX + "px";
+    pointer.ghost.style.top = event.clientY + "px";
+  }
+});
+function endPointer(event) {
+  const pointer = pointers.get(event.pointerId);
+  if (!pointer) return;
+  pointers.delete(event.pointerId);
+  pointer.ghost?.remove();
+  if (game.hasPointerCapture(event.pointerId)) game.releasePointerCapture(event.pointerId);
+  if (event.type !== "pointerup") {
+    $('.item[data-lane="' + pointer.lane + '"][data-id="' + pointer.id + '"]')?.classList.remove("dragging");
+    return;
+  }
+  if (!pointer.moved) {
+    select(pointer.lane, pointer.id);
+    return;
+  }
+  const bin = document.elementFromPoint(event.clientX, event.clientY)?.closest(".bin");
+  if (bin?.dataset.lane === pointer.lane) drop(pointer.lane, pointer.id, bin.dataset.kind);
+  else renderLane(pointer.lane);
+}
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) game.addEventListener(type, endPointer);
+game.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  const { go, friend, vote, id, lane, kind } = button.dataset;
+  if (go) { play("click"); show(go); }
+  else if (id && event.detail === 0) select(lane, id);
+  else if (kind) {
+    const state = stateFor(lane);
+    if (state?.selected) drop(lane, state.selected, kind, event.detail === 0);
+  } else if (friend !== undefined) {
+    selectedFriend = Number(friend);
+    play("click");
+    render();
+    $("#friend-" + friend).focus({ preventScroll: true });
+  } else if (vote !== undefined) {
+    votes[Number(vote)]++;
+    play("click");
+    render();
+    $("#promise-" + vote).focus({ preventScroll: true });
+    announce(config.promises[Number(vote)] + ", 조개 " + votes[Number(vote)] + "개");
+  } else if (button.id === "wave") callWave();
+  else if (button.id === "reset-votes") {
+    votes.fill(0);
+    play("click");
+    render();
+    $("#reset-votes").focus({ preventScroll: true });
+  } else if (button.id === "choose" && votes.some(Boolean)) { play("postcard"); show("postcard"); }
+  else if (button.id === "print") window.print();
+});
+
+function openSettings() {
+  $("#settings-items").innerHTML = "";
+  config.items.forEach(addSettingsItem);
+  $("#settings-promises").innerHTML = config.promises.map((name, index) =>
+    '<label><span class="visually-hidden">약속 ' + (index + 1) + '</span><input name="promise" maxlength="55" required value="' +
+    escapeHTML(name) + '"></label>').join("");
+  form.elements.news.checked = config.showNews;
+  settings.showModal();
+}
+function addSettingsItem(item = { name: "", kind: "gift", plastic: false }) {
+  const list = $("#settings-items");
+  const index = list.children.length + 1;
+  list.insertAdjacentHTML("beforeend", '<div class="settings-item"><input type="text" name="item-name" aria-label="물건 ' + index +
+    ' 이름" maxlength="28" required value="' + escapeHTML(item.name) + '"><select name="kind" aria-label="물건 ' + index +
+    ' 종류"><option value="gift">바다의 선물</option><option value="trash"' + (item.kind === "trash" ? ' selected' : '') +
+    '>사람이 버린 것</option></select><label><input type="checkbox" name="plastic"' + (item.plastic ? ' checked' : '') +
+    (item.kind === "gift" ? ' disabled' : '') + '> 플라스틱</label></div>');
+  $("#add-item").disabled = index === 16;
+}
+function startHold() {
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(openSettings, 2000);
+}
+game.addEventListener("pointerdown", event => {
+  const teacher = event.target.closest(".teacher");
+  if (teacher && event.button === 0) {
+    teacher.setPointerCapture(event.pointerId);
+    startHold();
+  }
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  game.addEventListener(type, event => { if (event.target.closest(".teacher")) clearTimeout(holdTimer); });
+}
+game.addEventListener("contextmenu", event => { if (event.target.closest(".teacher")) event.preventDefault(); });
+game.addEventListener("keydown", event => {
+  if (event.target.closest(".teacher") && [" ", "Enter"].includes(event.key)) {
+    event.preventDefault();
+    if (!event.repeat) startHold();
+  }
+});
+for (const type of ["keyup", "focusout"]) {
+  game.addEventListener(type, event => { if (event.target.closest(".teacher")) clearTimeout(holdTimer); });
+}
+$("#add-item").addEventListener("click", () => {
+  if ($("#settings-items").children.length < 16) {
+    addSettingsItem();
+    $("#settings-items").lastElementChild.firstElementChild.focus();
+  }
+});
+$("#close-settings").addEventListener("click", () => settings.close());
+settings.addEventListener("close", () => $(".teacher")?.focus({ preventScroll: true }));
+form.addEventListener("change", event => {
+  if (event.target.name === "kind") {
+    const checkbox = $('input[name="plastic"]', event.target.parentElement);
+    checkbox.disabled = event.target.value === "gift";
+    if (checkbox.disabled) checkbox.checked = false;
+  }
+});
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const names = [...form.querySelectorAll('input[name="item-name"],input[name="promise"]')];
+  const blank = names.find(input => !input.value.trim());
+  if (blank) { blank.value = ""; blank.reportValidity(); return; }
+  config = {
+    items: [...$("#settings-items").children].map((row, index) => {
+      const base = originalItems[index] || { id: String(index + 1), symbol: "✦" };
+      const kind = $("select", row).value;
+      return { ...base, name: $("input", row).value.trim(), kind, plastic: kind === "trash" && $('input[name="plastic"]', row).checked };
+    }),
+    promises: [...form.querySelectorAll('input[name="promise"]')].map(input => input.value.trim()),
+    showNews: form.elements.news.checked
+  };
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(config));
+    announce("선생님 설정을 저장했어요.");
+  } catch { announce("설정을 이 기기에 저장하지 못했어요. 이 화면에서는 적용돼요."); }
+  settings.close();
+});
+$("#home").addEventListener("click", () => { play("click"); show("home"); });
+$("#sound").addEventListener("click", () => {
+  muted = !muted;
+  $("#sound").textContent = muted ? "소리 켜기" : "소리 끄기";
+  if (muted && audio?.state === "running") audio.suspend().catch(() => {});
+  if (!muted) play("click");
+});
+$("#fullscreen").addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { announce("이 기기에서 전체 화면을 열 수 없어요."); }
+});
+document.addEventListener("fullscreenchange", () => {
+  $("#fullscreen").textContent = document.fullscreenElement ? "전체 화면 닫기" : "전체 화면";
+});
+if (!document.fullscreenEnabled) $("#fullscreen").disabled = true;
+render();
+</script>
+</body>
+</html>
