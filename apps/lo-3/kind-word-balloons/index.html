@@ -6,10 +6,11 @@
 <link rel="icon" href="data:,">
 <title>고운 말 풍선 잡기</title>
 <style>
+@font-face{font-family:Jua;src:url("./assets/fonts/Jua-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--paper:#FDF8EE;--red:#D9534F;--blue:#2E5EAA;--green:#6BAA75;--orange:#E8A23A;--sky:#8FD0EE;--yellow:#FFD45C;--pink:#F7A8B8;--ink:#2F2A26}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;color:var(--ink);font-family:system-ui,sans-serif;word-break:keep-all;background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:Jua,system-ui,sans-serif;font-synthesis:none;word-break:keep-all;background:var(--paper)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:56px;border:2px solid var(--ink);border-radius:24px;padding:8px 18px;background:var(--yellow);box-shadow:0 5px var(--ink);font-weight:900}
 button:active:not(.balloon){transform:translateY(3px);box-shadow:0 2px var(--ink)}
@@ -70,14 +71,14 @@ h1{font-size:clamp(48px,5.2vw,154px);line-height:1.1}
 .stamps{display:flex;flex-wrap:wrap;width:clamp(45px,8vw,250px);gap:2px;color:var(--team)}
 .stamps .stamp{margin-right:-9px}.stamp{position:relative;border:2px solid currentColor;border-radius:50%;background:var(--paper);display:grid;place-items:center;width:22px;height:22px;animation:stamp .35s both}
 .stamp-image{position:absolute;width:95%;height:95%;object-fit:contain}.divider{width:24px;position:absolute;inset:0 auto 0 calc(50% - 12px);pointer-events:none;background:radial-gradient(ellipse at center,#fdf8ee 48%,transparent 51%) center / 100% 42px repeat-y;opacity:.92}
-.game-mascot,.end-mascot{position:absolute;bottom:2%;left:50%;width:clamp(64px,10vw,190px);height:17%;transform:translateX(-50%);pointer-events:none}.end-mascot{left:10%;bottom:1%;height:7vh}.game-mascot{z-index:1;width:clamp(68px,8vw,235px);height:14%;bottom:1%}.feedback{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;font-size:clamp(18px,1.8vw,45px);font-weight:900;background:var(--paper);border:2px solid var(--blue);padding:6px 12px;border-radius:18px;white-space:nowrap}
+.game-mascot,.end-mascot{position:absolute;bottom:2%;left:50%;width:clamp(64px,10vw,190px);height:17%;transform:translateX(-50%);pointer-events:none}.end-mascot{left:4%;bottom:1%;width:7%;height:7vh}.game-mascot{z-index:1;width:clamp(68px,8vw,235px);height:14%;bottom:1%}.feedback{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;font-size:clamp(18px,1.8vw,45px);font-weight:900;background:var(--paper);border:2px solid var(--blue);padding:6px 12px;border-radius:18px;white-space:nowrap}
 .untimed .team.blue .team-head{padding-inline-start:max(78px,2.5vw)}
 .end-round{position:absolute;top:10px;left:50%;translate:-50%;z-index:3;background:var(--paper)}
 .end{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(8px,1.5vh,26px);justify-items:center;text-align:center;padding:clamp(12px,2vw,60px)}
 .end h1,.end p{background:#fdf8eeeb;border-radius:20px;padding:.12em .45em}.end h1{font-size:clamp(48px,4vw,112px);text-shadow:2px 2px var(--paper)}
 .seals{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .seal{border:4px double var(--team);border-radius:50%;background:var(--paper);font-weight:900;padding:7px 15px;animation:stamp .5s both}
-.cards{width:100%;min-height:0;overflow:auto;display:grid;align-content:center;align-content:safe center;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;padding:8px}
+.cards{width:84%;min-height:0;overflow:auto;display:grid;align-content:center;align-content:safe center;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;padding:8px}
 .postcard{position:relative;background:var(--paper);border:3px solid var(--team,var(--blue));border-radius:22px;padding:12px 37px 12px 12px;min-height:clamp(64px,10vh,148px);font-size:clamp(25px,2vw,60px);line-height:1.15;overflow-wrap:anywhere;box-shadow:4px 5px #66463870;animation:deal .55s var(--delay,0s) both}
 .cards.few{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));max-width:84%}.cards.few .postcard{min-height:clamp(120px,24vh,440px);font-size:clamp(30px,3vw,96px);background:linear-gradient(155deg,#fffaf2,#f2dec1);border:6px double var(--team)}
 .postcard::after{content:"";position:absolute;right:7px;top:7px;width:22px;height:24px;background:var(--pink);border:3px dotted var(--paper)}
