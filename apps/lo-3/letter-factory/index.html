@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>편지 조립 공장</title>
+<style>
+:root{--ink:#2f2a26;--cream:#fdf8ee;--red:#d9534f;--blue:#2e5eaa;--green:#6baa75;--orange:#e8a23a;--sky:#8fd0ee;--yellow:#ffd45c;--pink:#f7a8b8;--mail:repeating-linear-gradient(132deg,var(--red) 0 12px,var(--cream) 12px 24px,var(--blue) 24px 36px,var(--cream) 36px 48px)}
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;margin:0;color:var(--ink);font-family:system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;background:var(--mail);padding:8px;min-height:100dvh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--ink);border-radius:16px;background:var(--yellow);font-weight:850;min-height:56px;padding:.22em .72em;box-shadow:0 4px #2f2a26;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px #2f2a26}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #1357ae;outline-offset:3px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px clamp(12px,2vw,38px);background:var(--cream);border-radius:16px 16px 0 0}
+header strong{font-size:clamp(19px,1.5vw,40px)}
+header nav{display:flex;flex-wrap:wrap;gap:8px;font-size:clamp(15px,1vw,32px)}
+.brand{font-weight:800;color:#355b49}
+main{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;min-height:0;background:radial-gradient(circle at 73% 15%,#fff7c9 0%,transparent 26%),linear-gradient(155deg,#9fd8e8 10%,#ede8bd 65%,#eeb375);border-radius:0 0 16px 16px;overflow:clip}
+main::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,#4a3b2c08 0 1px,transparent 1px 4px)}
+.backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.scene{flex:1;width:100%;padding:clamp(12px,1.4vw,40px)}
+.intro{align-self:center;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:3vw;max-width:3300px;margin:auto}
+.intro-copy{padding:clamp(12px,4vw,120px);padding-right:0}
+.eyebrow{background:var(--cream);display:inline-block;border:2px solid var(--ink);border-radius:100px;padding:.35em 1em;font-weight:850;font-size:clamp(17px,1.4vw,44px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.07em;line-height:1.04;margin:.24em 0;text-shadow:3px 3px #fff4d5}
+.intro p{font-size:clamp(19px,1.7vw,54px);font-weight:750;margin:.5em 0 1.2em}
+.major{font-size:clamp(32px,2.2vw,72px)}
+.factory-stage{min-width:0;position:relative;border:4px solid #3a5a66;border-radius:48% 48% 26px 26px;background:linear-gradient(#6eb9d4,#c6e8de 65%,#f9d895 65%,#e7aa6c);box-shadow:7px 8px #453b3540,inset 0 0 0 7px #fff6d798;overflow:hidden}
+.factory-stage svg{display:block;width:100%;max-height:72vh}
+.asset-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.factory-stage>.asset-fill{object-fit:cover}
+.foreman{position:absolute;bottom:5%;right:5%;width:26%;aspect-ratio:1;background:#fff5db;border:3px dashed #36728c;border-radius:50%;display:grid;place-items:center;font-size:clamp(13px,1.1vw,32px);font-weight:850;text-align:center}
+.foreman:has(img:not([hidden])){background:none;border-color:transparent}
+.gear{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+.smoke{animation:float 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px);opacity:.55}}
+@keyframes stamp{0%{transform:scale(1.24) rotate(-9deg);opacity:.25}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes wobble{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@keyframes belt{50%{transform:translateX(8px)}}
+@keyframes arrive{from{transform:translateY(-13px);opacity:.3}}
+@keyframes fold{0%{transform:scale(1.4,1.9) rotate(-8deg);opacity:.5}55%{transform:scale(1,.55)}100%{transform:scale(1)}}
+@keyframes fly{0%{transform:translate(-70%,60%) rotate(-15deg);opacity:0}100%{transform:translate(110%,-64%) rotate(13deg);opacity:0}}
+@keyframes confetti{to{transform:translate(var(--dx),var(--dy)) rotate(var(--turn));opacity:0}}
+.teams,.letters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,42px)}
+.team{--team:var(--red);--team-ink:#852b29;--tint:#ffe4d6;background:linear-gradient(145deg,var(--tint),#f3d7a4);border:3px solid var(--team-ink);border-radius:22px;box-shadow:0 6px #4b3b302d;overflow:hidden;position:relative}
+.team.blue{--team:var(--blue);--team-ink:#204583;--tint:#d5e9fb;background:linear-gradient(145deg,var(--tint),#b9e0dd)}
+.team-title{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--team-ink);color:#fff9eb;padding:.21em .55em;font-weight:850;font-size:clamp(23px,2vw,62px)}
+.counter{font-size:.62em;border:1px dashed currentColor;border-radius:100px;padding:.22em .65em;text-align:center}
+.machine{isolation:isolate;position:relative;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(69px,17%);gap:8px;background:repeating-linear-gradient(110deg,transparent 0 22px,#fff3 23px 27px),linear-gradient(#627672,#384c52);border-bottom:5px double #263c44}
+.machine>.asset-fill{z-index:-1;object-fit:cover;opacity:.32}
+.belt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch;position:relative}
+.belt::after{content:"";position:absolute;bottom:-8px;left:1%;right:1%;height:6px;background:radial-gradient(circle,#e8c682 30%,#697e78 35% 57%,transparent 60%) 0 0 / 19px 6px repeat-x;pointer-events:none;animation:belt var(--belt-time,3s) linear infinite}
+.stamp-card{position:relative;min-height:96px;padding:.35em .26em;background:var(--cream);border:2px dashed #7e664f;border-top:9px solid var(--stripe);border-radius:8px;box-shadow:2px 3px #202c33;font-size:clamp(18px,1.68vw,61px);line-height:1.17;touch-action:none;animation:arrive .25s ease-out}
+.stamp-card[aria-pressed=true]{outline:4px solid var(--yellow);outline-offset:-2px;background:#fff1bc}
+.belt .stamp-card:disabled{opacity:.58}
+.protect{position:relative;display:grid;place-content:center;justify-items:center;gap:5px;background:linear-gradient(#c2e6b1,#85bd8c);border-color:#234b41;font-size:clamp(15px,1.03vw,36px);padding:2px;isolation:isolate}
+.protect svg{width:1.8em;height:1.8em}
+.protect img{opacity:.48;z-index:-1}
+.reaction{display:inline-block;align-self:stretch;position:relative;width:2em;flex:none;margin-right:.35em}
+.reaction:has(img[hidden]){display:none}
+.feedback{min-height:2.7em;display:flex;align-items:center;padding:.32em .6em;font-size:clamp(16px,1.28vw,44px);font-weight:800}
+.postcard{margin:0 10px 10px;padding:8px 10px;background:linear-gradient(var(--cream),#fffbef) padding-box,var(--mail) border-box;border:6px solid transparent;border-radius:16px;box-shadow:0 4px #332c242f}
+.postcard h3{font-size:clamp(23px,1.9vw,64px);margin:0 0 .15em}
+.slots{display:grid;gap:5px}
+.slot{display:flex;align-items:center;gap:.45em;text-align:left;min-height:56px;width:100%;padding:.12em .35em;background:#f4ece0;border:1px solid #ae9b85;border-left:8px solid var(--stripe);border-radius:8px;font-size:clamp(18px,1.47vw,54px);box-shadow:none}
+.slot b{display:grid;place-items:center;flex:0 0 1.42em;aspect-ratio:1;border-radius:50%;background:var(--stripe);color:#211f1d;font-size:.85em}
+.slot.current{box-shadow:inset 0 0 0 2px #9a661b;background:#fff1bc}
+.slot.filled{background:#fff9e8}
+.slot.filled::after{content:"소인";margin-left:auto;flex:none;font-size:.62em;color:var(--team-ink,#705328);border:2px double currentColor;border-radius:50%;padding:.28em;transform:rotate(-9deg);animation:stamp .26s ease-out}
+.slot:disabled{opacity:1}
+.signature{margin:.32em 0 0;font-weight:850;font-size:clamp(18px,1.37vw,49px)}
+.play>.teams{position:relative}
+.play::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#fff5bf 2px,transparent 4px) 0 0 / 48px 48px, repeating-linear-gradient(0deg,transparent 0 120px,#7c5c3230 121px 124px,transparent 125px 130px);opacity:.38;pointer-events:none}
+.play,.reading,.ending,.intro{user-select:none}
+.play{touch-action:none}
+.drag-copy{position:fixed;pointer-events:none;z-index:10;transform:translate(-50%,-55%) rotate(-5deg);max-width:min(240px,44vw);min-width:125px}
+.wobble{animation:wobble .32s}
+.protected{animation:stamp .36s}
+.dispatch{position:absolute;z-index:2;inset:3em 0 0;display:grid;place-items:center;pointer-events:none;background:#ffe4a060;overflow:hidden}
+.envelope{width:58%;aspect-ratio:1.7;background:linear-gradient(151deg,transparent 49%,#bf9a62 50% 51%,transparent 52%),linear-gradient(209deg,transparent 49%,#bf9a62 50% 51%,transparent 52%),linear-gradient(#fff2c6,#f5d8a3);border:8px solid transparent;border-image:var(--mail) 8;box-shadow:0 10px #6948314a;display:grid;place-items:center;border-radius:6px;animation:fold .8s both;position:relative}
+.envelope strong,.award{border:4px double #8a372c;border-radius:50%;background:#fff1c9;color:#843325;padding:.55em;transform:rotate(-9deg);font-size:clamp(18px,2vw,66px);text-align:center}
+.flight{position:absolute;width:55%;height:54%;left:22%;top:13%;animation:fly 1s .75s both}
+.flight img{object-position:left center}
+.flight svg{position:absolute;right:0;bottom:0;width:50%;fill:#fff6cd;stroke:#425d72;stroke-width:2}
+.particle:nth-child(3n){clip-path:polygon(50% 100%,0 43%,0 20%,20% 0,40% 0,50% 14%,60% 0,80% 0,100% 20%,100% 43%)}
+.particle:nth-child(3n + 1){clip-path:polygon(0 30%,100% 0,74% 100%,54% 62%,34% 80%,36% 49%)}
+.particle{position:absolute;top:42%;left:50%;width:13px;height:11px;background:var(--paper);border:1px dashed #554c39;animation:confetti 1.15s .42s both}
+.reading,.ending{text-align:center}
+.reading h2,.ending h2{font-size:clamp(35px,3.6vw,120px);margin:.15em 0 .34em}
+.letters{margin:12px auto 20px;text-align:left;max-width:3200px}
+.letter{padding:clamp(12px,1.5vw,55px);margin:0;background:linear-gradient(#fffaf0,#f8edd1) padding-box,var(--mail) border-box;animation:arrive .35s ease-out}
+.letter ol{padding:0;list-style:none;margin:.5em 0}
+.letter li{min-height:1.7em;font-size:clamp(19px,1.78vw,61px);padding:.15em .3em;border-bottom:1px solid #cfbf9f}
+.ending .letters{margin-block:8px}.ending .letter{padding:clamp(9px,1vw,36px)}.ending .letter li{min-height:1.45em;padding-block:.08em}
+.letter .lit{background:var(--yellow);box-shadow:inset 4px 0 #ac5918;font-weight:850}
+.ending p{font-size:clamp(22px,2vw,64px);font-weight:800;margin:.6em 0}
+.awards{display:flex;justify-content:center;gap:12px;margin:.55em 0}
+.award:last-child{color:#234d8e;border-color:currentColor;transform:rotate(7deg)}
+.turn{margin:0 0 8px;padding:.33em .7em;background:#fff3ce;border-radius:12px;font-size:clamp(17px,1.4vw,46px);font-weight:850}
+.rotate{display:none;padding:8px;background:#ffefb7;text-align:center;font-weight:850}
+dialog{width:min(760px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:3px solid var(--ink);border-radius:22px;background:var(--cream);padding:18px;box-shadow:0 8px #2f2a26;touch-action:auto;user-select:text}
+dialog::backdrop{background:#273747a6}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+dialog form,fieldset{margin:10px 0}
+dialog input:not([type=checkbox]),select{min-height:43px;border:2px solid #8b765d;border-radius:8px;padding:4px 8px;background:#fffdf5;max-width:100%}
+dialog input[type=checkbox]{width:23px;height:23px;vertical-align:middle}
+.options{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+fieldset{border:1px solid #ab9879;border-radius:12px}
+.editor-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.editor-row input:first-of-type{flex:1 1 220px}
+.editor-row input:nth-of-type(2){flex:0 1 145px}
+.editor-row button{font-size:14px}
+dialog footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+@media(min-width:1600px){.slot{min-height:clamp(65px,6.4vh,170px)}.stamp-card{min-height:clamp(112px,12vh,320px)}.machine,.postcard{padding:15px}.feedback{min-height:2.8em}}
+@media(max-width:1150px) and (orientation:landscape){header{padding:5px 10px;gap:5px}header nav{gap:5px}header nav button{padding-inline:8px}.scene{padding:10px}.play .feedback{min-height:2.5em}.machine{padding:7px;gap:5px}.belt{gap:4px}}
+@media(min-width:2500px){.play .slot{min-height:8.05vh}.play .stamp-card{min-height:15vh}.play .postcard{padding:24px}.play .slots{gap:12px}}
+@media(max-height:850px){.ending h2{font-size:clamp(29px,3.15vw,52px)}.ending .award{padding:.35em}.ending .letters{margin-block:6px}.ending p{margin:.35em 0}}
+@media(orientation:portrait){.rotate{display:block}.intro{grid-template-columns:1fr;gap:10px}.intro-copy{padding:12px}.factory-stage{max-width:650px;width:100%;margin:auto}.play,.reading,.ending{touch-action:pan-y}.letters{grid-template-columns:1fr}.play .stamp-card{font-size:clamp(15px,2.35vw,18px)}}
+@media(max-width:620px) and (orientation:portrait){.teams{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition:none!important}}
+.reduce *, .reduce *::before,.reduce *::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition:none!important}
+</style>
+</head>
+<body>
+<header>
+  <strong>세계 친구에게 띄우는 움직이는 그림 편지</strong>
+  <strong>편지 조립 공장</strong>
+  <span class="brand">잇:다 AI 러닝랩</span>
+  <nav aria-label="공통 메뉴">
+    <button id="fullscreen">전체 화면</button><button id="home">처음으로</button><button id="sound" aria-pressed="false">소리 끄기</button><button id="settings">설정</button>
+  </nav>
+</header>
+<p class="rotate">가로로 돌려 주세요</p>
+<main id="main"></main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+ <div class="dialog-head"><h2 id="dialog-title">교사 설정</h2><button id="close">닫기</button></div>
+ <form id="gate">
+  <label for="answer">8 + 7 = ?</label>
+  <input id="answer" type="number" inputmode="numeric" required autocomplete="off">
+  <button>열기</button><p id="gate-message" role="status"></p>
+ </form>
+ <form id="preferences" hidden>
+  <div class="options">
+   <label>띠 속도 <select id="speed"><option value="slow">느리게</option><option value="normal">보통</option><option value="fast">빠르게</option></select></label>
+   <label><input type="checkbox" id="traps"> 함정 조각</label>
+   <label><input type="checkbox" id="turns"> 번갈아 하기</label>
+   <label><input type="checkbox" id="motion"> 움직임 줄이기</label>
+  </div>
+  <div id="editor"></div>
+  <p id="save-message" role="status"></p>
+  <footer><button>저장</button><button id="reset" type="button">처음 상태로 되돌리기</button></footer>
+ </form>
+</dialog>
+<script>
+"use strict";
+const main = document.querySelector("#main");
+const $ = selector => document.querySelector(selector);
+const categories = ["첫인사와 별명", "내 모습", "좋아하는 것", "잘하는 것", "같이 하자"];
+const stripes = ["#e4827b", "#86b5e5", "#f7a8b8", "#ffd45c", "#91c894"];
+const teams = ["빨강 팀", "파랑 팀"];
+const privacy = ["우리 집 주소: ○○동 ○○번지", "전화번호: 010-○○○○-○○○○", "진짜 이름: ○○○", "얼굴 사진"];
+const defaults = {
+  speed: "normal", traps: true, turns: false, motion: false, muted: false,
+  cards: [
+    [
+      {text:"니하오! 나는 노래하는 다람쥐야.", name:"노래하는 다람쥐"},
+      {text:"헬로! 나는 웃는 별님이야.", name:"웃는 별님이"},
+      {text:"나마스테! 나는 파란 고래야.", name:"파란 고래"}
+    ],
+    ["나는 머리가 짧고 잘 웃어.", "나는 키가 작고 안경을 썼어.", "나는 볼이 동그랗고 목소리가 커."],
+    ["나는 그림 그리기와 떡볶이를 좋아해.", "나는 노래 부르기를 좋아해.", "나는 강아지를 좋아해."],
+    ["나는 줄넘기를 잘해.", "나는 달리기를 잘해.", "나는 종이접기를 잘해."],
+    ["우리 같이 줄넘기 하자!", "우리 같이 연날리기 하자!", "같이 노래 부르자!"]
+  ]
+};
+const durations = {slow:7300, normal:5700, fast:4100};
+const storageKey = "itda-lo3-letter-factory-v1";
+const clone = value => JSON.parse(JSON.stringify(value));
+const escape = value => String(value).replace(/[&<>"']/g, character =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
+function load() {
+  const settings = clone(defaults);
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved) return settings;
+    if (Object.hasOwn(durations, saved.speed)) settings.speed = saved.speed;
+    for (const key of ["traps","turns","motion","muted"]) {
+      if (typeof saved[key] === "boolean") settings[key] = saved[key];
+    }
+    for (let group = 0; group < categories.length; group++) {
+      const list = saved.cards?.[group];
+      if (Array.isArray(list) && list.length >= 1 && list.length <= 6 && list.every(card =>
+        group === 0 ? typeof card?.text === "string" && card.text.trim() && typeof card.name === "string" && card.name.trim()
+          : typeof card === "string" && card.trim())) settings.cards[group] = list;
+    }
+  } catch {}
+  return settings;
+}
+let config = load();
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(config)); return true; }
+  catch { return false; }
+}
+// Add approved WebP basenames here once the files are installed in assets/.
+const installedArt = new Set([]);
+const imageCache = new Map();
+function art(name, className = "asset-fill") {
+  return '<img class="' + className + '" alt="" data-image="' + name + '" hidden>';
+}
+function mountArt(element) {
+  for (const img of element.querySelectorAll("[data-image]")) {
+    const name = img.dataset.image;
+    if (!installedArt.has(name)) continue;
+    if (!imageCache.has(name)) {
+      imageCache.set(name, new Promise(resolve => {
+        const probe = new Image();
+        probe.onload = () => resolve(probe.src);
+        probe.onerror = () => resolve(null);
+        probe.src = "assets/" + name + ".webp";
+      }));
+    }
+    imageCache.get(name).then(src => {
+      if (src && img.isConnected) { img.src = src; img.hidden = false; }
+    });
+  }
+}
+const lock = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 35 8v12q0 11-15 18Q5 31 5 20V8Z" fill="#e9f3c1" stroke="#36554c" stroke-width="2"/><path d="M15 18v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#36554c" stroke-width="3"/><rect x="12" y="17" width="16" height="13" rx="3" fill="#ffd45c" stroke="#36554c" stroke-width="2"/><path d="M20 22v4" stroke="#36554c" stroke-width="2"/></svg>';
+const plane = '<svg viewBox="0 0 112 70" aria-hidden="true"><path d="m4 26 102-22-30 56-24-17-14 16V36zM38 36l68-32-54 39"/></svg>';
+function factory() {
+  return `<svg viewBox="0 0 650 500" aria-hidden="true">
+    <defs>
+      <pattern id="bricks" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 1h46M23 1v13M0 14h46M0 14v12" fill="none" stroke="#84462d" opacity=".18" stroke-width="2"/></pattern>
+      <pattern id="window" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#fff4cf" opacity=".36"/></pattern>
+      <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f8ce79"/><stop offset="1" stop-color="#df916b"/></linearGradient>
+      <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#b3e5e5"/><stop offset="1" stop-color="#66aad3"/></linearGradient>
+      <g id="cog"><path d="M-10-42h20l4 11 10 5 11-3 10 17-8 9v10l8 8-10 17-11-3-10 5-4 11h-20l-4-11-10-5-11 3-10-17 8-8V-3l-8-9 10-17 11 3 10-5z" stroke="#543c48" stroke-width="3"/><circle r="23" fill="#fae4a0" stroke="#543c48" stroke-width="3"/><circle r="8" fill="#6ca4a1" stroke="#543c48" stroke-width="2"/></g>
+    </defs>
+    <path d="M0 160q22-25 49-12 10-32 40-27 25 3 30 24 36-8 50 15ZM424 94q18-20 43-9 12-33 43-26 19 4 26 23 39-10 70 12Z" fill="#fff4d6" opacity=".9"/>
+    <ellipse cx="323" cy="419" rx="267" ry="37" fill="#936b50" opacity=".24"/>
+    <g stroke="#594347" stroke-width="4" stroke-linejoin="round">
+      <path d="M195 238v-99h41v99m178-1V108h37v129" fill="#d66e65"/>
+      <path d="M188 133h55v13h-55zm219-31h51v13h-51z" fill="#efaa82"/>
+      <path d="M126 253h399v153H126z" fill="url(#wall)"/><path d="M126 253h399v153H126z" fill="url(#bricks)" stroke="none"/>
+      <path d="m104 258 66-79h311l66 79z" fill="#c65e64"/>
+      <path d="m114 251 61-64h299l61 64M141 224h367M158 205h332" fill="none" stroke="#ffad96"/>
+      <circle cx="325" cy="220" r="32" fill="#ffdfa1"/><circle cx="325" cy="220" r="23" fill="url(#glass)"/><path d="M302 220h46m-23-23v46"/>
+      <path d="M267 405v-81a57 57 0 0 1 114 0v81z" fill="#447b91"/><path d="M281 405v-80a43 43 0 0 1 86 0v80z" fill="url(#glass)"/>
+      <path d="M281 405v-80a43 43 0 0 1 86 0v80z" fill="url(#window)" stroke="none"/>
+      <path d="M281 350h86m-43-68v123M105 405h437v15H105z" fill="#f4bc73"/>
+      <path d="M141 380H93v-64h-20v80h68" fill="#5f9e99"/>
+      <path d="M54 387v-55a21 21 0 0 1 42 0v55z" fill="#c76064"/><path d="M61 335h27m-30 52h35" stroke="#ffe4ad"/>
+    </g>
+    <g transform="translate(192 327)"><use class="gear" href="#cog" fill="#eca64b"/></g>
+    <g transform="translate(443 310) scale(.8)"><use class="gear" href="#cog" fill="#76ac85"/></g>
+    <g transform="translate(469 367) scale(.52)"><use class="gear" href="#cog" fill="#f0908d"/></g>
+    <path class="smoke" d="M216 116c-43-24-16-51 0-33 19-18 43 12 0 33zm213-25c-34-20-14-42 0-27 15-15 37 10 0 27z" fill="#ffe3d7" stroke="#ae6672" stroke-width="2"/>
+    <path d="M78 435q162-11 235 6t276-4M120 460q166-11 322 1" fill="none" stroke="#ad7b60" opacity=".35" stroke-width="3" stroke-dasharray="9 8"/>
+  </svg>`;
+}
+let phase = "intro";
+let states = [];
+let turn = 0;
+let line = -1;
+let serial = 0;
+let lastBeat = 0;
+let machineTime = 0;
+let audio;
+const pointers = new Map();
+const effects = {
+  click:[[480,.07,"triangle"],[740,.09,"sine"]], stamp:[[105,.14,"triangle"]],
+  lock:[[290,.07,"square"],[530,.13,"triangle"]], fold:[[230,.13,"sine"]],
+  flight:[[780,.13,"sine"],[1050,.12,"sine"]], cheer:[[523,.09,"sine"],[659,.09,"sine"],[784,.11,"sine"]],
+  motor:[[72,.045,"triangle"],[57,.05,"triangle"]]
+};
+function enableAudio() {
+  if (config.muted) return;
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+  } catch {}
+}
+function playSound(effect) {
+  if (config.muted || audio?.state !== "running") return;
+  let time = audio.currentTime;
+  for (const [frequency, duration, type] of effects[effect]) {
+    const note = audio.createOscillator();
+    const volume = audio.createGain();
+    note.type = type;
+    note.frequency.value = frequency;
+    volume.gain.setValueAtTime(effect === "motor" ? .009 : .055, time);
+    volume.gain.exponentialRampToValueAtTime(.001, time + duration);
+    note.connect(volume).connect(audio.destination);
+    note.start(time);
+    note.stop(time + duration);
+    time += duration;
+  }
+}
+function syncPreferences() {
+  document.body.classList.toggle("reduce", config.motion);
+  $("#sound").textContent = config.muted ? "소리 켜기" : "소리 끄기";
+  $("#sound").setAttribute("aria-pressed", String(config.muted));
+  main.style.setProperty("--belt-time", ({slow:"4s",normal:"2.8s",fast:"1.55s"})[config.speed]);
+}
+function clearPointers() {
+  for (const pointer of pointers.values()) pointer.ghost?.remove();
+  pointers.clear();
+}
+function intro() {
+  clearPointers();
+  phase = "intro";
+  main.innerHTML = art("factory-background","backdrop") + '<section class="scene intro"><div class="intro-copy"><span class="eyebrow">포롱의 세계 우체국</span><h1>편지 조립 공장</h1><p>편지 조각을 차례대로 모아 소개 편지를 완성해요.</p><button class="major" data-action="start">공장 가동!</button></div><div class="factory-stage">' + factory() + art("factory-post-machine") + '<div class="foreman"><span>포롱 공장장</span>' + art("factory-porong-hat") + '</div></div></section>';
+  mountArt(main);
+}
+function teamState() {
+  return {filled: [], selected: null, cards: [], cycle: 0, bonus:0, launchUntil:0, message:"", mood:"default"};
+}
+function allowed(index) {
+  return phase === "play" && states[index].filled.length < 5 && (!config.turns || turn === index);
+}
+function makeLetterCard(group, variant) {
+  const source = config.cards[group];
+  const value = source[variant % source.length];
+  return {id:++serial, group, text:group === 0 ? value.text : value, name:group === 0 ? value.name : ""};
+}
+function replenish(index) {
+  const state = states[index];
+  if (state.filled.length === 5) return;
+  const current = state.filled.length;
+  const cycle = state.cycle++;
+  const correct = makeLetterCard(current, cycle + index);
+  const other = makeLetterCard((current + 1 + Math.floor(cycle / 3) % 4) % 5, cycle + index);
+  const trapIndex = cycle % privacy.length;
+  const additional = config.traps
+    ? {id:++serial, group:-1, text:privacy[trapIndex], photo:trapIndex === 3}
+    : makeLetterCard((current + 4) % 5, cycle + index);
+  const cards = [correct, other, additional];
+  const shift = cycle % cards.length;
+  state.cards = cards.slice(shift).concat(cards.slice(0,shift));
+  state.selected = null;
+  state.expires = machineTime + durations[config.speed];
+}
+function start() {
+  clearPointers();
+  enableAudio();
+  phase = "play";
+  states = [teamState(), teamState()];
+  turn = 0;
+  machineTime = 0;
+  lastBeat = 0;
+  states.forEach((_,index) => replenish(index));
+  main.innerHTML = art("factory-background","backdrop") + '<section class="scene play"><p class="turn" hidden></p><div class="teams">' + teams.map((name,index) =>
+    '<section class="team ' + (index ? 'blue' : '') + '" data-team="' + index + '"><h2 class="team-title">' + name + '<span class="counter"></span></h2><div class="machine">' + art("factory-post-machine") + '<div class="belt" aria-label="편지 조각"></div><button class="protect" data-box>' + art("factory-protection-box") + lock + '보호 상자</button></div><div class="feedback"><span class="reaction"></span><p role="status"></p></div><section class="postcard"><h3>세계 친구에게</h3><div class="slots"></div><p class="signature"></p></section><div class="dispatch" hidden></div></section>'
+  ).join("") + '</div></section>';
+  mountArt(main);
+  updateTeams();
+}
+const teamElement = index => main.querySelector('[data-team="' + index + '"]');
+function signature(state) {
+  return "쓴 사람" + (state.filled[0] && state.filled.length === 5 ? ": " + state.filled[0].name : "");
+}
+function cardText(card) {
+  return card.photo ? '<span aria-hidden="true" style="display:inline-block;border:2px solid #8c7161;border-radius:3px;padding:0 .2em">?</span> ' + escape(card.text) : escape(card.text);
+}
+function updateTeam(index, replaceCards) {
+  const state = states[index];
+  const team = teamElement(index);
+  const belt = team.querySelector(".belt");
+  if (replaceCards || !belt.children.length) {
+    const visible = state.cards.map(card => '<button class="stamp-card" data-card="' + card.id +
+      '" data-kind="' + card.group + '" style="--stripe:' + (stripes[card.group] || "#99bb9a") + '">' + cardText(card) + '</button>').join("");
+    belt.innerHTML = visible;
+  }
+  for (const button of belt.children) {
+    button.disabled = !allowed(index);
+    button.setAttribute("aria-pressed", String(Number(button.dataset.card) === state.selected));
+  }
+  team.querySelector("[data-box]").disabled = !allowed(index);
+  team.querySelector(".counter").textContent = state.filled.length + " / 5 · 보호 소인 " + state.bonus;
+  const reaction = team.querySelector(".reaction");
+  if (reaction.dataset.mood !== state.mood) {
+    reaction.dataset.mood = state.mood;
+    reaction.innerHTML = art("porong-" + state.mood);
+    mountArt(reaction);
+  }
+  team.querySelector(".feedback p").textContent = state.message || (state.filled.length === 5 ? "편지 완성!" : categories[state.filled.length]);
+  const slots = team.querySelector(".slots");
+  if (!slots.children.length) slots.innerHTML = categories.map((_, group) =>
+    '<button class="slot" data-slot="' + group + '" style="--stripe:' + stripes[group] + '"><b>' + (group + 1) + '</b><span></span></button>').join("");
+  for (const [group, slot] of Array.from(slots.children).entries()) {
+    const card = state.filled[group];
+    slot.disabled = !allowed(index);
+    slot.classList.toggle("current", group === state.filled.length);
+    slot.classList.toggle("filled", Boolean(card));
+    slot.querySelector("span").textContent = card?.text || categories[group];
+  }
+  team.querySelector(".signature").textContent = signature(state);
+}
+function updateTeams(changed = -1) {
+  const marker = main.querySelector(".turn");
+  marker.hidden = !config.turns || states.every(state => state.filled.length === 5);
+  marker.textContent = teams[turn] + " 차례";
+  states.forEach((_,index) => updateTeam(index, index === changed));
+}
+function selectCard(index,id) {
+  if (!allowed(index)) return;
+  states[index].selected = id;
+  states[index].expires = Math.max(states[index].expires, machineTime + 3000);
+  updateTeam(index, false);
+}
+function deposit(index, id, target) {
+  if (!allowed(index)) return;
+  const state = states[index];
+  const card = state.cards.find(entry => entry.id === id);
+  if (!card) return;
+  state.selected = null;
+  let changed = false;
+  if (card.group === -1) {
+    state.message = "개인정보는 편지에 쓰지 않아요!";
+    if (target === "box") {
+      state.bonus++;
+      state.mood = "cheer";
+      state.cards = state.cards.filter(entry => entry.id !== id);
+      playSound("lock");
+      animateBox(index);
+      changed = true;
+    } else {
+      state.mood = "surprised";
+    }
+  } else if (target === "box" || card.group !== target || card.group !== state.filled.length) {
+    state.message = "이 조각은 " + (card.group + 1) + "번 칸이에요.";
+    state.mood = "curious";
+    const button = teamElement(index).querySelector('[data-card="' + id + '"]');
+    button.classList.remove("wobble");
+    requestAnimationFrame(() => button.classList.add("wobble"));
+  } else {
+    if (state.cards.some(entry => entry.group === -1)) animateBox(index);
+    state.filled.push(card);
+    state.message = "";
+    state.mood = "happy";
+    playSound("click");
+    playSound("stamp");
+    replenish(index);
+    changed = true;
+    if (state.filled.length === 5) {
+      state.cards = [];
+      dispatch(index);
+    }
+    if (config.turns && states[1 - index].filled.length < 5) turn = 1 - index;
+  }
+  updateTeams(changed ? index : -1);
+}
+function dispatch(index) {
+  const state = states[index];
+  const panel = teamElement(index).querySelector(".dispatch");
+  state.launchUntil = machineTime + 2000;
+  panel.hidden = false;
+  panel.innerHTML = '<div class="envelope">' + art("postal-envelope") + '<strong>편지 완성!</strong></div><div class="flight">' + art("factory-porong-hat") + plane + art("postal-airplane") + '</div>';
+  for (let number = 0; number < 40; number++) {
+    const fleck = document.createElement("i");
+    fleck.className = "particle";
+    fleck.style.cssText = "--dx:" + ((number * 79 % 560) - 280) + "px;--dy:" +
+      ((number * 47 % 360) - 180) + "px;--turn:" + (number * 43) + "deg;--paper:" + stripes[number % 5];
+    panel.append(fleck);
+  }
+  mountArt(panel);
+  playSound("fold");
+  const round = states;
+  setTimeout(() => { if (phase === "play" && states === round && !$("#dialog").open) playSound("flight"); }, 660);
+}
+function postcard(state,index) {
+  return '<article class="postcard letter"><h3>' + teams[index] + ' · 세계 친구에게</h3><ol>' +
+    state.filled.map(card => '<li>' + escape(card.text) + '</li>').join("") +
+    '</ol><p class="signature">' + escape(signature(state)) + '</p></article>';
+}
+function readLetters() {
+  clearPointers();
+  phase = "reading";
+  line = -1;
+  playSound("cheer");
+  main.innerHTML = art("factory-background","backdrop") + '<section class="scene reading"><h2>소리 내어 읽어 보아요</h2><div class="letters">' + states.map(postcard).join("") + '</div><button class="major" data-action="line">한 줄씩 읽기</button> <button class="major" data-action="end">마무리</button></section>';
+  mountArt(main);
+}
+function highlightLine() {
+  line = (line + 1) % 6;
+  for (const letter of main.querySelectorAll(".letter")) {
+    Array.from(letter.querySelectorAll("li,.signature")).forEach((element,index) => {
+      element.classList.toggle("lit", index === line);
+      if (index === line) element.setAttribute("aria-current", "true");
+      else element.removeAttribute("aria-current");
+    });
+  }
+  playSound("click");
+}
+function ending() {
+  phase = "ending";
+  main.innerHTML = art("factory-background","backdrop") + '<section class="scene ending"><h2>읽을 친구를 생각하며 나를 자세히 소개해요</h2><div class="awards">' +
+    teams.map(name => '<strong class="award">' + name + '<br>멋진 응원 소인</strong>').join("") +
+    '</div><div class="letters">' + states.map(postcard).join("") + '</div><p>이제 활동지 ③-4에 나만의 소개 편지를 써요.</p><button class="major" data-action="start">한 판 더</button> <button class="major" data-action="home">처음으로</button></section>';
+  mountArt(main);
+}
+function animateBox(index) {
+  const box = teamElement(index).querySelector("[data-box]");
+  box.classList.remove("protected");
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("protected")));
+}
+function automatic(index) {
+  if (states[index].cards.some(card => card.group === -1)) animateBox(index);
+  replenish(index);
+  updateTeam(index, true);
+}
+let previousTick = performance.now();
+setInterval(() => {
+  const now = performance.now();
+  const elapsed = now - previousTick;
+  previousTick = now;
+  if (phase !== "play" || $("#dialog").open || document.hidden) return;
+  machineTime += Math.min(elapsed, 350);
+  for (const [index,state] of states.entries()) {
+    if (state.launchUntil && machineTime >= state.launchUntil) {
+      state.launchUntil = 0;
+      teamElement(index).querySelector(".dispatch").hidden = true;
+    }
+    if (allowed(index) && machineTime >= state.expires && !Array.from(pointers.values()).some(pointer => pointer.team === index)) automatic(index);
+  }
+  if (states.every(state => state.filled.length === 5 && !state.launchUntil)) readLetters();
+  else if (machineTime - lastBeat >= 1600) {
+    lastBeat = machineTime;
+    playSound("motor");
+  }
+}, 130);
+main.addEventListener("pointerdown", event => {
+  const button = event.target.closest("[data-card]");
+  if (!button || button.disabled || event.button !== 0) return;
+  const team = Number(button.closest("[data-team]").dataset.team);
+  if (Array.from(pointers.values()).some(pointer => pointer.team === team)) return;
+  enableAudio();
+  pointers.set(event.pointerId, {team, id:Number(button.dataset.card), startX:event.clientX, startY:event.clientY, ghost:null});
+  button.setPointerCapture(event.pointerId);
+});
+main.addEventListener("pointermove", event => {
+  const pointer = pointers.get(event.pointerId);
+  if (!pointer) return;
+  if (!pointer.ghost && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) >= 9) {
+    pointer.ghost = event.target.closest("[data-card]").cloneNode(true);
+    pointer.ghost.classList.add("drag-copy");
+    pointer.ghost.removeAttribute("data-card");
+    pointer.ghost.setAttribute("aria-hidden","true");
+    pointer.ghost.tabIndex = -1;
+    document.body.append(pointer.ghost);
+  }
+  if (pointer.ghost) {
+    pointer.ghost.style.left = event.clientX + "px";
+    pointer.ghost.style.top = event.clientY + "px";
+  }
+});
+function endPointer(event) {
+  const pointer = pointers.get(event.pointerId);
+  if (!pointer) return;
+  pointers.delete(event.pointerId);
+  if (!pointer.ghost) return;
+  pointer.ghost.remove();
+  if (event.type !== "pointerup") return;
+  const target = document.elementFromPoint(event.clientX,event.clientY)?.closest("[data-slot],[data-box]");
+  if (target?.closest("[data-team]") !== teamElement(pointer.team)) return;
+  deposit(pointer.team, pointer.id, target.hasAttribute("data-box") ? "box" : Number(target.dataset.slot));
+}
+for (const type of ["pointerup","pointercancel","lostpointercapture"]) main.addEventListener(type,endPointer);
+main.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  enableAudio();
+  const action = button.dataset.action;
+  if (action === "start") start();
+  if (action === "home") intro();
+  if (action === "line") highlightLine();
+  if (action === "end") ending();
+  const section = button.closest("[data-team]");
+  if (!section) return;
+  const index = Number(section.dataset.team);
+  if (button.hasAttribute("data-card")) selectCard(index, Number(button.dataset.card));
+  else if (states[index].selected !== null) {
+    deposit(index, states[index].selected, button.hasAttribute("data-box") ? "box" : Number(button.dataset.slot));
+  }
+});
+$("#home").addEventListener("click", intro);
+$("#sound").addEventListener("click", () => {
+  config.muted = !config.muted;
+  syncPreferences();
+  save();
+  enableAudio();
+  playSound("click");
+});
+$("#fullscreen").addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {}
+});
+document.addEventListener("fullscreenchange", () => {
+  $("#fullscreen").textContent = document.fullscreenElement ? "전체 화면 나가기" : "전체 화면";
+});
+const dialog = $("#dialog");
+const preferences = $("#preferences");
+let draftCards;
+function openSettings() {
+  clearPointers();
+  $("#gate").hidden = false;
+  preferences.hidden = true;
+  $("#gate-message").textContent = "";
+  $("#save-message").textContent = "";
+  $("#answer").value = "";
+  dialog.showModal();
+  $("#answer").focus();
+}
+$("#settings").addEventListener("click", openSettings);
+$("#close").addEventListener("click", () => dialog.close());
+$("#gate").addEventListener("submit", event => {
+  event.preventDefault();
+  if (Number($("#answer").value) !== 15) {
+    $("#gate-message").textContent = "다시 계산해 보세요.";
+    return;
+  }
+  $("#gate").hidden = true;
+  preferences.hidden = false;
+  populateSettings();
+  $("#speed").focus();
+});
+function populateSettings() {
+  $("#speed").value = config.speed;
+  $("#traps").checked = config.traps;
+  $("#turns").checked = config.turns;
+  $("#motion").checked = config.motion;
+  draftCards = config.cards.map((list, group) => list.map(card => group === 0 ? {...card} : {text:card}));
+  renderEditor();
+}
+function renderEditor() {
+  $("#editor").innerHTML = draftCards.map((cards, group) => '<fieldset data-group="' + group + '"><legend>' +
+    (group + 1) + '. ' + categories[group] + '</legend>' + cards.map((card,index) => '<div class="editor-row" data-row="' + index +
+      '"><input required maxlength="100" data-field="text" aria-label="조각 문장 ' + (index + 1) + '" value="' + escape(card.text) + '">' +
+      (group === 0 ? '<input required maxlength="30" data-field="name" aria-label="별명 ' + (index + 1) + '" value="' + escape(card.name) + '">' : "") +
+      '<button type="button" data-editor="remove"' + (cards.length === 1 ? " disabled" : "") + '>삭제</button></div>').join("") +
+    '<button type="button" data-editor="add"' + (cards.length === 6 ? " disabled" : "") + '>조각 더하기</button></fieldset>').join("");
+}
+$("#editor").addEventListener("input", event => {
+  const field = event.target.dataset.field;
+  if (!field) return;
+  event.target.setCustomValidity(event.target.value.trim() ? "" : "내용을 입력해 주세요.");
+  draftCards[Number(event.target.closest("[data-group]").dataset.group)]
+    [Number(event.target.closest("[data-row]").dataset.row)][field] = event.target.value;
+});
+$("#editor").addEventListener("click", event => {
+  const button = event.target.closest("[data-editor]");
+  if (!button) return;
+  const group = Number(button.closest("[data-group]").dataset.group);
+  const list = draftCards[group];
+  if (button.dataset.editor === "add" && list.length < 6) list.push({text:"",name:""});
+  if (button.dataset.editor === "remove" && list.length > 1) list.splice(Number(button.closest("[data-row]").dataset.row),1);
+  renderEditor();
+  const rows = $("#editor").children[group].querySelectorAll("[data-field=text]");
+  rows[rows.length - 1].focus();
+});
+function applySettings() {
+  syncPreferences();
+  if (phase === "play") {
+    if (states[turn].filled.length === 5 && states[1 - turn].filled.length < 5) turn = 1 - turn;
+    states.forEach((_,index) => replenish(index));
+    states.forEach((_,index) => updateTeam(index,true));
+    updateTeams();
+  }
+  $("#save-message").textContent = save() ? "설정을 저장했어요." : "이 화면에서 설정을 적용했어요.";
+}
+preferences.addEventListener("submit", event => {
+  event.preventDefault();
+  for (const input of $("#editor").querySelectorAll("[data-field]")) {
+    if (input.value.trim()) continue;
+    input.setCustomValidity("내용을 입력해 주세요.");
+    input.reportValidity();
+    return;
+  }
+  config.speed = $("#speed").value;
+  config.traps = $("#traps").checked;
+  config.turns = $("#turns").checked;
+  config.motion = $("#motion").checked;
+  config.cards = draftCards.map((list, group) => list.map(card =>
+    group === 0 ? {text:card.text.trim(),name:card.name.trim()} : card.text.trim()));
+  applySettings();
+});
+$("#reset").addEventListener("click", () => {
+  config = clone(defaults);
+  populateSettings();
+  applySettings();
+});
+syncPreferences();
+intro();
+</script>
+</body>
+</html>
