@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>또박또박 목소리 실험실</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1B6E7D;--deep:#154854;--paper:#FFF9EF;--sea:#2FA4A9;--sky:#8FD3D6;--coral:#F28C6B;--gold:#ffc658;--line:#b8dad4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--paper);color:var(--deep);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;user-select:none;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 20%,#fffdf7 12%,transparent 65%),repeating-linear-gradient(113deg,#966a2710 0 1px,transparent 1px 5px),linear-gradient(164deg,#fff9ef 54%,#fff 54.4% 55.5%,#8fd3d6 56% 75%,#2fa4a9 75.5%);opacity:.65}
+button,input,textarea,select{font:inherit}
+button{min-width:56px;min-height:56px;padding:.5em .9em;border:2px solid #89bab4;border-radius:1em;background:#fffdf6;color:var(--deep);font-weight:800;box-shadow:0 4px 0 #8cbab1;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a64125;outline-offset:3px}
+button:disabled{opacity:.52;cursor:default}
+button.primary,button[aria-pressed=true]{background:#c8ece5;border-color:#53a29d;box-shadow:0 4px 0 #5daca4}
+button.warm{background:#ffdbc9;border-color:#dc896c;box-shadow:0 4px 0 #c8785e}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding:.55rem clamp(12px,3vw,65px);background:#155d69;color:white;border-bottom:5px solid var(--sky);font-weight:800;font-size:clamp(16px,1.14vw,36px)}
+header .brand{margin-left:auto}
+header button{font-size:.87em;padding:.36em .65em}
+header button:last-child{padding:0}
+main{width:min(94%,2900px);margin:clamp(12px,2vw,60px) auto;font-size:clamp(18px,1.28vw,43px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,4.45vw,150px);line-height:1.1;letter-spacing:-.045em;color:var(--ink)}
+h2{font-size:clamp(25px,2.2vw,68px);line-height:1.18;color:var(--ink)}
+.sheet{background:#fffaf0f5;border:2px solid #d7d6b9;border-radius:clamp(20px,3vw,72px);padding:clamp(16px,2.35vw,76px);box-shadow:0 8px 0 #d5c298,0 18px 32px #22636b25}
+.stack{display:grid;gap:clamp(11px,1.35vw,38px)}
+.row{display:flex;flex-wrap:wrap;gap:.65em;align-items:center}
+.between{justify-content:space-between}
+.center{text-align:center;justify-content:center}
+.cover{display:grid;align-items:center;grid-template-columns:1.05fr .95fr;gap:clamp(12px,3vw,94px);min-height:76vh}
+.cover nav{display:grid;gap:.75em;max-width:24em}
+.cover nav button{text-align:left;display:flex;align-items:center;gap:.8em;font-size:1.13em}
+.cover nav span{display:grid;place-items:center;background:#fffaf1;border-radius:50%;width:1.85em;height:1.85em;color:var(--ink);flex:none}
+.art{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;min-width:0;aspect-ratio:2.25;border-radius:1.2em;background:radial-gradient(ellipse at 57% 14%,#fff6cd,transparent 35%),linear-gradient(#cff2ec,#fdf1d4);border:2px solid #b6ddd1;box-shadow:inset 0 3px 8px #497e741e}
+.art::before,.art::after{content:"";position:absolute;z-index:-1;width:145%;height:61%;bottom:-31%;border-radius:50%;transform:rotate(-9deg);background:var(--sea);box-shadow:0 -7px 0 #fff8e6,0 -19px 0 var(--sky),0 -24px 0 #fff9ef}
+.art::after{transform:rotate(12deg);left:17%;bottom:-29%;background:#79c6c7}
+.art img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.art img.background{object-fit:cover;opacity:.82}
+.cover .art{aspect-ratio:1.12}
+.shell{width:33%;aspect-ratio:1.18;border-radius:49% 49% 37% 37% / 72% 72% 24% 24%;background:repeating-conic-gradient(from 260deg at 50% 90%,#ffc7a8 0deg 12deg,#f0a283 13deg 16deg,#ffd3a9 17deg 22deg);box-shadow:0 7px 0 #c97158,0 14px 28px #29686b40;transform:rotate(-12deg)}
+.art:has(img:not(.background):not([hidden])) .shell{display:none}
+[hidden]{display:none!important}
+.choices,.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em}
+.choice{font-size:clamp(24px,2.7vw,92px);text-align:left;line-height:1.65;padding:.65em}
+.choice b{display:block;color:var(--ink);font-size:.78em}
+.choice.victory{border-color:#558b38;background:#e9f4cc}
+.choice.try{border-color:#c27560;background:#fff0e9}
+.vmark{color:#983e26;font-weight:900}
+.progress{display:flex;gap:.38em;flex-wrap:wrap}
+.progress button{padding:.1em .52em}
+.note{min-height:1.45em;font-weight:750;color:var(--ink)}
+.feedback{display:flex;gap:.75em;align-items:center}
+.feedback img{width:clamp(72px,10vw,245px);height:clamp(72px,10vw,245px);object-fit:contain}
+.sentence{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;min-height:3em;gap:.08em 0;padding:.32em;border:2px dashed #9accc1;border-radius:.6em;background:#fffdf7;font-size:clamp(30px,3.45vw,115px);line-height:1.32;font-weight:850}
+.word-unit{display:inline-flex;align-items:center;max-width:100%;min-width:0}
+.word{border-radius:.2em;padding:.05em .13em;transition:background-color .12s;min-width:0}
+.gap{display:inline-grid;place-items:center;min-width:max(56px,1.22em);min-height:max(56px,1.25em);padding:0;border:1px dashed #b1d1c8;border-radius:.25em;background:#eff8ef;box-shadow:none;color:#983e26;vertical-align:middle}
+.gap.preview{background:#e0f2ee;color:#317c79}
+.gap[aria-pressed=true]{background:#ffe1d3;border-color:#e2a08a;box-shadow:none}
+.gap small{font-size:.48em;color:#317c79}
+.lit{background:#ffe293!important;color:#593921;border-radius:.18em}
+.scene-art{width:min(27%,420px);min-width:135px;justify-self:center}
+.scene-art img{object-fit:contain}
+.scene-art:has(img:not(.background):not([hidden])){width:min(62%,1050px);aspect-ratio:2}
+.voice{display:grid;align-content:start;gap:.55em;padding:.75em;background:#e5f5f2;border:2px solid #8ec4bd;border-radius:1.2em;box-shadow:0 5px 0 #a5cbc3}
+.voice.class{background:#fff0df;border-color:#e2b396;box-shadow:0 5px 0 #e2b396}
+.voice .art{aspect-ratio:4.2;max-height:clamp(100px,16vh,360px)}
+.voice .shell{width:12%}
+.voice.turn{animation:shine .65s alternate 4;background:#ffe5a0}
+@keyframes shine{to{box-shadow:0 0 0 7px #eaa63380}}
+.star{display:inline-grid;place-items:center;position:relative;isolation:isolate;color:#563300;font-weight:900;min-width:2em;min-height:2em}
+.star::before{content:"";position:absolute;inset:0;z-index:-1;background:#ffc658;clip-path:polygon(50% 0,64% 32%,100% 38%,75% 64%,80% 100%,50% 82%,20% 100%,25% 64%,0 38%,36% 32%)}
+.star:has(img:not([hidden]))::before{display:none}
+.star img{width:1.7em;height:1.7em;object-fit:contain;position:absolute;inset:0;margin:auto;z-index:-1}
+.pop{animation:pop .34s ease-out}
+@keyframes pop{45%{transform:scale(1.14)}}
+.result{background:#fff4d3;border:2px solid #dfbe72;border-radius:1em;padding:1em}
+.result .graph{display:flex;gap:.16em;flex-wrap:wrap;align-items:center}
+.bar{height:.65em;border-radius:99px;background:#55aeaa;min-width:0}
+.track{background:#e3e7cd;border-radius:99px}
+.result dl{margin:0;display:grid;gap:.45em}
+.result dd{margin:.15em 0 0}
+.foot{font-size:.76em}
+.result a{color:var(--ink);text-underline-offset:.18em}
+.voice .note:empty{display:none}
+dialog{width:min(92%,960px);max-height:88dvh;overflow:auto;color:var(--deep);font-size:clamp(17px,1.25vw,31px)}
+dialog::backdrop{background:#114955a8}
+dialog label{display:grid;gap:.25em;font-weight:750}
+input,textarea,select{width:100%;min-height:56px;padding:.4em .6em;border:2px solid #8ab8ae;border-radius:.55em;background:#fffdf8;color:var(--deep);user-select:text}
+dialog .sentence{font-size:1.25em}
+@media(max-width:900px){.cover{grid-template-columns:1fr;min-height:0}.cover .art{aspect-ratio:2.5}.cover nav{max-width:none}header .brand{margin-left:0}.voice .art{aspect-ratio:3}.scene-art{width:46%}}
+@media(max-width:580px){.voices,.choices{grid-template-columns:1fr}.cover .art{order:-1}header{gap:.4em}.sentence{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<header>
+  <span>우리 반 목소리로 다시 쓰는 바다 그림책</span>
+  <span class="brand">잇:다 AI 러닝랩</span>
+  <button id="fullscreen">전체 화면</button><button id="home">처음으로</button><button id="mute" aria-pressed="false">소리 끄기</button>
+  <button id="settings" aria-label="선생님 설정, 2초 길게 누르기" title="선생님 설정 · 2초 길게 누르기">⚙</button>
+</header>
+<main id="app"></main>
+<dialog id="teacher" class="sheet"><form id="editor" class="stack"></form></dialog>
+<script>
+'use strict';
+const scenes = [
+  '아이가 V 엄마와 함께 V 바닷가에 왔어요.',
+  '파도가 출렁출렁 밀려오자 V 아이가 깜짝 놀랐어요.',
+  '아이가 말했어요. V "어흥! 나는 하나도 안 무서워!"',
+  '아이는 V 파도와 첨벙첨벙 V 신나게 놀았어요.',
+  '큰 파도가 철썩! V 아이 옷이 흠뻑 젖었어요.',
+  '파도가 V 조개와 불가사리를 V 두고 갔어요.',
+  '그런데 이번에는 V 파도가 페트병과 타이어를 V 두고 갔어요.',
+  '아기 바다거북 토토가 말했어요. V "비닐은 먹이가 아니에요."',
+  '아이와 갈매기와 토토가 V 바닷가를 함께 치웠어요.',
+  '"파도야, V 다시 놀자! V 바다를 지켜 줄게!"'
+];
+const questions = [
+  ['파도가 V 아이에게 V 밀려와요.', '파도가아 V 이에게밀 V 려와요.'],
+  ['아이가 파도에게 V "어흥!" 하고 소리쳐요.', '아이가 파 V 도에게 "어흥!" 하 V 고 소리쳐요.'],
+  ['파도가 조개와 불가사리를 V 두고 가요.', '파도가 조 V 개와 불가 V 사리를 두고 가요.'],
+  ['토토가 V 모래 위를 V 뒤뚱뒤뚱 기어가요.', '토토가 모 V 래 위를 뒤뚱 V 뒤뚱 기어가요.']
+];
+const reasons = ['마음이 느껴져요', '또박또박 들려요', '너무 빨라요', '다 똑같이 들려요'];
+const titles = ['어느 쪽이 자연스러울까?', 'V 놀이', '목소리 실험'];
+const assets = {
+  home: 'bg-home', beach: 'bg-beach', mic: 'toto-mic', happy: 'toto-happy',
+  thinking: 'toto-thinking', cheer: 'toto-cheer', star: 'reward-star',
+  computer: 'voice-computer', classroom: 'voice-class',
+  scenes: Array.from({length:10}, (_, i) => 'scene-' + String(i + 1).padStart(2, '0'))
+};
+const key = 'itda-voice-lab-settings-v1';
+const pausePattern = /(?:^|\s)V(?=\s|$)/g;
+const wordsOf = text => text.trim().split(/\s+/).filter(Boolean);
+function parseScene(text) {
+  const words = [];
+  const pauses = [];
+  for (const word of wordsOf(text)) {
+    if (word === 'V') pauses.push(words.length - 1);
+    else words.push(word);
+  }
+  return {text: words.join(' '), pauses};
+}
+const defaults = {scenes: scenes.map(parseScene), questions, rate: 1};
+let config = structuredClone(defaults);
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved?.scenes?.length === 10 && saved.scenes.every(item =>
+    typeof item?.text === 'string' && item.text.trim() && Array.isArray(item.pauses)) &&
+    saved.questions?.length === 4 && saved.questions.every(pair =>
+      Array.isArray(pair) && pair.length === 2 && pair.every(value => typeof value === 'string' && value.trim()))) {
+    config = {...saved, rate: saved.rate === .75 ? .75 : 1};
+  }
+} catch {}
+const $ = (selector, root = document) => root.querySelector(selector);
+const app = $('#app');
+const dialog = $('#teacher');
+const editor = $('#editor');
+const synth = window.speechSynthesis;
+const sceneMarks = Array.from({length:10}, () => new Set());
+const rewarded = new Set();
+const picks = Array(4).fill(null);
+const counts = [0,0,0,0];
+// Register delivered files here. Unlisted artwork uses the paper placeholders.
+const artworkFiles = new Map([
+  // [assets.mic, 'toto-mic.webp'],
+]);
+
+let screen = 'home', scene = 0, quiz = 0, stars = 0, showGuide = false;
+let slow = false, muted = false, reading = 0, speech = 0;
+let audio, currentUtterance, turnTimer, hold, draft, editScene, editQuiz;
+const escape = value => String(value).replace(/[&<>"']/g, char =>
+  ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
+const button = (label, attrs = '') => '<button type="button" ' + attrs + '>' + label + '</button>';
+const action = (name, label, attrs = '') => button(label, 'data-action="' + name + '" ' + attrs);
+const pressed = value => 'aria-pressed="' + value + '"';
+function image(name, extra = '') {
+  return '<img alt="" hidden data-image="' + name + '" ' + extra + '>';
+}
+function hydrateArt(root) {
+  root.querySelectorAll('[data-image]').forEach(img => {
+    const name = img.dataset.image;
+    const file = artworkFiles.get(name);
+    if (!file) return;
+    img.addEventListener('load', () => { img.hidden = false; }, {once:true});
+    img.src = 'assets/' + file;
+  });
+}
+function art(name, background = '', extra = '') {
+  return '<div aria-hidden="true" class="art ' + extra + '">' +
+    (background ? image(background, 'class="background"') : '') +
+    '<span class="shell"></span>' + image(name) + '</div>';
+}
+function tone(kind) {
+  if (muted) return;
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+    const patterns = {click:[750], star:[620,830,1100], clap:[130,175,140]};
+    patterns[kind].forEach((hz, index) => {
+      const start = audio.currentTime + index * .075;
+      const oscillator = audio.createOscillator();
+      const envelope = audio.createGain();
+      oscillator.type = kind === 'clap' ? 'triangle' : 'sine';
+      oscillator.frequency.setValueAtTime(hz, start);
+      oscillator.frequency.exponentialRampToValueAtTime(hz * .7, start + .09);
+      envelope.gain.setValueAtTime(.09, start);
+      envelope.gain.exponentialRampToValueAtTime(.001, start + .12);
+      oscillator.connect(envelope).connect(audio.destination);
+      oscillator.start(start);
+      oscillator.stop(start + .13);
+    });
+  } catch {}
+}
+function stopReading() {
+  reading++;
+  app.querySelectorAll('.lit').forEach(node => node.classList.remove('lit'));
+}
+function stopSpeech() {
+  speech++;
+  currentUtterance = null;
+  synth?.cancel();
+}
+function stopActivity() {
+  stopReading();
+  stopSpeech();
+  clearTimeout(turnTimer);
+}
+function links(selected, count, name) {
+  return '<div class="progress" role="group" aria-label="' +
+    (name === 'scene' ? '장면 글' : '문제') + '">' + Array.from({length:count}, (_, i) =>
+    action(name + ':' + i, i + 1, pressed(i === selected))).join('') + '</div>';
+}
+function star(label = '') {
+  return '<span class="star" aria-hidden="true">' + image(assets.star) + label + '</span>';
+}
+function homeMarkup() {
+  return '<section class="sheet cover"><div class="stack"><h1 tabindex="-1">또박또박<br>목소리 실험실</h1><nav aria-label="읽기 활동">' +
+    titles.map((title,i) => action('go:' + i, '<span aria-hidden="true">' + (i + 1) + '</span>' + title,
+      'class="' + (i === 1 ? 'warm' : 'primary') + '"')).join('') + '</nav></div>' +
+    art(assets.mic, assets.home) + '</section>';
+}
+function quizMarkup() {
+  const picked = picks[quiz];
+  const options = config.questions[quiz].map((text, index) => {
+    const isPicked = picked === index;
+    let character = 0;
+    const sentence = text.split(/(\s+V\s+)/).map(part =>
+      /^\s+V\s+$/.test(part) ? ' <span class="vmark" data-pause>V</span> ' :
+        Array.from(part, letter => /\s/.test(letter) ? ' ' :
+          '<span data-letter="' + character++ + '">' + escape(letter) + '</span>').join('')).join('');
+    return action('pick:' + index, '<b>' + ['①','②'][index] + '</b>' + sentence,
+      'class="choice ' + (isPicked ? (index === 0 ? 'victory' : 'try') : '') + '" ' + pressed(isPicked));
+  }).join('');
+  return '<div class="row between"><h2 tabindex="-1">' + titles[0] + '</h2>' + links(quiz, 4, 'quiz') +
+    '</div><div class="choices">' + options + '</div><div class="row between">' +
+    action('quiz-read', '읽어 보기', 'class="primary"' + (picked === null ? ' disabled' : '')) +
+    (quiz < 3 ? action('next-quiz', '다음 문제') : '') +
+    '</div><div class="feedback note" aria-live="polite">' +
+    (picked === 0 ? image(assets.happy) + star() + '자연스럽게 들려요!' :
+      picked === 1 ? image(assets.thinking) + '낱말 가운데에서 끊으면 뜻이 이상해져요.' : '') + '</div>';
+}
+function sentenceMarkup(text, marks, guide = [], mode = 'gap') {
+  const words = wordsOf(text);
+  return '<div class="sentence">' + words.map((word, index) => {
+    const active = marks.has(index);
+    const suggested = guide.includes(index);
+    const label = '‘' + word + '’ 뒤 V' + (suggested ? ', 선생님이 생각한 자리' : '');
+    const gap = index === words.length - 1 ? '' : action(mode + ':' + index,
+      active ? 'V' + (suggested ? '<small aria-hidden="true">V</small>' : '') : suggested ? 'V' : '<span aria-hidden="true">·</span>',
+      'class="gap' + (suggested ? ' preview' : '') + '" ' + pressed(active) + ' aria-label="' + escape(label) + '"');
+    return '<span class="word-unit"><span class="word" data-word="' + index + '">' + escape(word) + '</span>' + gap + '</span>';
+  }).join('') + '</div>';
+}
+function playMarkup() {
+  const data = config.scenes[scene];
+  return '<div class="row between"><h2 tabindex="-1">V 놀이</h2>' + links(scene, 10, 'scene') + '</div>' +
+    sentenceMarkup(data.text, sceneMarks[scene], showGuide ? data.pauses : []) +
+    art(assets.scenes[scene], assets.beach, 'scene-art') +
+    '<div class="row between"><div class="row">' + action('read', '같이 읽기', 'class="primary"') +
+    action('slow', '천천히', pressed(slow)) + action('normal', '보통', pressed(!slow)) + '</div>' +
+    action('guide', '선생님이 생각한 V 보기', pressed(showGuide)) + '</div>' +
+    '<div class="feedback note" id="play-note" aria-live="polite">' +
+    (showGuide ? '뜻이 잘 들리면 조금 달라도 괜찮아요.' : '') + '</div>';
+}
+function resultMarkup() {
+  const max = Math.max(1, ...counts);
+  return '<section id="result" class="result stack"><h2 tabindex="-1">AI 목소리에 없고 우리 목소리에 있는 것은 무엇일까요?</h2>' +
+    '<div class="graph" aria-label="별 ' + stars + '개">' + Array.from({length:Math.min(stars, 30)}, () => star()).join('') +
+    '<strong>별 ' + stars + '개</strong></div><dl>' + reasons.map((reason, i) =>
+      '<div><dt>' + reason + ' <strong>' + counts[i] + '</strong></dt><dd class="track">' +
+      '<div class="bar" style="width:' + (100 * counts[i] / max) + '%"></div></dd></div>').join('') +
+    '</dl><p><a href="../../../materials/lo-1/sheets/p-07.jpg" target="_blank" rel="noopener">활동지 ③-7</a> 3번에 동그라미 해요.</p>' +
+    action('back-voice', '목소리 실험으로', 'class="primary"') + '</section>';
+}
+function voiceMarkup() {
+  return '<div class="row between"><h2 tabindex="-1">목소리 실험</h2>' + links(scene, 10, 'scene') +
+    '</div><p class="sentence">' + escape(config.scenes[scene].text) + '</p><div class="voices">' +
+    '<section class="voice"><strong>AI 읽어 주기 목소리</strong>' + art(assets.computer) +
+    action('listen', '들어 보기', 'class="primary"') + '<p class="note" id="voice-note" aria-live="polite"></p></section>' +
+    '<section class="voice class" id="class-card"><strong>우리 반 목소리</strong>' + art(assets.classroom) +
+    action('turn', '우리 차례!', 'class="warm"') + '<p class="note" id="turn-note" aria-live="polite"></p></section></div>' +
+    '<div class="row">' + action('star', '별 붙이기', 'class="warm"') +
+    '<span id="star-count" aria-live="polite">' + star(stars) + '<span class="foot"> 별 ' + stars + '개</span></span>' +
+    reasons.map((reason, i) => action('reason:' + i, reason + ' <strong>' + counts[i] + '</strong>')).join('') +
+    action('summary', '정리하기', 'class="primary"') + '</div>' +
+    '<p class="foot">AI 읽어 주기 목소리는 컴퓨터가 글자를 소리로 바꾼 거예요. 우리는 선생님 화면에서 함께 들어요.</p>';
+}
+function render(focus) {
+  const markup = {home: homeMarkup, quiz: quizMarkup, play: playMarkup, voice: voiceMarkup, result: resultMarkup};
+  app.innerHTML = screen === 'home' ? homeMarkup() : '<section class="sheet stack">' + markup[screen]() + '</section>';
+  hydrateArt(app);
+  if (focus) $(focus, app)?.focus({preventScroll:true});
+}
+function go(next) {
+  stopActivity();
+  screen = next;
+  render('h1,h2');
+  window.scrollTo(0,0);
+}
+const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+async function readQuiz() {
+  stopReading();
+  const run = reading;
+  const option = $('[data-action="pick:' + picks[quiz] + '"]', app);
+  if (!option) return;
+  for (const node of option.querySelectorAll('[data-letter],[data-pause]')) {
+    if (run !== reading) return;
+    node.classList.add('lit');
+    await delay(node.hasAttribute('data-pause') ? 600 : 105);
+    node.classList.remove('lit');
+  }
+}
+async function readScene() {
+  stopReading();
+  const run = reading;
+  const groups = [[]];
+  app.querySelectorAll('[data-word]').forEach((node, i) => {
+    groups.at(-1).push(node);
+    if (sceneMarks[scene].has(i)) groups.push([]);
+  });
+  for (const group of groups) {
+    if (run !== reading || !group.length) return;
+    group.forEach(node => node.classList.add('lit'));
+    await delay(Math.max(620, group.length * (slow ? 530 : 340)));
+    group.forEach(node => node.classList.remove('lit'));
+    if (run !== reading) return;
+    if (group !== groups.at(-1)) await delay(600);
+  }
+}
+function listen() {
+  stopSpeech();
+  endTurn();
+  const run = speech;
+  const note = $('#voice-note');
+  const missing = '이 기기에는 한국어 읽어 주기 목소리가 없어요. 다른 기기에서 열어 주세요.';
+  note.textContent = '';
+  const voice = synth?.getVoices().find(item => /^ko(?:[-_]|$)/i.test(item.lang) && item.localService);
+  if (!voice || !window.SpeechSynthesisUtterance) {
+    note.textContent = missing;
+    return;
+  }
+  const utterance = new SpeechSynthesisUtterance(config.scenes[scene].text);
+  currentUtterance = utterance;
+  utterance.lang = 'ko-KR';
+  utterance.voice = voice;
+  utterance.rate = config.rate;
+  utterance.onend = () => { if (run === speech) currentUtterance = null; };
+  utterance.onerror = () => {
+    if (run === speech) {
+      currentUtterance = null;
+      note.textContent = missing;
+    }
+  };
+  try { synth.speak(utterance); } catch { note.textContent = missing; }
+}
+function endTurn() {
+  clearTimeout(turnTimer);
+  $('#class-card')?.classList.remove('turn');
+  if ($('#turn-note')) $('#turn-note').textContent = '';
+}
+function turn() {
+  stopSpeech();
+  $('#voice-note').textContent = '';
+  endTurn();
+  const card = $('#class-card');
+  // Restart the animation even on rapid repeat presses.
+  void card.offsetWidth;
+  card.classList.add('turn');
+  $('#turn-note').textContent = '지금 읽어요!';
+  turnTimer = setTimeout(endTurn, 12000);
+}
+synth?.getVoices();
+app.addEventListener('click', event => {
+  const control = event.target.closest('[data-action]');
+  if (!control) return;
+  const [name, value] = control.dataset.action.split(':');
+  const i = Number(value);
+  const redraw = () => render('[data-action="' + control.dataset.action + '"]');
+  switch (name) {
+    case 'go': go(['quiz','play','voice'][i]); break;
+    case 'quiz': case 'next-quiz':
+      stopReading();
+      quiz = name === 'next-quiz' ? quiz + 1 : i;
+      render('[data-action="quiz:' + quiz + '"]');
+      break;
+    case 'pick':
+      stopReading();
+      if (i === 0 && picks[quiz] !== 0) tone('star');
+      picks[quiz] = i;
+      redraw();
+      break;
+    case 'quiz-read': readQuiz(); break;
+    case 'scene': stopActivity(); scene = i; redraw(); break;
+    case 'gap': {
+      stopReading();
+      const marks = sceneMarks[scene];
+      if (marks.has(i)) marks.delete(i); else marks.add(i);
+      tone('click');
+      redraw();
+      const expected = config.scenes[scene].pauses;
+      if (expected.length && expected.every(position => marks.has(position))) {
+        const note = $('#play-note');
+        note.insertAdjacentHTML('afterbegin', image(assets.cheer) + star());
+        note.classList.add('pop');
+        note.append(' 토토의 박수!');
+        hydrateArt(note);
+        if (!rewarded.has(scene)) {
+          rewarded.add(scene);
+          tone('clap');
+        }
+      } else rewarded.delete(scene);
+      break;
+    }
+    case 'guide': stopReading(); showGuide = !showGuide; redraw(); break;
+    case 'read': readScene(); break;
+    case 'slow': case 'normal': stopReading(); slow = name === 'slow'; redraw(); break;
+    case 'listen': listen(); break;
+    case 'turn': turn(); break;
+    case 'star': {
+      stars++;
+      tone('star');
+      const score = $('#star-count');
+      score.innerHTML = star(stars) + '<span class="foot"> 별 ' + stars + '개</span>';
+      score.classList.remove('pop');
+      void score.offsetWidth;
+      score.classList.add('pop');
+      hydrateArt(score);
+      break;
+    }
+    case 'reason':
+      counts[i]++;
+      $('strong', control).textContent = counts[i];
+      break;
+    case 'summary': go('result'); break;
+    case 'back-voice': go('voice'); break;
+  }
+});
+$('#home').addEventListener('click', () => go('home'));
+$('#mute').addEventListener('click', event => {
+  muted = !muted;
+  event.currentTarget.textContent = muted ? '소리 켜기' : '소리 끄기';
+  event.currentTarget.setAttribute('aria-pressed', muted);
+  if (muted) audio?.suspend().catch(() => {});
+});
+$('#fullscreen').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {}
+});
+document.addEventListener('fullscreenchange', () => {
+  $('#fullscreen').textContent = document.fullscreenElement ? '전체 화면 닫기' : '전체 화면';
+});
+function choices(count, selected) {
+  return Array.from({length:count}, (_, i) => '<option value="' + i + '"' +
+    (i === selected ? ' selected' : '') + '>' + (i + 1) + '</option>').join('');
+}
+function drawEditor(focus) {
+  const item = draft.scenes[editScene];
+  editor.innerHTML = '<div class="row between"><h2>선생님 설정</h2>' + action('close', '닫기') + '</div>' +
+    '<label>장면 글<select id="edit-scene">' + choices(10, editScene) + '</select></label>' +
+    '<label>장면 글 고쳐 쓰기<textarea id="scene-text" required rows="2">' + escape(item.text) + '</textarea></label>' +
+    '<div id="edit-pauses"></div><label>어느 쪽이 자연스러울까? 문제<select id="edit-quiz">' +
+    choices(4, editQuiz) + '</select></label>' +
+    draft.questions[editQuiz].map((text,i) => '<label>' + ['① 정답','② 다른 읽기'][i] +
+      '<input required data-option="' + i + '" value="' + escape(text) + '"></label>').join('') +
+    '<label>읽어 주기 빠르기<select id="edit-rate"><option value="0.75">느리게</option><option value="1">보통</option></select></label>' +
+    '<div class="row">' + action('save','저장','class="primary"') + '<p class="note" id="save-note" aria-live="polite"></p></div>';
+  $('#edit-rate').value = draft.rate;
+  drawPauses();
+  if (focus) $(focus, editor)?.focus();
+}
+function drawPauses(focus) {
+  const item = draft.scenes[editScene];
+  $('#edit-pauses').innerHTML = sentenceMarkup(item.text, new Set(item.pauses), [], 'edit-gap');
+  if (focus != null) $('[data-action="edit-gap:' + focus + '"]', editor)?.focus();
+}
+function openTeacher() {
+  if (dialog.open) return;
+  stopActivity();
+  endTurn();
+  draft = structuredClone(config);
+  editScene = scene;
+  editQuiz = quiz;
+  drawEditor();
+  dialog.showModal();
+}
+const gear = $('#settings');
+function cancelHold() { clearTimeout(hold); }
+function beginHold() {
+  cancelHold();
+  hold = setTimeout(openTeacher, 2000);
+}
+gear.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  gear.setPointerCapture(event.pointerId);
+  beginHold();
+});
+for (const event of ['pointerup','pointercancel','lostpointercapture','blur']) gear.addEventListener(event,cancelHold);
+gear.addEventListener('contextmenu', event => event.preventDefault());
+gear.addEventListener('keydown', event => {
+  if (!['Enter',' '].includes(event.key)) return;
+  event.preventDefault();
+  if (!event.repeat) beginHold();
+});
+gear.addEventListener('keyup', cancelHold);
+editor.addEventListener('submit', event => event.preventDefault());
+editor.addEventListener('input', event => {
+  const target = event.target;
+  if (target.id === 'scene-text') {
+    const item = draft.scenes[editScene];
+    const text = wordsOf(target.value).join(' ');
+    if (text === item.text) return;
+    const before = wordsOf(item.text), after = wordsOf(text);
+    item.pauses = item.pauses.filter(i => i + 1 < after.length &&
+      before[i] === after[i] && before[i+1] === after[i+1]);
+    item.text = text;
+    drawPauses();
+  }
+  if (target.dataset.option != null) draft.questions[editQuiz][Number(target.dataset.option)] = target.value;
+});
+editor.addEventListener('change', event => {
+  const value = Number(event.target.value);
+  if (event.target.id === 'edit-scene') { editScene = value; drawEditor('#edit-scene'); }
+  if (event.target.id === 'edit-quiz') { editQuiz = value; drawEditor('#edit-quiz'); }
+  if (event.target.id === 'edit-rate') draft.rate = value;
+});
+editor.addEventListener('click', event => {
+  const control = event.target.closest('[data-action]');
+  if (!control) return;
+  const [name, value] = control.dataset.action.split(':');
+  if (name === 'close') dialog.close();
+  if (name === 'edit-gap') {
+    const item = draft.scenes[editScene];
+    const i = Number(value);
+    item.pauses = item.pauses.includes(i) ? item.pauses.filter(position => position !== i) : [...item.pauses, i];
+    drawPauses(i);
+  }
+  if (name === 'save') {
+    const note = $('#save-note');
+    const blankScene = draft.scenes.findIndex(item => !item.text);
+    if (blankScene >= 0) {
+      editScene = blankScene;
+      drawEditor('#scene-text');
+      $('#save-note').textContent = '장면 글을 써 주세요.';
+      return;
+    }
+    const blankQuiz = draft.questions.findIndex(pair => pair.some(text => !text.replace(pausePattern, '').trim()));
+    if (blankQuiz >= 0) {
+      editQuiz = blankQuiz;
+      drawEditor();
+      $('#save-note').textContent = '①과 ②에 읽을 글을 써 주세요.';
+      return;
+    }
+    draft.scenes.forEach((item, i) => {
+      if (item.text !== config.scenes[i].text) sceneMarks[i].clear();
+      if (item.text !== config.scenes[i].text || item.pauses.join() !== config.scenes[i].pauses.join()) rewarded.delete(i);
+    });
+    draft.questions.forEach((pair, i) => {
+      if (pair.some((text,j) => text !== config.questions[i][j])) picks[i] = null;
+    });
+    config = structuredClone(draft);
+    render();
+    try {
+      localStorage.setItem(key, JSON.stringify(config));
+      dialog.close();
+    } catch {
+      note.textContent = '이 기기에 저장할 수 없어요. 지금 화면에는 적용했어요.';
+    }
+  }
+});
+window.addEventListener('pagehide', stopActivity);
+render();
+</script>
+</html>
