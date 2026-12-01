@@ -372,6 +372,7 @@ header nav{align-items:center}
 .res-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .res-list .res-slot{min-width:0;width:100%;box-sizing:border-box}
 .res-list .res-slot.wide{grid-column:1/-1}
+.res-list .res-note{word-break:keep-all}.res-list span.res-note,.res-list .res-note span{display:inline;padding:0;margin:0;background:none;border-radius:0;min-width:0;font-size:inherit;color:inherit}.res-list .res-note .ni{white-space:nowrap}.res-list .res-note .ni.l{white-space:normal}
 .res-list .res-open .res-note{max-width:none}
 @media (max-width:640px){.res-list{grid-template-columns:1fr}}
 .res-list a,.res-list span{display:inline-flex;flex-direction:column;padding:10px 16px;border-radius:12px;background:#fff;font-size:15px;min-width:150px}
@@ -945,11 +946,13 @@ function resGroups(res){
     return {sl,g:[sl.t,items],plan,sum};
   });
 }
+/* 칸 안내 글: 이름(「…」, ' · '로 나뉜 덩어리)이 중간에서 끊기지 않게 덩어리마다 묶음. 긴 덩어리는 낱말 단위로만 줄바꿈 */
+function noteHtml(t){return String(t).split(/\s+·\s+/).map(seg=>(seg.match(/「[^」]*」(?:\([^)]*\))?|[^「]+/g)||[seg]).map(p=>p.trim()).filter(Boolean).map(p=>p.length>22?`<span class="ni l">${esc(p).replace(/(\S*\([^)]*\)\S*)/g,'<span class="ni">$1</span>')}</span>`:`<span class="ni">${esc(p)}</span>`).join(" ")).join(" · ");}
 function resBtn({sl,g,plan,sum},i){
   const items=g[1], cls=sl.wide?" wide":"";
-  if(!items.length) return `<span class="res-slot${cls}"><small>${esc(sl.t)} · 준비 중</small>${plan.length?esc(plan.join(" · ")):"곧 올라와요"}</span>`;
+  if(!items.length) return `<span class="res-slot${cls}"><small>${esc(sl.t)} · 준비 중</small>${plan.length?`<span class="res-note">${noteHtml(plan.join(" · "))}</span>`:"곧 올라와요"}</span>`;
   const isImg=items.every(x=>x.img), cnt=isImg?items.reduce((a,x)=>a+x.img.length,0):items.length;
-  return `<button type="button" class="res-open res-slot${cls}" data-ri="${i}"><small>${cnt}${isImg?sl.unit:"개"}</small>${esc(sl.t)}<em class="res-note">${sum&&sum.length?esc(sum.join(" · ")):items.map(x=>esc(x.n)).join(" · ")}</em></button>`;
+  return `<button type="button" class="res-open res-slot${cls}" data-ri="${i}"><small>${cnt}${isImg?sl.unit:"개"}</small>${esc(sl.t)}<em class="res-note">${noteHtml(sum&&sum.length?sum.join(" · "):items.map(x=>x.n).join(" · "))}</em></button>`;
 }
 function resBlock(res){const G=resGroups(res);return {html:`<div class="res"><h4>자료</h4><div class="res-list">${G.map(resBtn).join("")}</div></div>`,G};}
 function openViewer(g){
