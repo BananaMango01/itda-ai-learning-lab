@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
+<link rel="preload" href="./assets/fonts/Jua-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <title>편지 조립 공장</title>
 <style>
+@font-face{font-family:Jua;src:url("./assets/fonts/Jua-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+h1,h2,h3,.eyebrow,.major,.team-title,.stamp-card,.slot,.signature,.award,.protect{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400!important}
 :root{--ink:#2f2a26;--cream:#fdf8ee;--red:#d9534f;--blue:#2e5eaa;--green:#6baa75;--orange:#e8a23a;--sky:#8fd0ee;--yellow:#ffd45c;--pink:#f7a8b8;--mail:repeating-linear-gradient(132deg,var(--red) 0 12px,var(--cream) 12px 24px,var(--blue) 24px 36px,var(--cream) 36px 48px)}
 *{box-sizing:border-box}
-body{display:flex;flex-direction:column;margin:0;color:var(--ink);font-family:system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;background:var(--mail);padding:8px;min-height:100dvh}
+body{display:flex;flex-direction:column;margin:0;color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;background:var(--mail);padding:8px;min-height:100dvh}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:2px solid var(--ink);border-radius:16px;background:var(--yellow);font-weight:850;min-height:56px;padding:.22em .72em;box-shadow:0 4px #2f2a26;touch-action:manipulation}
 button:active{transform:translateY(3px);box-shadow:0 1px #2f2a26}
@@ -27,11 +30,12 @@ main::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
 .intro-copy{padding:clamp(12px,4vw,120px);padding-right:0}
 .eyebrow{background:var(--cream);display:inline-block;border:2px solid var(--ink);border-radius:100px;padding:.35em 1em;font-weight:850;font-size:clamp(17px,1.4vw,44px)}
 h1,h2,p{margin:0}
-h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.07em;line-height:1.04;margin:.24em 0;text-shadow:3px 3px #fff4d5}
+h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.025em;line-height:1.04;margin:.24em 0;text-shadow:3px 3px #fff4d5}
 .intro p{font-size:clamp(19px,1.7vw,54px);font-weight:750;margin:.5em 0 1.2em}
 .major{font-size:clamp(32px,2.2vw,72px)}
 .factory-stage{min-width:0;position:relative;border:4px solid #3a5a66;border-radius:48% 48% 26px 26px;background:linear-gradient(#6eb9d4,#c6e8de 65%,#f9d895 65%,#e7aa6c);box-shadow:7px 8px #453b3540,inset 0 0 0 7px #fff6d798;overflow:hidden}
 .factory-stage svg{display:block;width:100%;max-height:72vh}
+.asset-fill,.backdrop{pointer-events:none}
 .asset-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .factory-stage>.asset-fill{object-fit:contain}
 .factory-stage:has(>[data-image="factory-post-machine"]:not([hidden])){background:radial-gradient(ellipse at 55% 66%,#f9e8b9e8 14%,#e1f0e1b8 52%,#d5eadcaa 74%,#9ec9c7a8);border-radius:40% 40% 26px 26px}
@@ -73,7 +77,7 @@ main:has(.backdrop:not([hidden]))::after{background:linear-gradient(105deg,#fff3
 .protect:has(img:not([hidden])) svg{display:none}
 .protect:has(img:not([hidden])){grid-template-rows:auto auto;gap:0}
 .reaction{display:inline-block;align-self:stretch;position:relative;width:2em;flex:none;margin-right:.35em}
-.reaction:has(img[hidden]){display:none}
+.reaction:not(:has(img)){display:none}
 .feedback{min-height:2.7em;display:flex;align-items:center;padding:.32em .6em;font-size:clamp(16px,1.28vw,44px);font-weight:800}
 .postcard{margin:0 10px 10px;padding:8px 10px;background:linear-gradient(var(--cream),#fffbef) padding-box,var(--mail) border-box;border:6px solid transparent;border-radius:16px;box-shadow:0 4px #332c242f}
 .postcard h3{font-size:clamp(23px,1.9vw,64px);margin:0 0 .15em}
@@ -155,7 +159,40 @@ dialog footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
   </nav>
 </header>
 <p class="rotate">가로로 돌려 주세요</p>
-<main id="main"></main>
+<main id="main">
+<img class="backdrop" alt="" data-image="factory-background" src="./assets/factory-background.webp" draggable="false" onerror="this.remove()"><section class="scene intro">
+  <div class="intro-copy"><span class="eyebrow">포롱의 세계 우체국</span><h1>편지 조립 공장</h1><p>편지 조각을 차례대로 모아 소개 편지를 완성해요.</p><button class="major" data-action="start">공장 가동!</button></div>
+  <div class="factory-stage"><svg viewBox="0 0 650 500" aria-hidden="true">
+    <defs>
+      <pattern id="bricks" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 1h46M23 1v13M0 14h46M0 14v12" fill="none" stroke="#84462d" opacity=".18" stroke-width="2"/></pattern>
+      <pattern id="window" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#fff4cf" opacity=".36"/></pattern>
+      <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f8ce79"/><stop offset="1" stop-color="#df916b"/></linearGradient>
+      <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#b3e5e5"/><stop offset="1" stop-color="#66aad3"/></linearGradient>
+      <g id="cog"><path d="M-10-42h20l4 11 10 5 11-3 10 17-8 9v10l8 8-10 17-11-3-10 5-4 11h-20l-4-11-10-5-11 3-10-17 8-8V-3l-8-9 10-17 11 3 10-5z" stroke="#543c48" stroke-width="3"/><circle r="23" fill="#fae4a0" stroke="#543c48" stroke-width="3"/><circle r="8" fill="#6ca4a1" stroke="#543c48" stroke-width="2"/></g>
+    </defs>
+    <path d="M0 160q22-25 49-12 10-32 40-27 25 3 30 24 36-8 50 15ZM424 94q18-20 43-9 12-33 43-26 19 4 26 23 39-10 70 12Z" fill="#fff4d6" opacity=".9"/>
+    <ellipse cx="323" cy="419" rx="267" ry="37" fill="#936b50" opacity=".24"/>
+    <g stroke="#594347" stroke-width="4" stroke-linejoin="round">
+      <path d="M195 238v-99h41v99m178-1V108h37v129" fill="#d66e65"/>
+      <path d="M188 133h55v13h-55zm219-31h51v13h-51z" fill="#efaa82"/>
+      <path d="M126 253h399v153H126z" fill="url(#wall)"/><path d="M126 253h399v153H126z" fill="url(#bricks)" stroke="none"/>
+      <path d="m104 258 66-79h311l66 79z" fill="#c65e64"/>
+      <path d="m114 251 61-64h299l61 64M141 224h367M158 205h332" fill="none" stroke="#ffad96"/>
+      <circle cx="325" cy="220" r="32" fill="#ffdfa1"/><circle cx="325" cy="220" r="23" fill="url(#glass)"/><path d="M302 220h46m-23-23v46"/>
+      <path d="M267 405v-81a57 57 0 0 1 114 0v81z" fill="#447b91"/><path d="M281 405v-80a43 43 0 0 1 86 0v80z" fill="url(#glass)"/>
+      <path d="M281 405v-80a43 43 0 0 1 86 0v80z" fill="url(#window)" stroke="none"/>
+      <path d="M281 350h86m-43-68v123M105 405h437v15H105z" fill="#f4bc73"/>
+      <path d="M141 380H93v-64h-20v80h68" fill="#5f9e99"/>
+      <path d="M54 387v-55a21 21 0 0 1 42 0v55z" fill="#c76064"/><path d="M61 335h27m-30 52h35" stroke="#ffe4ad"/>
+    </g>
+    <g transform="translate(192 327)"><use class="gear" href="#cog" fill="#eca64b"/></g>
+    <g transform="translate(443 310) scale(.8)"><use class="gear" href="#cog" fill="#76ac85"/></g>
+    <g transform="translate(469 367) scale(.52)"><use class="gear" href="#cog" fill="#f0908d"/></g>
+    <path class="smoke" d="M216 116c-43-24-16-51 0-33 19-18 43 12 0 33zm213-25c-34-20-14-42 0-27 15-15 37 10 0 27z" fill="#ffe3d7" stroke="#ae6672" stroke-width="2"/>
+    <path d="M78 435q162-11 235 6t276-4M120 460q166-11 322 1" fill="none" stroke="#ad7b60" opacity=".35" stroke-width="3" stroke-dasharray="9 8"/>
+  </svg><img class="asset-fill" alt="" data-image="factory-post-machine" src="./assets/factory-post-machine.webp" draggable="false" onerror="this.remove()"><img class="asset-fill" alt="" data-image="postal-mailbox" src="./assets/postal-mailbox.webp" draggable="false" onerror="this.remove()"><div class="foreman"><span>포롱 공장장</span><img class="asset-fill" alt="" data-image="factory-porong-hat" src="./assets/factory-porong-hat.webp" draggable="false" onerror="this.remove()"></div></div>
+</section>
+</main>
 <dialog id="dialog" aria-labelledby="dialog-title">
  <div class="dialog-head"><h2 id="dialog-title">교사 설정</h2><button id="close">닫기</button></div>
  <form id="gate">
@@ -178,6 +215,7 @@ dialog footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 <script>
 "use strict";
 const main = document.querySelector("#main");
+const homeMarkup = main.innerHTML;
 const $ = selector => document.querySelector(selector);
 const categories = ["첫인사와 별명", "내 모습", "좋아하는 것", "잘하는 것", "같이 하자"];
 const stripes = ["#e4827b", "#86b5e5", "#f7a8b8", "#ffd45c", "#91c894"];
@@ -225,66 +263,12 @@ function save() {
   try { localStorage.setItem(storageKey, JSON.stringify(config)); return true; }
   catch { return false; }
 }
-// Add approved WebP basenames here once the files are installed in assets/.
-const installedArt = new Set([
-  "factory-background", "factory-post-machine", "factory-protection-box", "factory-porong-hat",
-  "porong-default", "porong-happy", "porong-curious", "porong-surprised", "porong-cheer", "porong-postbag",
-  "postal-envelope", "postal-airplane", "postal-mailbox", "postal-stamp-heart"
-]);
-const imageCache = new Map();
 function art(name, className = "asset-fill") {
-  return '<img class="' + className + '" alt="" data-image="' + name + '" hidden>';
-}
-function mountArt(element) {
-  for (const img of element.querySelectorAll("[data-image]")) {
-    const name = img.dataset.image;
-    if (!installedArt.has(name)) continue;
-    if (!imageCache.has(name)) {
-      imageCache.set(name, new Promise(resolve => {
-        const probe = new Image();
-        probe.onload = () => resolve(probe.src);
-        probe.onerror = () => resolve(null);
-        probe.src = "./assets/" + name + ".webp";
-      }));
-    }
-    imageCache.get(name).then(src => {
-      if (src && img.isConnected) { img.src = src; img.hidden = false; }
-    });
-  }
+  return '<img class="' + className + '" alt="" data-image="' + name +
+    '" src="./assets/' + name + '.webp" draggable="false" onerror="this.remove()">';
 }
 const lock = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 35 8v12q0 11-15 18Q5 31 5 20V8Z" fill="#e9f3c1" stroke="#36554c" stroke-width="2"/><path d="M15 18v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#36554c" stroke-width="3"/><rect x="12" y="17" width="16" height="13" rx="3" fill="#ffd45c" stroke="#36554c" stroke-width="2"/><path d="M20 22v4" stroke="#36554c" stroke-width="2"/></svg>';
 const plane = '<svg viewBox="0 0 112 70" aria-hidden="true"><path d="m4 26 102-22-30 56-24-17-14 16V36zM38 36l68-32-54 39"/></svg>';
-function factory() {
-  return `<svg viewBox="0 0 650 500" aria-hidden="true">
-    <defs>
-      <pattern id="bricks" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 1h46M23 1v13M0 14h46M0 14v12" fill="none" stroke="#84462d" opacity=".18" stroke-width="2"/></pattern>
-      <pattern id="window" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#fff4cf" opacity=".36"/></pattern>
-      <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f8ce79"/><stop offset="1" stop-color="#df916b"/></linearGradient>
-      <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#b3e5e5"/><stop offset="1" stop-color="#66aad3"/></linearGradient>
-      <g id="cog"><path d="M-10-42h20l4 11 10 5 11-3 10 17-8 9v10l8 8-10 17-11-3-10 5-4 11h-20l-4-11-10-5-11 3-10-17 8-8V-3l-8-9 10-17 11 3 10-5z" stroke="#543c48" stroke-width="3"/><circle r="23" fill="#fae4a0" stroke="#543c48" stroke-width="3"/><circle r="8" fill="#6ca4a1" stroke="#543c48" stroke-width="2"/></g>
-    </defs>
-    <path d="M0 160q22-25 49-12 10-32 40-27 25 3 30 24 36-8 50 15ZM424 94q18-20 43-9 12-33 43-26 19 4 26 23 39-10 70 12Z" fill="#fff4d6" opacity=".9"/>
-    <ellipse cx="323" cy="419" rx="267" ry="37" fill="#936b50" opacity=".24"/>
-    <g stroke="#594347" stroke-width="4" stroke-linejoin="round">
-      <path d="M195 238v-99h41v99m178-1V108h37v129" fill="#d66e65"/>
-      <path d="M188 133h55v13h-55zm219-31h51v13h-51z" fill="#efaa82"/>
-      <path d="M126 253h399v153H126z" fill="url(#wall)"/><path d="M126 253h399v153H126z" fill="url(#bricks)" stroke="none"/>
-      <path d="m104 258 66-79h311l66 79z" fill="#c65e64"/>
-      <path d="m114 251 61-64h299l61 64M141 224h367M158 205h332" fill="none" stroke="#ffad96"/>
-      <circle cx="325" cy="220" r="32" fill="#ffdfa1"/><circle cx="325" cy="220" r="23" fill="url(#glass)"/><path d="M302 220h46m-23-23v46"/>
-      <path d="M267 405v-81a57 57 0 0 1 114 0v81z" fill="#447b91"/><path d="M281 405v-80a43 43 0 0 1 86 0v80z" fill="url(#glass)"/>
-      <path d="M281 405v-80a43 43 0 0 1 86 0v80z" fill="url(#window)" stroke="none"/>
-      <path d="M281 350h86m-43-68v123M105 405h437v15H105z" fill="#f4bc73"/>
-      <path d="M141 380H93v-64h-20v80h68" fill="#5f9e99"/>
-      <path d="M54 387v-55a21 21 0 0 1 42 0v55z" fill="#c76064"/><path d="M61 335h27m-30 52h35" stroke="#ffe4ad"/>
-    </g>
-    <g transform="translate(192 327)"><use class="gear" href="#cog" fill="#eca64b"/></g>
-    <g transform="translate(443 310) scale(.8)"><use class="gear" href="#cog" fill="#76ac85"/></g>
-    <g transform="translate(469 367) scale(.52)"><use class="gear" href="#cog" fill="#f0908d"/></g>
-    <path class="smoke" d="M216 116c-43-24-16-51 0-33 19-18 43 12 0 33zm213-25c-34-20-14-42 0-27 15-15 37 10 0 27z" fill="#ffe3d7" stroke="#ae6672" stroke-width="2"/>
-    <path d="M78 435q162-11 235 6t276-4M120 460q166-11 322 1" fill="none" stroke="#ad7b60" opacity=".35" stroke-width="3" stroke-dasharray="9 8"/>
-  </svg>`;
-}
 let phase = "intro";
 let states = [];
 let turn = 0;
@@ -293,31 +277,49 @@ let serial = 0;
 let lastBeat = 0;
 let machineTime = 0;
 let audio;
+let audioOutput;
+let resuming;
 const pointers = new Map();
 const effects = {
-  click:[[480,.07,"triangle"],[740,.09,"sine"]], stamp:[[105,.14,"triangle"]],
+  start:[[523,.1,"triangle"],[659,.1,"triangle"],[784,.17,"sine"]],
+  click:[[480,.08,"triangle"],[740,.12,"sine"]], stamp:[[155,.14,"triangle"]],
   lock:[[290,.07,"square"],[530,.13,"triangle"]], fold:[[230,.13,"sine"]],
   flight:[[780,.13,"sine"],[1050,.12,"sine"]], cheer:[[523,.09,"sine"],[659,.09,"sine"],[784,.11,"sine"]],
-  motor:[[72,.045,"triangle"],[57,.05,"triangle"]]
+  motor:[[146,.055,"triangle"],[110,.07,"triangle"]]
 };
 function enableAudio() {
   if (config.muted) return;
   try {
-    audio ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume().catch(() => {});
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      audioOutput = audio.createGain();
+      const limiter = audio.createDynamicsCompressor();
+      audioOutput.connect(limiter).connect(audio.destination);
+    }
+    if (audio.state !== "running" && !resuming) {
+      resuming = audio.resume().catch(() => {}).finally(() => { resuming = null; });
+    }
   } catch {}
 }
 function playSound(effect) {
-  if (config.muted || audio?.state !== "running") return;
-  let time = audio.currentTime;
+  if (config.muted || !audioOutput) return;
+  if (audio.state === "running") emitSound(effect);
+  else if (effect !== "motor") resuming?.then(() => {
+    if (!config.muted && audio.state === "running") emitSound(effect);
+  });
+}
+function emitSound(effect) {
+  let time = audio.currentTime + .01;
   for (const [frequency, duration, type] of effects[effect]) {
     const note = audio.createOscillator();
     const volume = audio.createGain();
     note.type = type;
     note.frequency.value = frequency;
-    volume.gain.setValueAtTime(effect === "motor" ? .009 : .055, time);
+    volume.gain.setValueAtTime(.001, time);
+    volume.gain.linearRampToValueAtTime(effect === "motor" ? .025 : .18, time + .009);
     volume.gain.exponentialRampToValueAtTime(.001, time + duration);
-    note.connect(volume).connect(audio.destination);
+    note.connect(volume).connect(audioOutput);
+    note.onended = () => { note.disconnect(); volume.disconnect(); };
     note.start(time);
     note.stop(time + duration);
     time += duration;
@@ -325,6 +327,7 @@ function playSound(effect) {
 }
 function syncPreferences() {
   document.body.classList.toggle("reduce", config.motion);
+  if (audioOutput) audioOutput.gain.value = config.muted ? 0 : 1;
   $("#sound").textContent = config.muted ? "소리 켜기" : "소리 끄기";
   $("#sound").setAttribute("aria-pressed", String(config.muted));
   main.style.setProperty("--belt-time", ({slow:"4s",normal:"2.8s",fast:"1.55s"})[config.speed]);
@@ -336,8 +339,7 @@ function clearPointers() {
 function intro() {
   clearPointers();
   phase = "intro";
-  main.innerHTML = art("factory-background","backdrop") + '<section class="scene intro"><div class="intro-copy"><span class="eyebrow">포롱의 세계 우체국</span><h1>편지 조립 공장</h1><p>편지 조각을 차례대로 모아 소개 편지를 완성해요.</p><button class="major" data-action="start">공장 가동!</button></div><div class="factory-stage">' + factory() + art("factory-post-machine") + art("postal-mailbox") + '<div class="foreman"><span>포롱 공장장</span>' + art("factory-porong-hat") + '</div></div></section>';
-  mountArt(main);
+  main.innerHTML = homeMarkup;
 }
 function teamState() {
   return {filled: [], selected: null, cards: [], cycle: 0, bonus:0, launchUntil:0, message:"", mood:"default"};
@@ -370,6 +372,7 @@ function replenish(index) {
 function start() {
   clearPointers();
   enableAudio();
+  playSound("start");
   phase = "play";
   states = [teamState(), teamState()];
   turn = 0;
@@ -379,7 +382,6 @@ function start() {
   main.innerHTML = art("factory-background","backdrop") + '<section class="scene play"><p class="turn" hidden></p><div class="teams">' + teams.map((name,index) =>
     '<section class="team ' + (index ? 'blue' : '') + '" data-team="' + index + '"><h2 class="team-title">' + name + '<span class="counter"></span></h2><div class="machine">' + art("factory-post-machine") + '<div class="belt" aria-label="편지 조각"></div><button class="protect" data-box>' + art("factory-protection-box") + lock + '보호 상자</button></div><div class="feedback"><span class="reaction"></span><p role="status"></p></div><section class="postcard"><h3>세계 친구에게</h3><div class="slots"></div><p class="signature"></p></section><div class="dispatch" hidden></div></section>'
   ).join("") + '</div></section>';
-  mountArt(main);
   updateTeams();
 }
 const teamElement = index => main.querySelector('[data-team="' + index + '"]');
@@ -408,7 +410,6 @@ function updateTeam(index, replaceCards) {
   if (reaction.dataset.mood !== state.mood) {
     reaction.dataset.mood = state.mood;
     reaction.innerHTML = art("porong-" + state.mood);
-    mountArt(reaction);
   }
   team.querySelector(".feedback p").textContent = state.message || (state.filled.length === 5 ? "편지 완성!" : categories[state.filled.length]);
   const slots = team.querySelector(".slots");
@@ -490,7 +491,6 @@ function dispatch(index) {
       ((number * 47 % 360) - 180) + "px;--turn:" + (number * 43) + "deg;--paper:" + stripes[number % 5];
     panel.append(fleck);
   }
-  mountArt(panel);
   playSound("fold");
   const round = states;
   setTimeout(() => { if (phase === "play" && states === round && !$("#dialog").open) playSound("flight"); }, 660);
@@ -506,7 +506,6 @@ function readLetters() {
   line = -1;
   playSound("cheer");
   main.innerHTML = art("factory-background","backdrop") + '<section class="scene reading"><h2>소리 내어 읽어 보아요</h2><div class="letters">' + states.map(postcard).join("") + '</div><button class="major" data-action="line">한 줄씩 읽기</button> <button class="major" data-action="end">마무리</button></section>';
-  mountArt(main);
 }
 function highlightLine() {
   line = (line + 1) % 6;
@@ -524,7 +523,6 @@ function ending() {
   main.innerHTML = art("factory-background","backdrop") + '<section class="scene ending"><h2>읽을 친구를 생각하며 나를 자세히 소개해요</h2><div class="awards">' +
     teams.map(name => '<strong class="award">' + name + '<br>멋진 응원 소인' + art('postal-stamp-heart', 'award-art') + '</strong>').join("") +
     '</div><div class="letters">' + states.map(postcard).join("") + '</div><p>이제 활동지 ③-4에 나만의 소개 편지를 써요.</p><button class="major" data-action="start">한 판 더</button> <button class="major" data-action="home">처음으로</button></section>';
-  mountArt(main);
 }
 function animateBox(index) {
   const box = teamElement(index).querySelector("[data-box]");
@@ -616,7 +614,7 @@ $("#sound").addEventListener("click", () => {
   syncPreferences();
   save();
   enableAudio();
-  playSound("click");
+  playSound("start");
 });
 $("#fullscreen").addEventListener("click", async () => {
   try {
@@ -719,7 +717,6 @@ $("#reset").addEventListener("click", () => {
   applySettings();
 });
 syncPreferences();
-intro();
 </script>
 </body>
 </html>
