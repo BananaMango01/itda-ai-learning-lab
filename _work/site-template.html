@@ -405,6 +405,7 @@ header nav{align-items:center}
 .v-ext{background:#fff;color:var(--ink);border-radius:16px;padding:32px 36px;max-width:520px;text-align:center}
 .v-ext b{display:block;font-family:var(--display);font-size:22px;margin-bottom:10px}.v-ext p{margin:0 0 18px;line-height:1.6}
 .v-ext .v-btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border:0;padding:10px 22px}
+.v-ext.has-shots{max-width:min(960px,94vw);max-height:100%;overflow:auto}.v-shots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 18px}.v-shots figure{margin:0;flex:1 1 260px;max-width:440px}.v-shots img{width:100%;height:auto;border-radius:10px;border:1px solid #ddd;display:block}.v-shots figcaption{font-size:14px;margin-top:4px;color:#555}
 .v-note{margin:6px 0 0;font-size:12.5px;color:#BAC6DA;text-align:center}
 .res-list a{position:relative;padding-right:42px;border:2px solid color-mix(in srgb,var(--c,#2BB3A6) 60%,#fff);color:var(--ink);font-weight:700;transition:background .15s,transform .15s}
 .res-list a::after{content:"↗";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--c,#2BB3A6)}
@@ -969,7 +970,7 @@ function vGo(i){
 }
 function vWeb(k){
   const x=vG[1][k], body=document.getElementById("vBody"), out=document.getElementById("vOut"); vMark(k);
-  if(x.ext){ body.innerHTML=`<div class="v-ext"><b>${esc(x.n)}</b><p>${esc(x.extMsg||"이 자료는 다른 누리집에서 열려요.")}</p><a class="v-btn v-close" href="${x.ext}" target="_blank" rel="noopener">열기 ↗</a></div>`; out.href=x.ext; out.style.display="none"; }
+  if(x.ext){ body.innerHTML=`<div class="v-ext${x.shots?" has-shots":""}"><b>${esc(x.n)}</b><p>${esc(x.extMsg||"이 자료는 다른 누리집에서 열려요.")}</p>${x.shots?`<div class="v-shots">${x.shots.map(sh=>`<figure><img src="${sh[0]}" alt="${esc(sh[1])}" draggable="false" loading="lazy"><figcaption>${esc(sh[1])}</figcaption></figure>`).join("")}</div>`:""}<a class="v-btn v-close" href="${x.ext}" target="_blank" rel="noopener">열기 ↗</a></div>`; out.href=x.ext; out.style.display="none"; }
   else { body.innerHTML=`<iframe src="${x.url}" title="${esc(x.n)}" loading="lazy" allow="fullscreen"></iframe>`; out.href=x.url; out.style.display="";
     if(!x.note)document.getElementById("vNote").textContent="화면이 보이지 않으면 오른쪽 위 '새 창에서 열기'를 눌러 주세요."; }
 }
