@@ -1,18 +1,71 @@
-# 그림 제작 지시문
+# 이미지 제작 프롬프트
 
-세계관은 ‘포롱의 세계 우체국’. 글자 없는 어린이 그림책 삽화, 따뜻한 레트로 우표 판화, 납작한 면색, 색판이 살짝 어긋난 윤곽, 섬세한 엽서 종이 결. 크림 #FDF8EE, 빨강 #D9534F, 파랑 #2E5EAA, 초록 #6BAA75, 노을 #E8A23A, 하늘 #8FD0EE, 레몬 #FFD45C, 핑크 #F7A8B8, 잉크 #2F2A26. 국기, 문자, 실제 로고와 얼굴 없이 생활 문화를 따뜻하게 그린다.
+포롱의 세계 우체국 · OpenAI 이미지 생성 도구
 
-| 파일 | 그림 제작 지시 |
-| --- | --- |
-| tug-festival-background.webp | 넓은 16:9 운동회 마당. 하늘과 구름, 초록 잔디, 멀리 있는 관중석. 앞쪽 좌우에 여러 피부색의 빨강·파랑 팀 아이들 각 세 명, 가운데는 움직이는 HTML 밧줄이 놓일 공간. 아이들의 손이 중앙 쪽을 향한다. 화면 위와 가운데는 제목 및 카드가 들어갈 여백. |
-| tug-eating-by-hand.webp | 둥근 쟁반과 밥 앞에서 손으로 단정하게 식사하는 아이. 낮은 식탁과 따뜻한 실내빛. |
-| tug-shoes-off.webp | 현관에 신발을 가지런히 벗어 둔 집. 안쪽 깨끗한 바닥에 앉은 가족의 실루엣. |
-| tug-sun-clothing.webp | 사막 햇볕과 부드러운 모래바람 속에 몸을 덮는 긴 옷을 입은 아이. |
-| tug-utensils.webp | 젓가락과 그릇, 포크·나이프와 접시를 동등한 비중으로 나란히 배열한 식탁. |
-| tug-winter-clothing.webp | 눈 덮인 동네에서 털모자와 두툼한 털옷 차림으로 서 있는 아이. |
-| tug-friendship.webp | 두 팀 아이가 운동장에서 웃으며 악수한다. 내려놓은 밧줄이 보인다. |
-| porong-default.webp / porong-happy.webp / porong-curious.webp / porong-surprised.webp / porong-cheer.webp | 공통 포롱 원본을 기준으로 통통한 하늘빛 아기 철새, 흰 배, 작은 노란 부리, 검은 눈, 분홍 볼, 빨간 우편 가방. 심판 깃발을 든 기본, 활짝 웃음, 갸웃, 깜짝, 콩콩 뛰기 자세. 모든 표정에서 비율과 크롭을 유지하고 투명 배경. |
-| porong-postbag.webp | 공통 포롱의 열린 우편 가방, 투명 배경. |
-| postal-envelope.webp / postal-airplane.webp / postal-mailbox.webp / postal-stamp-heart.webp | 동일 그림체로 글자 없는 봉투, 종이비행기, 우체통, 하트 소인. 각각 투명 배경, 공통 원본 재사용. |
+## porong-default.webp
 
-앱의 `assets/`에 이름 그대로 복사하고 `index.html`의 `installedArt` 목록에 제공받은 파일명을 등록한다. 각 파일 300KB 이하. 현재 삽화 영역은 자리표시자이고 밧줄, 리본, 카드, 깃발과 색종이는 HTML과 CSS로 움직인다.
+Standalone transparent game sprite for Korean grade-two picturebook Porong's World Post Office. Porong, an original tiny plump sky-blue migratory baby bird, round powder-blue head and body, white oval belly, tiny golden yellow beak, round dark ink eyes, pink cheeks, very short wings, small red postal satchel worn crossbody, no other clothing. Friendly neutral smile, 3/4 front view, both feet visible. Warm vintage children's picture-book risograph, bold clean paper shapes, subtle fine colored ink grain, gentle shading, cream highlights, crisp silhouette. One single full-body sprite centered with 10% transparent margin. No stage, text, symbols, logos or shadow. This is the canonical character model.
+
+## porong-happy.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong as reference, eyes happily closed and beak open in a big delighted smile.
+
+## porong-curious.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong, tilts head noticeably to one side, one wing lifted in a questioning gesture.
+
+## porong-surprised.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong, eyes wide, tiny round open beak, both wing tips raised.
+
+## porong-cheer.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong, happily jumps with wings spread up and out, both feet visible.
+
+## porong-postbag.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Same exact Porong holding the open flap of its red crossbody satchel, a blank cream envelope peeking out.
+
+## postal-envelope.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Cream airmail envelope with alternating red and blue edge and coral wax heart seal, three-quarter view.
+
+## postal-airplane.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Folded cream paper airplane with small red and sky blue edges, pointing upper right.
+
+## postal-mailbox.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Round-topped teal vintage freestanding postal collection box, with yellow slot and envelope symbol, no lettering.
+
+## postal-stamp-heart.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Circular coral postal cancellation mark with an open heart in its center and three gently wavy lines to the right, transparent between all strokes.
+
+## tug-festival-background.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. Landscape 16:9 composition, full bleed. 16:9 sunny grassy school field day outside whimsical postal pavilion, distant cream tents, soft trees and airmail bunting, wide open central and foreground play space for a separate game rope and characters.
+
+## tug-eating-by-hand.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. Landscape 4:3 composition, full bleed, simple uncluttered vignette setting, clear readable gesture and respectful everyday clothing, no national stereotypes. At home, child and adult at a table, visibly using the fingers of the right hand to eat a small mouthful of food from their plates, simple respectful everyday setting, focus on hand and meal.
+
+## tug-shoes-off.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. Landscape 4:3 composition, full bleed, simple uncluttered vignette setting, clear readable gesture and respectful everyday clothing, no national stereotypes. Bright home entryway, a child in socks steps onto indoor floor after removing shoes, clearly visible outdoor shoes left beside entrance, another child follows.
+
+## tug-sun-clothing.webp
+
+Korean second-grade cultural respect learning postcard. Landscape 4:3 vintage children’s picture book screenprint, rich cream, desert gold, teal. In a bright hot sandy desert with pale dunes and visibly blowing sand under a large sun, one smiling child walks in a lightweight flowing cream ankle-length outer garment that covers the arms to wrists and legs to ankles, over loose trousers, with a light sun-protective neutral cloth over the head. Bare skin visible only on face and hands. Full figure with generous margins, silhouettes and clothing layers exceptionally clear, tasteful everyday clothing, no stereotypes, no buildings, no postal symbols, no lettering.
+
+## tug-utensils.webp
+
+A friendly classroom learning illustration in warm vintage textured children's picture-book screenprint, landscape 4:3. Two children seated side by side at a shared dining table. The left child uses two clearly visible wooden chopsticks held together in one hand to pick up a vegetable from a plate. The right child is holding a fork in their left hand and a blunt table knife in their right hand while cutting a bite of food on a plate. Put special emphasis on clearly showing correct implements and hand actions. Bright cream background, no text, flags or logos.
+
+## tug-winter-clothing.webp
+
+Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. Landscape 4:3 composition, full bleed, simple uncluttered vignette setting, clear readable gesture and respectful everyday clothing, no national stereotypes. Two children in thick coats, gloves, and warm hats walking in snow on a bright winter day, clear clothing from head to toe.
+
+## tug-friendship.webp
+
+Landscape 4:3 children's picture-book illustration, warm screenprint on cream paper, friendly outdoor school field day in a sunny lawn with colorful triangular pennants. Two elementary-school children from different teams with different skin tones, one in coral-red shirt and one in cobalt-blue shirt, extend and shake their right hands across the center clearly, smiling, with one young teammate happily nearby on each side, full figures, all in ordinary modern everyday clothes, no flags, text, logos, no rope in front.

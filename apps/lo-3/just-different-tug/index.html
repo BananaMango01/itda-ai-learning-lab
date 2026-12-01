@@ -50,8 +50,12 @@ main {
 @keyframes sway {to {transform:translateY(58%) skewX(10deg)}}
 .art {position:relative;min-height:0;overflow:hidden;background:var(--art-bg,#d6e8d0);display:grid;place-items:center}
 .art.empty:before {content:"";width:48%;aspect-ratio:1.6;border:2px dashed #635f5070;border-radius:16%;background:linear-gradient(144deg,#fff7 0 45%,transparent 45% 65%,#fff6 65%)}
-.art img,.festival {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
-.festival {object-fit:cover}
+.art img,.festival,.festival img {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.festival img {object-fit:contain}
+#scenery:has(.festival:not(.empty)) {background:#b5ca76}
+#scenery:has(.festival:not(.empty)) > :is(.field,.cloud,.flags) {visibility:hidden}
+.home-mailbox {position:absolute;bottom:5%;right:5%;width:12%;height:28%;background:transparent;pointer-events:none}
+.home-mailbox.empty {display:none}
 #screen {display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*1.4) calc(var(--u)*2);gap:calc(var(--u)*.7);font-size:clamp(17px,calc(var(--u)*1.85),66px);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,p {margin:0}
 h1 {font-size:2.55em;line-height:1.13;letter-spacing:-.055em}
@@ -76,7 +80,9 @@ button:active:not(:disabled) {transform:translateY(3px);box-shadow:none}
 .track i {width:3px;background:#fff6ce;box-shadow:1px 0 #6e4938}
 .ribbon {position:absolute;top:36%;left:50%;width:calc(var(--u)*2.7);height:calc(var(--u)*3);translate:-50% 0;transform:translateX(var(--offset,0px));transition:transform .45s cubic-bezier(.26,.83,.42,1.1);background:#de4760;clip-path:polygon(0 0,100% 0,97% 100%,50% 76%,0 100%);filter:drop-shadow(1px 1px #624938)}
 .porong {position:absolute;z-index:1;right:0;top:-.2em;width:12%;height:120%;border-radius:28%;background:#eaf4e1c7}
-.home .porong {right:44%;top:48%;height:58%}
+.porong:not(.empty) {background:transparent}
+.home .porong {right:42%;width:16%;top:52%;height:115%}
+.scene .porong,.bonus .porong {right:-6%;top:-39%;width:10%;height:176%}
 .postcard {
   width:min(86%,41em);height:30%;min-height:0;display:grid;grid-template-columns:37% 1fr;
   border:3px solid #644b3c;padding:.27em;border-radius:.6em;gap:.55em;flex-shrink:0;
@@ -118,8 +124,8 @@ button:active:not(:disabled) {transform:translateY(3px);box-shadow:none}
 .postbag {position:relative;display:inline-block;width:1.65em;height:1.2em;border:2px solid #604535;border-radius:18% 18% 42% 42%;background:var(--team);box-shadow:inset 0 -.17em #2f2a2633}
 .postbag:before {content:"";position:absolute;inset:4% 12% 34%;border:2px solid #604535;border-radius:20% 20% 44% 44%;background:#fff1cf}
 .postbag.empty:after {content:"";position:absolute;inset:14% 40% 32%;background:#e8a23a;border:1px solid #604535;border-radius:20%}
-.postbag:has(img) {background:transparent;border:0;box-shadow:none}
-.postbag:has(img):before {display:none}
+.postbag:not(.empty) {width:2em;height:1.55em;background:transparent;border:0;box-shadow:none}
+.postbag:not(.empty):before {display:none}
 .postbag img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .mail-flight {position:absolute;z-index:4;pointer-events:none;padding:.22em .55em;border:2px solid #604535;border-radius:.7em;background:var(--cream);font-size:.65em;font-weight:900;animation:mail 480ms ease-in both}
 @keyframes mail {to {transform:translate(var(--dx),var(--dy)) scale(.13);opacity:0}}
@@ -127,12 +133,13 @@ button:active:not(:disabled) {transform:translateY(3px);box-shadow:none}
 .team.active-turn {outline:3px solid #fff5ac;outline-offset:2px}
 .heart-seal {position:absolute;width:3.3em;aspect-ratio:1;right:5%;top:7%;display:grid;place-items:center;border:5px double #a5384a;border-radius:50%;rotate:13deg;background:var(--cream);box-shadow:.1em .12em #a5384a80;animation:stamp .55s both}
 .heart-seal.empty:before {content:"";width:48%;aspect-ratio:1;clip-path:polygon(50% 18%,75% 0,100% 19%,98% 46%,50% 100%,2% 46%,0 19%,25% 0);background:#d9534f;border:0;border-radius:0}
+.heart-seal:not(.empty) {width:4.25em;background:var(--cream);border-width:2px}
 @keyframes stamp {from {transform:scale(1.6);opacity:.3} 72%{transform:scale(.91)}}
 .bonus .cards {grid-template-rows:repeat(2,1fr)}
 .bonus .choice {min-height:max(96px,calc(var(--u)*7));border-radius:48% 48% 24% 24% / 34%;animation:float .65s ease-out both;animation-delay:calc(var(--order,0)*65ms)}
 @keyframes float {from{transform:translateY(18px);opacity:.6} 75%{transform:translateY(-4px)}}
 .bonus .choice.changed {animation:flip .4s}
-.finish > .art {width:min(64%,28em);flex:1;border-radius:.7em;border:3px solid #805f4f}
+.finish > .art {--art-bg:#f5eacb;width:min(64%,28em);flex:1;border-radius:.7em;border:3px solid #805f4f}
 .finish h1 {font-size:1.65em;background:var(--cream);border-radius:1em;padding:.12em .55em}
 .finish .seal {padding:.15em .65em;height:auto;border-radius:2em}
 .finish .actions {margin-bottom:.35em}
@@ -141,6 +148,8 @@ button:active:not(:disabled) {transform:translateY(3px);box-shadow:none}
 .confetti i {position:absolute;left:50%;top:36%;width:var(--size);height:var(--size);background:var(--color);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);animation:burst 1.35s ease-out both}
 .confetti i:nth-child(3n) {clip-path:polygon(50% 17%,74% 0,100% 18%,98% 46%,50% 100%,2% 46%,0 18%,26% 0)}
 .confetti i:nth-child(4n) {clip-path:polygon(0 23%,100% 0,62% 100%,48% 57%)}
+.confetti i.has-art {width:calc(var(--size)*2.5);height:calc(var(--size)*2.5);background:none;clip-path:none}
+.confetti img {width:100%;height:100%;object-fit:contain}
 @keyframes burst {to{transform:translate(var(--x),var(--y)) rotate(260deg);opacity:0}}
 .pulled .rope-line {animation:wobble .35s}
 .seal.stamped {animation:stamp .45s both}
@@ -212,8 +221,11 @@ const artNames = {
   envelope:"postal-envelope.webp", airplane:"postal-airplane.webp",
   mailbox:"postal-mailbox.webp", stamp:"postal-stamp-heart.webp"
 };
-// List supplied files here when copying them to assets/. Missing art keeps its layout.
-const installedArt = new Set([]);
+// Built-in scenes have artwork; teacher-added scenes keep their textbook placeholder.
+const installedArt = new Set([
+  ...Object.values(artNames),
+  ...scenes.map(scene => scene[4])
+]);
 const sceneColors = ["#f4d1a0", "#cfe6bf", "#f3ca92", "#f3d2d1", "#cfebf5"];
 const defaults = () => ({
   scenes: Array.from({length:8}, (_, i) => ({
@@ -297,14 +309,13 @@ function setArt(node,name) {
   image.alt = "";
   image.addEventListener("load",() => node.classList.remove("empty"),{once:true});
   image.addEventListener("error",() => image.remove(),{once:true});
-  image.src = "assets/" + name;
+  image.src = "./assets/" + name;
   node.append(image);
 }
 const scenery = $("#scenery");
 scenery.append(el("div","cloud"),el("div","cloud"),el("div","field"));
-const festival = el("div");
+const festival = el("div","festival");
 setArt(festival,artNames.festival);
-festival.querySelector("img")?.classList.add("festival");
 scenery.append(festival);
 const flags = el("div","flags");
 const flagColors = ["var(--red)","var(--blue)","var(--green)","var(--lemon)","var(--pink)"];
@@ -379,6 +390,10 @@ function home() {
   title.append(el("span","eyebrow","포롱의 세계 우체국"),el("h1",null,"다를 뿐이야! 줄다리기"));
   screen.append(title);
   renderRope();
+  const mailbox = el("div","art home-mailbox");
+  mailbox.setAttribute("aria-hidden","true");
+  setArt(mailbox,artNames.mailbox);
+  screen.append(mailbox);
   addActions(action("시작",start));
 }
 function start() {
@@ -416,6 +431,10 @@ function confetti() {
     piece.style.setProperty("--size",(.45+(i%4)*.15)+"em");
     piece.style.setProperty("--x",Math.cos(angle)*range+"vw");
     piece.style.setProperty("--y",Math.sin(angle)*range+"vh");
+    if (i % 8 === 0 || i % 8 === 4) {
+      setArt(piece,i % 8 === 0 ? artNames.airplane : artNames.envelope);
+      piece.querySelector("img")?.addEventListener("load",() => piece.classList.add("has-art"),{once:true});
+    }
     layer.append(piece);
   }
   screen.append(layer);
