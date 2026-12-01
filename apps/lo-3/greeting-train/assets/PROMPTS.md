@@ -65,3 +65,12 @@ Original illustration for the Korean second-grade educational web game Porong’
 ## greeting-handshake.webp
 
 Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. Landscape 4:3 composition, full bleed, simple uncluttered vignette setting, clear readable gesture and respectful everyday clothing, no national stereotypes. Two schoolchildren of different skin tones in casual everyday clothes, full body in side-facing view, shaking their right hands, hands clearly visible centered between them.
+
+## 기차와 추가 인사 장면
+
+- `greeting-locomotive.webp` — 오른쪽을 보는 장난감 증기 기관차 한 대. 투명 배경, 산호색 몸체, 황동 테두리, 청록색 창과 글자 없는 우편 봉투 문양. 따뜻한 빈티지 그림책 구아슈와 판화 종이 질감.
+- `greeting-carriage.webp` — 같은 그림책 질감의 빈 객차 한 칸. 옆모습, 투명 배경, 산호색 차체, 황동 손잡이, 갈색 바퀴, 글자 없는 크림색 이름표.
+- `greeting-ciao.webp` — 우체국 앞 햇살 드는 광장에서 줄무늬 셔츠를 입고 손을 흔드는 아이 전신. 판화 종이 질감과 친근한 일상복, 글자와 국기 없이 구성.
+- `greeting-habari.webp` — 꽃이 핀 우체국 정원에서 민트색 겉옷을 입고 손바닥을 들어 인사하는 아이 전신. 동일한 판화 그림책 질감과 일상복, 글자와 국기 없이 구성.
+
+두 인사 장면은 서로 다른 아이의 일상 예시예요. 손을 흔드는 몸짓만으로 언어나 나라를 구별할 수는 없어요.

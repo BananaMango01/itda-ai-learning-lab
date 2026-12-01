@@ -24,9 +24,8 @@ dialog{width:min(960px,calc(100% - 24px));max-height:90dvh;border:4px solid var(
 .background{object-fit:contain;opacity:.31}
 .welcome .copy{background:#fdf8eef5;border:3px solid #815b40;border-radius:30px;padding:clamp(18px,2vw,48px);box-shadow:0 8px 0 #815b4066}
 [data-screen="home"] .background{opacity:1}
-.scene-trains{display:none}
-main:has(> .background) .welcome .art > svg:first-child{visibility:hidden}
-main:has(> .background) .welcome .art > .scene-trains{display:block;position:absolute;width:46%;left:8%;bottom:17%;animation:drift 5s infinite alternate}
+.scene-trains{position:absolute;display:flex;align-items:end;gap:5%;width:52%;left:8%;bottom:17%;animation:drift 5s infinite alternate}
+.scene-trains img{width:47.5%;height:auto}
 .welcome .porong{width:44%;height:57%;top:auto;bottom:20%;right:1%}
 .envelope,.mailbox{position:absolute;object-fit:contain;pointer-events:none;width:22%;height:30%;bottom:4%;right:1%}
 .arrival .porong{width:30%;height:39%;top:auto;bottom:8%;right:0}
@@ -36,6 +35,25 @@ main:has(> .background) .welcome .art > .scene-trains{display:block;position:abs
 .question .porong{width:clamp(75px,12vw,340px);height:clamp(95px,15vw,400px);top:50%;bottom:auto;translate:0 -50%}
 .confetti i:has(img){background:none;border:0;clip-path:none;scale:1.5}
 @media(max-width:850px){.question{padding-inline-end:0}.question .porong{display:none}}
+
+@font-face{font-family:Jua;src:url('./assets/fonts/Jua-Regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Gowun;src:url('./assets/fonts/gowun-dodum.woff2') format('woff2');font-display:swap}
+body{font-family:Gowun,system-ui,sans-serif}
+h1,h2,button,.car b,.team-head b,.top strong{font-family:Jua,Gowun,system-ui,sans-serif;font-weight:400}
+.copy h1{letter-spacing:0}
+.arrival .copy{background:#fdf8eef5;border:2px solid #a27a50;border-radius:26px;padding:clamp(8px,1.05vw,22px)}
+.recording{grid-column:2/-1;min-width:0}
+.recording input{margin-top:4px}
+#listen-status:empty{display:none}
+
+.cars{justify-content:flex-start;min-height:70px;border-bottom:5px double #8d6545;background:linear-gradient(transparent 80%,#f8eccc);gap:2px}
+.cars .locomotive{width:16%;max-width:125px;align-self:end;transform:scaleX(-1)}
+.car{isolation:isolate;display:grid;align-items:center;flex:0 1 11%;aspect-ratio:1.5;max-width:125px;padding:0;border:0;border-radius:0;background:none;color:var(--ink)}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-1}
+.car b{display:block;text-align:center;margin:6% 4% 0;font-size:clamp(10px,1vw,23px);line-height:1;overflow-wrap:anywhere;background:#fdf1d8e8;border-radius:4px}
+.car::after{content:none}
+.team[data-team="1"] .locomotive,.team[data-team="1"] .car img,.scene-trains img:nth-child(2){filter:hue-rotate(205deg) saturate(.74)}
+@media(max-width:1100px){.car b{font-size:clamp(9px,1.05vw,13px)}.cars{min-height:55px}}
 </style>
 </head>
 <body>
@@ -58,18 +76,22 @@ const defaults = [
   ['안녕하세요','한국','bow'], ['헬로','영어를 쓰는 나라','wave'],
   ['니하오','중국','wave',true], ['올라','스페인어를 쓰는 나라','wave',true],
   ['나마스테','인도','namaste'], ['곤니치와','일본','bow'],
-  ['신 짜오','베트남','wave',true], ['봉주르','프랑스어를 쓰는 나라','wave',true]
+  ['신 짜오','베트남','wave',true], ['봉주르','프랑스어를 쓰는 나라','wave',true],
+  ['차오','이탈리아','wave',true], ['하바리','스와힐리어를 쓰는 나라','wave',true]
 ].map(([word,country,gesture,review]) => ({word,country,gesture,review:!!review,checked:!review,enabled:true}));
 const empty = {word:'',country:'',gesture:'bow',review:true,checked:false,enabled:false};
 const fresh = () => ({entries:[...defaults,...Array(3).fill(empty)].map(entry=>({...entry})),goal:7,alternate:false,reduced:false,muted:false});
+const worksheetWords = new Set(['헬로','니하오','올라','나마스테']);
 const storageKey = 'lo-3-greeting-train-v1';
 let settings = fresh();
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (saved && Array.isArray(saved.entries) && saved.entries.length === settings.entries.length) {
+  if (saved && Array.isArray(saved.entries)) {
     settings = {
       entries:settings.entries.map((original,i)=>{
-        const entry=saved.entries[i];
+        const previousSize = saved.entries.length === 11;
+        if (previousSize && (i===8 || i===9)) return original;
+        const entry=saved.entries[previousSize && i>=10 ? i-2 : i];
         if (!entry || typeof entry.word!=='string' || typeof entry.country!=='string' ||
           !Object.hasOwn(gestures,entry.gesture)) return original;
         return {word:entry.word.slice(0,24),country:entry.country.slice(0,32),gesture:entry.gesture,
@@ -93,6 +115,7 @@ const media = {
   handshake:'greeting-handshake.webp',default:'porong-default.webp',happy:'porong-happy.webp',
   curious:'porong-curious.webp',surprised:'porong-surprised.webp',cheer:'porong-cheer.webp',
   plane:'postal-airplane.webp',stamp:'postal-stamp-heart.webp',
+  ciao:'greeting-ciao.webp',habari:'greeting-habari.webp',
   envelope:'postal-envelope.webp',mailbox:'postal-mailbox.webp',postbag:'porong-postbag.webp'
 };
 const escape = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -115,11 +138,12 @@ function loadImages() {
     picture.src='./assets/'+file;
   }
 }
-function engine(color) {
-  return '<path d="M7 32h12V11h24v12h23V9h9v14q14 1 14 14v7H7z" fill="'+color+'" stroke="#2F2A26" stroke-width="3"/><path d="M25 17h12v12H25z" fill="#FDF8EE"/><path d="M72 35h18" stroke="#FFD45C" stroke-width="5"/><circle cx="24" cy="46" r="8" fill="#2F2A26"/><circle cx="63" cy="46" r="8" fill="#2F2A26"/><path d="M23 46h2m37 0h2" stroke="#FDF8EE" stroke-width="3"/>';
+function locomotive() {
+  return '<img class="locomotive" src="./assets/greeting-locomotive.webp" alt="">';
 }
 function scenery() {
-  return '<div class="art"><svg viewBox="0 0 600 490" aria-hidden="true"><defs><radialGradient id="sea" cx=".32" cy=".23" r=".8"><stop stop-color="#8FD0EE"/><stop offset="1" stop-color="#2E5EAA"/></radialGradient><clipPath id="world"><circle cx="300" cy="242" r="156"/></clipPath><pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h3m3 4h2" stroke="#FDF8EE" opacity=".23"/></pattern></defs><g class="cloud" fill="#FDF8EE"><path d="M28 135q-13-22 12-24 5-28 32-20 14-20 38 2 32-1 27 25 24 12 7 25H45Z"/><path d="M430 117q3-27 29-22 10-24 32-17 20-15 36 8 29-1 32 24 20 6 10 22H439Z"/><path d="M36 365q0-23 26-23 12-25 43-8 24 0 26 22 17 7 13 19H41Z"/><path d="M459 365q-3-21 24-22 13-23 34-10 30-5 34 16 28 5 22 25H471Z"/></g><circle cx="300" cy="242" r="203" fill="none" stroke="#FDF8EE" stroke-width="16"/><circle cx="300" cy="242" r="203" fill="none" stroke="#876347" stroke-width="12" stroke-dasharray="3 11"/><circle cx="300" cy="242" r="194" fill="none" stroke="#2F2A26" stroke-width="3"/><circle cx="300" cy="242" r="211" fill="none" stroke="#2F2A26" stroke-width="3"/><circle cx="300" cy="242" r="156" fill="url(#sea)" stroke="#2F2A26" stroke-width="4"/><g clip-path="url(#world)" fill="#6BAA75" stroke="#286957" stroke-width="3"><path d="M131 154l47-34 35 1 17 24 35 1 22 26-20 23-27 7-12 38-23 7-8 23-31-16-20-48Z"/><path d="M225 264l28-2 18 16 27 11 9 36-32 49-17-3-15-45-13-18Z"/><path d="M294 154l31-27 38 7 31-18 62 25 32 20-17 41-39-4-17 23-25-1-17 33-18-9-12-27-27 8-24-20 17-23-20-8Z"/><path d="M331 239l32 9 24 36-15 43-23 14-19-32-15-41Z"/><path d="M403 301l32-15 41 30-11 33-42 3-22-19Z"/><circle cx="300" cy="242" r="156" fill="url(#grain)" stroke="none"/></g><g class="orbit" transform="rotate(0)"><svg x="245" y="1" width="115" height="53" viewBox="0 0 128 58">'+engine(palette[0])+'<path d="M4 31h-27v18H4z" fill="#F7A8B8" stroke="#2F2A26" stroke-width="3"/><path d="M-28 31h-25v18h25z" fill="#FFD45C" stroke="#2F2A26" stroke-width="3"/></svg></g><g class="orbit second" style="transform:rotate(180deg)"><svg x="245" y="1" width="115" height="53" viewBox="0 0 128 58">'+engine(palette[1])+'<path d="M4 31h-27v18H4z" fill="#8FD0EE" stroke="#2F2A26" stroke-width="3"/><path d="M-28 31h-25v18h25z" fill="#FFD45C" stroke="#2F2A26" stroke-width="3"/></svg></g></svg>'+'<svg class="scene-trains" viewBox="0 0 240 60" aria-hidden="true"><g>'+engine(palette[0])+'</g><g transform="translate(120 0)">'+engine(palette[1])+'</g></svg>'+image('default','porong')+image('envelope','envelope')+'</div>';
+  return '<div class="art"><div class="scene-trains">'+locomotive()+locomotive()+'</div>'+
+    image('default','porong')+image('envelope','envelope')+'</div>';
 }
 let audio;
 function sound(kind) {
@@ -151,28 +175,26 @@ function applyPreferences() {
   mute.textContent=settings.muted?'소리 켜기':'소리 끄기';
   mute.setAttribute('aria-pressed',String(settings.muted));
 }
-function cancelSpeech() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-}
-function koreanVoice() {
-  return 'speechSynthesis' in window && window.speechSynthesis.getVoices().find(voice=>/^ko(?:[-_]|$)/i.test(voice.lang));
+const recordings = new Map();
+let greetingAudio;
+function stopGreetingAudio() {
+  if (!greetingAudio) return;
+  greetingAudio.pause();
+  greetingAudio.currentTime=0;
 }
 function updateListen() {
   const button=document.querySelector('#listen');
-  if (button) button.hidden=!koreanVoice() || settings.muted || !!game.answer;
+  if (button) button.hidden=settings.muted || !!game.answer || !recordings.has(game.question?.target.word);
 }
-if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged',updateListen);
 function listen() {
-  const voice=koreanVoice();
-  if (!voice || settings.muted || !game.question || game.answer) return;
-  cancelSpeech();
-  for (const entry of game.question.choices[0]) {
-    const speech=new SpeechSynthesisUtterance(entry.word);
-    speech.lang='ko-KR';
-    speech.voice=voice;
-    speech.rate=.8;
-    window.speechSynthesis.speak(speech);
-  }
+  const source=recordings.get(game.question?.target.word);
+  if (!source || settings.muted || game.answer) return;
+  stopGreetingAudio();
+  greetingAudio=new Audio(source);
+  greetingAudio.play().catch(()=>{
+    const message=document.querySelector('#listen-status');
+    if (message) message.textContent='녹음을 재생하지 못했어요.';
+  });
 }
 function eligible(entries) {
   const counts=new Map();
@@ -189,9 +211,9 @@ function shuffle(list) {
   }
   return copy;
 }
-function makeQuestion(pool,previous) {
+function makeQuestion(pool,previous,selected) {
   const alternatives=pool.filter(entry=>entry!==previous);
-  const target=sample(alternatives.length?alternatives:pool);
+  const target=selected || sample(alternatives.length?alternatives:pool);
   const group=new Map();
   for (const entry of pool) {
     if (entry.gesture===target.gesture) continue;
@@ -209,7 +231,7 @@ const activePointers=new Map();
 function stopRound() {
   clearTimeout(finishTimer);
   activePointers.clear();
-  cancelSpeech();
+  stopGreetingAudio();
 }
 function display(content,playing=false) {
   app.classList.toggle('play',playing);
@@ -233,12 +255,18 @@ function start() {
   }
   stopRound();
   game={screen:'game',pool,goal:settings.goal,alternate:settings.alternate,turn:0,
-    cars:[[],[]], round:0};
+    cars:[[],[]], round:0, deck:[]};
   nextRound();
 }
 function nextRound() {
   activePointers.clear();
-  game.question=makeQuestion(game.pool,game.question?.target);
+  if (!game.deck.length) {
+    const previous = game.question?.target;
+    game.deck=shuffle(game.pool);
+    if (!game.round) game.deck.sort((a,b)=>Number(worksheetWords.has(b.word))-Number(worksheetWords.has(a.word)));
+    if (game.deck[0]===previous) game.deck.push(game.deck.shift());
+  }
+  game.question=makeQuestion(game.pool,game.question?.target,game.deck.shift());
   game.round++;
   game.answer=null;
   game.cooldown=[0,0];
@@ -246,7 +274,9 @@ function nextRound() {
   renderGame();
 }
 function train(index, newest=false) {
-  return '<div class="cars"><svg viewBox="0 0 94 57" aria-hidden="true">'+engine(palette[index])+'</svg>'+game.cars[index].map((word,i)=>'<span class="car'+(newest&&i===game.cars[index].length-1?' new':'')+'"><b>'+escape(word)+'</b></span>').join('')+'</div>';
+  return '<div class="cars">'+locomotive()+game.cars[index].map((word,i)=>
+    '<span class="car'+(newest&&i===game.cars[index].length-1?' new':'')+'">'+
+    '<img src="./assets/greeting-carriage.webp" alt=""><b>'+escape(word)+'</b></span>').join('')+'</div>';
 }
 function teamHeader(index) {
   return '<div class="team-head"><h2>'+teamNames[index]+'</h2><b>'+game.cars[index].length+' / '+game.goal+'칸</b></div>';
@@ -256,7 +286,8 @@ function locked(index) {
 }
 function renderGame() {
   const target=game.question.target;
-  display('<section class="game"><div class="postcard"><div class="gesture"><span>'+gestures[target.gesture]+'</span>'+image(target.gesture,'visual')+'</div><div class="question" id="question"><h1>이 인사는 무엇일까요?</h1><button id="listen" data-action="listen" hidden>소리로 듣기</button>'+image('postbag','porong')+'</div></div><div class="teams">'+teamNames.map((name,index)=>
+  const artwork = target.gesture==='wave' && ({차오:'ciao',하바리:'habari'}[target.word]) || target.gesture;
+  display('<section class="game"><div class="postcard"><div class="gesture"><span>'+gestures[target.gesture]+'</span>'+image(artwork,'visual')+'</div><div class="question" id="question"><h1>이 인사는 무엇일까요?</h1><button id="listen" data-action="listen" hidden>소리로 듣기</button><p id="listen-status" role="status"></p>'+image('postbag','porong')+'</div></div><div class="teams">'+teamNames.map((name,index)=>
     '<section class="team" data-team="'+index+'" aria-label="'+name+'">'+teamHeader(index)+train(index)+
     '<div class="choices">'+game.question.choices[index].map((entry,option)=>'<button data-choice="'+option+'">'+escape(entry.word)+'</button>').join('')+
     '</div><p class="feedback" role="status"></p></section>').join('')+'</div></section>',true);
@@ -382,13 +413,13 @@ document.addEventListener('fullscreenchange',()=>{
 });
 mute.onclick=()=>{
   settings.muted=!settings.muted;
-  if (settings.muted) cancelSpeech();
+  if (settings.muted) stopGreetingAudio();
   applyPreferences();
   save();
   updateListen();
 };
 function showSettings() {
-  cancelSpeech();
+  stopGreetingAudio();
   activePointers.clear();
   teacher.innerHTML='<form id="unlock"><h2 id="teacher-title">교사 설정</h2><label>3 + 4 = <input required name="answer" type="number" inputmode="numeric" autofocus></label><p class="error" role="status"></p><div class="controls"><button type="submit">열기</button><button type="button" data-close>닫기</button></div></form>';
   teacher.showModal();
@@ -405,6 +436,8 @@ function editSettings() {
     '<input name="country" aria-label="나라 표시 '+(index+1)+'" placeholder="나라 표시" maxlength="32" value="'+escape(entry.country)+'">'+
     '<select name="gesture" aria-label="몸짓 그림 '+(index+1)+'">'+Object.entries(gestures).map(([key,label])=>'<option value="'+key+'" '+(key===entry.gesture?'selected':'')+'>'+label+'</option>').join('')+'</select>'+
     '<label><input name="checked" type="checkbox" '+(entry.checked?'checked':'')+'> 확인함</label>'+
+    '<label class="recording">원어민 녹음 <input type="file" name="recording" accept="audio/*" aria-label="원어민 녹음 '+(index+1)+'">'+
+    (recordings.has(entry.word)?' 연결됨':'')+'</label>'+
     (entry.review&&entry.word?'<small>교사 확인</small>':'')+'</div>').join('')+
     '</div><div class="controls"><label>목표 칸 수 <input name="goal" type="number" min="5" max="10" required value="'+settings.goal+'"></label>'+
     '<label><input name="alternate" type="checkbox" '+(settings.alternate?'checked':'')+'> 번갈아 하기</label>'+
@@ -436,6 +469,13 @@ function editSettings() {
       error.textContent='같은 인사말은 하나만 켜 주세요.';
       return;
     }
+    const rows=[...form.querySelectorAll('[data-row]')];
+    for (const [index,entry] of entries.entries()) {
+      const file=rows[index].querySelector('[name=recording]').files[0];
+      if (!entry.word || !file) continue;
+      if (recordings.has(entry.word)) URL.revokeObjectURL(recordings.get(entry.word));
+      recordings.set(entry.word,URL.createObjectURL(file));
+    }
     settings={...settings,entries,goal:Number(form.elements.goal.value),alternate:form.elements.alternate.checked,reduced:form.elements.reduced.checked};
     save();
     applyPreferences();
@@ -444,6 +484,8 @@ function editSettings() {
   };
   form.querySelector('#reset').onclick=()=>{
     if (!confirm('처음 상태로 되돌릴까요?')) return;
+    for (const source of recordings.values()) URL.revokeObjectURL(source);
+    recordings.clear();
     settings=fresh();
     save();
     applyPreferences();
