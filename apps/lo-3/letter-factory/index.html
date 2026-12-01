@@ -97,10 +97,10 @@ h1{font-size:clamp(48px,6.6vw,205px);letter-spacing:-.07em;line-height:1.04;marg
 .letter{padding:clamp(12px,1.5vw,55px);margin:0;background:linear-gradient(#fffaf0,#f8edd1) padding-box,var(--mail) border-box;animation:arrive .35s ease-out}
 .letter ol{padding:0;list-style:none;margin:.5em 0}
 .letter li{min-height:1.7em;font-size:clamp(19px,1.78vw,61px);padding:.15em .3em;border-bottom:1px solid #cfbf9f}
-.ending .letters{margin-block:8px}.ending .letter{padding:clamp(9px,1vw,36px)}.ending .letter li{min-height:1.45em;padding-block:.08em}
+.ending .letters{margin-block:8px}.ending h2{font-size:clamp(29px,3vw,105px);margin-block:.08em .2em}.ending .award{font-size:clamp(18px,1.65vw,56px);padding:.38em}.ending .letter{padding:clamp(9px,1vw,36px)}.ending .letter li{font-size:clamp(18px,1.45vw,51px);min-height:1.4em;line-height:1.23;padding-block:.08em}
 .letter .lit{background:var(--yellow);box-shadow:inset 4px 0 #ac5918;font-weight:850}
-.ending p{font-size:clamp(22px,2vw,64px);font-weight:800;margin:.6em 0}
-.awards{display:flex;justify-content:center;gap:12px;margin:.55em 0}
+.ending p{font-size:clamp(20px,1.65vw,55px);font-weight:800;margin:.36em 0}
+.awards{display:flex;justify-content:center;gap:12px;margin:.32em 0}
 .award:last-child{color:#234d8e;border-color:currentColor;transform:rotate(7deg)}
 .turn{margin:0 0 8px;padding:.33em .7em;background:#fff3ce;border-radius:12px;font-size:clamp(17px,1.4vw,46px);font-weight:850}
 .rotate{display:none;padding:8px;background:#ffefb7;text-align:center;font-weight:850}
@@ -118,6 +118,7 @@ fieldset{border:1px solid #ab9879;border-radius:12px}
 .editor-row button{font-size:14px}
 dialog footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 @media(min-width:1600px){.slot{min-height:clamp(65px,6.4vh,170px)}.stamp-card{min-height:clamp(112px,12vh,320px)}.machine,.postcard{padding:15px}.feedback{min-height:2.8em}}
+@media(max-width:1450px) and (orientation:landscape){.scene{padding-block:12px}}
 @media(max-width:1150px) and (orientation:landscape){header{padding:5px 10px;gap:5px}header nav{gap:5px}header nav button{padding-inline:8px}.scene{padding:10px}.play .feedback{min-height:2.5em}.machine{padding:7px;gap:5px}.belt{gap:4px}}
 @media(min-width:2500px){.play .slot{min-height:8.05vh}.play .stamp-card{min-height:15vh}.play .postcard{padding:24px}.play .slots{gap:12px}}
 @media(max-height:850px){.ending h2{font-size:clamp(29px,3.15vw,52px)}.ending .award{padding:.35em}.ending .letters{margin-block:6px}.ending p{margin:.35em 0}}
