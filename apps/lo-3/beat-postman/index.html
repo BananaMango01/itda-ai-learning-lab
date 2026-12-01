@@ -18,6 +18,11 @@
 .mascot,.mascot *{pointer-events:none}.ending .placeholder{width:auto;height:90%}.placeholder svg{height:100%;min-height:0}
 .notice{top:auto;bottom:clamp(18px,2.4vh,52px);max-width:29%;font-size:clamp(15px,1.35vw,48px);padding:.45em .65em}
 .vote{gap:clamp(8px,.72vw,24px)}.vote h1{font-size:clamp(48px,4.4vw,154px)}.vote-line{min-height:1.45em}.vote .team{padding:clamp(8px,.8vw,24px)}.vote .team .seal{height:3.1em;min-width:3.1em;padding:.24em;grid-auto-flow:column;gap:.1em}.ending .team{border-style:double;border-width:6px}.ending .seal{box-shadow:4px 4px var(--team),8px 8px var(--wash),12px 12px var(--team);margin:.22em .44em .44em .22em}.bin .words{align-content:start}
+.home>div:first-child{width:min(100%,1740px)}.scorecard .team{grid-template-columns:clamp(92px,10vw,420px) 1fr}
+.mail{grid-template-rows:minmax(0,1fr) auto;gap:3px;padding-block:5px}.mail-art{position:relative;width:100%;height:100%;min-height:0;display:grid;place-items:center}.mail-art:has(.asset) svg{visibility:hidden}.mail.hit .mail-art .asset{animation:hop .3s ease}
+.falling{padding-inline:.45em}.falling:has(.asset){padding-inline:15%}.falling>.asset{inset:0 1% 0 auto;width:13%;height:100%}
+.ending .seal{position:relative}.ending .seal:has(.asset){padding-inline-start:1.65em}.ending .seal>.asset{inset:0 auto 0 .16em;width:1.3em;height:100%}
+.confetti .plane{inset:auto;top:-32px;left:var(--x);width:clamp(18px,2.4vw,52px);height:auto;animation:fall var(--time) var(--delay) both}
 </style>
 </head>
 <body>
@@ -62,7 +67,7 @@ const available = new Set(['beat-music-background','beat-sunset-stage','beat-por
 const images = ['beat-music-background','beat-sunset-stage','beat-porong-drum','beat-drum',
   ...['default','happy','curious','surprised','cheer','postbag'].map(name => 'porong-'+name),
   'postal-envelope','postal-airplane','postal-mailbox','postal-stamp-heart'];
-function asset(name){return images.includes(name) && available.has(name) ? `<img class="asset" src="./assets/${name}.webp" alt="" draggable="false" onerror="this.remove()">` : ''}
+function asset(name,extra=''){return images.includes(name) && available.has(name) ? `<img class="asset${extra}" src="./assets/${name}.webp" alt="" draggable="false" onerror="this.remove()">` : ''}
 function mascot(face='default'){
   const character=face==='default'||face==='happy'?asset('beat-porong-drum'):asset('porong-'+face);
   return `<div class="mascot" aria-hidden="true"><div class="placeholder">${asset('beat-drum') || svg(note)}</div>${character || asset('porong-default')}</div>`;
@@ -75,9 +80,11 @@ function backdrop(sunset){
 }
 function confetti(){
   const colors = ['#d9534f','#2e5eaa','#6baa75','#e8a23a','#ffd45c','#f7a8b8'];
-  return '<div class="confetti" aria-hidden="true">'+Array.from({length:50},(_,i)=>
-    svg(i%3===0?note:i%3===1?'<path d="M6 9h35v30H6Z" fill="currentColor" stroke="#fff4cf" stroke-width="3" stroke-dasharray="3 2"/>':'<path d="m2 19 43-15-13 39-9-14-13 7 4-13Z" fill="currentColor"/>')
-      .replace('<svg',`<svg style="color:${colors[i%6]};--x:${i*37%100}%;--delay:${i%11/17}s;--time:${1.6+i%7/5}s"`)).join('')+'</div>';
+  return '<div class="confetti" aria-hidden="true">'+Array.from({length:50},(_,i)=>{
+    const plane=i%3===2?asset('postal-airplane',' plane'):'';
+    const piece=plane || svg(i%3===0?note:i%3===1?'<path d="M6 9h35v30H6Z" fill="currentColor" stroke="#fff4cf" stroke-width="3" stroke-dasharray="3 2"/>':'<path d="m2 19 43-15-13 39-9-14-13 7 4-13Z" fill="currentColor"/>');
+    return piece.replace(/^<(svg|img)/,`<$1 style="color:${colors[i%6]};--x:${i*37%100}%;--delay:${i%11/17}s;--time:${1.6+i%7/5}s"`);
+  }).join('')+'</div>';
 }
 function paint(markup, sunset=false){
   screen.className = ['lyrics','live'].includes(page) ? 'interactive '+page : ['home','prep'].includes(page)?'view-'+page:page;
@@ -261,7 +268,7 @@ async function start(){
     (_,i)=>({time:first+i*period,word:(words.length?words:example)[i%(words.length||example.length)]}));
   paint(`${mascot('happy')}<div class="pair lanes">${names.map((name,i)=>`<section class="lane team" data-team="${i}">
     <h2>${name} <span class="seal" data-score="${i}">0</span></h2><div class="track"></div>
-    <button class="mail" data-hit="${i}" aria-label="${name} 우체통">${mouth}우체통</button><output class="feedback" aria-live="polite"></output></section>`).join('')}</div>`,true);
+    <button class="mail" data-hit="${i}" aria-label="${name} 우체통"><span class="mail-art">${mouth}${asset('postal-mailbox')}</span><span>우체통</span></button><output class="feedback" aria-live="polite"></output></section>`).join('')}</div>`,true);
   chart={uploaded,points,first,period,start:clock(),scores:[0,0],last:[-2,-2],streak:[0,0],
     hits:[new Set(),new Set()],lanes:[...screen.querySelectorAll('.lane')],cards:[new Map(),new Map()]};
   if(uploaded){
@@ -293,6 +300,7 @@ async function start(){
         if(remaining<-.24||chart.hits[team].has(i)||(prefs.turns&&i%2!==team)) continue;
         if(!cards.has(i)){
           const el=document.createElement('div');el.className='falling';el.textContent=points[i].word;
+          el.insertAdjacentHTML('afterbegin',asset('postal-envelope'));
           track.append(el);cards.set(i,el);
         }
         const el=cards.get(i);
@@ -335,7 +343,7 @@ function judge(team,event){
 function finish({scores,uploaded}){
   stop();page='ending';
   paint(`<h1>모두 박자 우체부가 되었어요!</h1>${mascot('cheer')}<div class="pair">${names.map((name,i)=>`<section class="team" data-team="${i}">
-  <h2>${name}</h2><div class="seal">${scores[i]} 소인</div><p>멋진 응원 소인</p></section>`).join('')}</div>
+  <h2>${name}</h2><div class="seal">${asset('postal-stamp-heart')}<span>${scores[i]} 소인</span></div><p>멋진 응원 소인</p></section>`).join('')}</div>
   ${uploaded?'<small>이 노래는 AI로 만든 노래예요 (사용 서비스: 수노). 노랫말: 우리 반</small>':''}
   <div class="actions">${btn('again','한 판 더','large')}${btn('home','처음으로','large')}</div>${confetti()}`,true);
   sound('crown');
