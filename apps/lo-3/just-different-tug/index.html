@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>다를 뿐이야! 줄다리기</title>
+<style>
+:root {
+  --cream:#fdf8ee; --ink:#2f2a26; --red:#d9534f; --blue:#2e5eaa;
+  --green:#6baa75; --orange:#e8a23a; --sky:#8fd0ee; --lemon:#ffd45c; --pink:#f7a8b8;
+  --u:min(1vw,1.76vh); font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  color:var(--ink); background:var(--cream);
+}
+* {box-sizing:border-box}
+body {margin:0; overflow-x:hidden}
+body:has(main:not([hidden])) {overflow:hidden}
+button,input {font:inherit}
+button {cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible {outline:4px solid #452477;outline-offset:3px}
+button:disabled {cursor:default}
+header {
+  position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;
+  gap:1vw;padding:0.65rem 1.25vw;background:var(--cream);border-bottom:3px solid var(--ink);
+  font-size:clamp(12px,1.04vw,35px);font-weight:800;word-break:keep-all
+}
+header strong {font-size:1.35em;text-align:center}
+header .brand {text-align:right}
+nav {display:flex;gap:.35rem}
+nav button,dialog button {min-height:56px;padding:.35em .7em;border:2px solid #675143;border-radius:.7em;background:#fff1c9;font-weight:800}
+main {
+  position:relative;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;
+  height:calc(100dvh - var(--header,80px));padding:max(9px,calc(var(--u)*.69));
+  background:repeating-linear-gradient(128deg,var(--red) 0 15px,var(--cream) 15px 30px,var(--blue) 30px 45px,var(--cream) 45px 60px)
+}
+#canvas {
+  position:relative;isolation:isolate;height:100%;overflow:hidden;border:2px solid #4d6650;border-radius:calc(var(--u)*1.6);
+  background:radial-gradient(ellipse at 48% 10%,#f4f1d4aa,transparent 45%),linear-gradient(#8fd0ee 0 56%,#c4d78e 56% 64%,#83b573 64% 100%);
+}
+#canvas:after {content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.24;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23847057' opacity='.45' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+#scenery,#screen {position:absolute;inset:0}
+#scenery {pointer-events:none;overflow:hidden}
+.field {position:absolute;inset:58% -9% -35%;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 90%,#73a761 0 8%,#86b970 8% 16%);border-top:5px solid #e1e5a8}
+.field:after {content:"";position:absolute;inset:18% 3% 10%;border:calc(var(--u)*.16) double #f7edc7;border-radius:50%;background:#db9b68;box-shadow:0 0 0 calc(var(--u)*1.2) #eeb27b}
+.cloud {position:absolute;left:4%;top:17%;width:calc(var(--u)*12);height:calc(var(--u)*3);border-radius:50%;background:#fff9e8;box-shadow:calc(var(--u)*2) calc(var(--u)*-1.65) 0 #fff9e8,calc(var(--u)*5) calc(var(--u)*-.5) 0 #fff9e8;animation:drift 18s ease-in-out infinite alternate}
+.cloud + .cloud {left:80%;top:22%;animation-delay:-8s;scale:.8}
+@keyframes drift {to{transform:translateX(6vw)}}
+.flags {position:absolute;left:-1%;top:-2%;width:102%;height:12%;display:flex;justify-content:space-around;align-items:end;border-bottom:2px solid #78604d;border-radius:50%}
+.flags i {width:3.1%;height:59%;background:var(--flag);clip-path:polygon(0 0,100% 0,42% 100%);transform:translateY(58%);animation:sway 2.8s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes sway {to {transform:translateY(58%) skewX(10deg)}}
+.art {position:relative;min-height:0;overflow:hidden;background:var(--art-bg,#d6e8d0);display:grid;place-items:center}
+.art.empty:before {content:"";width:48%;aspect-ratio:1.6;border:2px dashed #635f5070;border-radius:16%;background:linear-gradient(144deg,#fff7 0 45%,transparent 45% 65%,#fff6 65%)}
+.art img,.festival {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.festival {object-fit:cover}
+#screen {display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*1.4) calc(var(--u)*2);gap:calc(var(--u)*.7);font-size:clamp(17px,calc(var(--u)*1.85),66px);text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p {margin:0}
+h1 {font-size:2.55em;line-height:1.13;letter-spacing:-.055em}
+h2 {font-size:1.45em}
+.cover {margin:auto 0 0;padding:.35em .65em .5em;background:var(--cream);border:3px solid #624938;border-radius:.35em 1em .4em 1em;box-shadow:.12em .15em #ad603e;transform:rotate(-2deg)}
+.eyebrow {display:inline-block;color:#285e48;font-weight:900;font-size:.56em;letter-spacing:.16em;margin-bottom:.45em}
+.action,.choice {
+  position:relative;border:2px solid #624938;border-radius:.7em;background:var(--lemon);
+  font-weight:900;min-height:max(56px,calc(var(--u)*5));padding:.26em 1em;box-shadow:0 .15em #7d5139
+}
+.action {font-size:1.07em}
+button:active:not(:disabled) {transform:translateY(3px);box-shadow:none}
+.actions {display:flex;align-items:center;justify-content:center;gap:.55em;flex-wrap:wrap}
+#screen.home .actions {margin:auto 0 6%}
+.rope {
+  --pull:0%;position:relative;flex-shrink:0;width:min(86%,62em);height:calc(var(--u)*4);
+  display:flex;align-items:center;justify-content:center
+}
+.home .rope {height:calc(var(--u)*12)}
+.rope-line {position:absolute;inset:46% 0 auto;height:max(9px,calc(var(--u)*1));border-radius:2em;border:2px solid #6c442d;background:repeating-linear-gradient(122deg,#ba7848 0 8px,#eac18b 8px 15px,#a96238 15px 18px);box-shadow:0 3px #714f3766}
+.track {position:absolute;inset:45% 20% auto;height:20%;display:flex;justify-content:space-between}
+.track i {width:3px;background:#fff6ce;box-shadow:1px 0 #6e4938}
+.ribbon {position:absolute;top:36%;left:50%;width:calc(var(--u)*2.7);height:calc(var(--u)*3);translate:-50% 0;transform:translateX(var(--offset,0px));transition:transform .45s cubic-bezier(.26,.83,.42,1.1);background:#de4760;clip-path:polygon(0 0,100% 0,97% 100%,50% 76%,0 100%);filter:drop-shadow(1px 1px #624938)}
+.porong {position:absolute;z-index:1;right:0;top:-.2em;width:12%;height:120%;border-radius:28%;background:#eaf4e1c7}
+.home .porong {right:44%;top:48%;height:58%}
+.postcard {
+  width:min(86%,41em);height:30%;min-height:0;display:grid;grid-template-columns:37% 1fr;
+  border:3px solid #644b3c;padding:.27em;border-radius:.6em;gap:.55em;flex-shrink:0;
+  background:var(--cream);box-shadow:.14em .14em #6e5847;align-items:stretch
+}
+.postcard .art {border-radius:.35em}
+.postcard p {font-size:1.14em;align-self:center;padding:.1em .35em;font-weight:900;line-height:1.27}
+.postcard small {display:block;font-size:.71em;color:#41674c;margin-top:.22em}
+.teams {display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.3);width:100%;min-height:0}
+.team {--team:var(--red);--tint:#f7d3c9;min-width:0;background:var(--tint);border:3px solid var(--team);border-radius:.65em;padding:.24em .34em .38em;box-shadow:0 .12em #655544}
+.team.blue {--team:var(--blue);--tint:#d6e8fa}
+.team h2 {display:flex;justify-content:center;align-items:center;gap:.45em;font-size:1em;margin:0 0 .18em}
+.seal {display:inline-grid;place-items:center;min-width:1.65em;height:1.65em;border:3px double currentColor;border-radius:50%;color:#713e37;background:var(--cream);font-size:.8em;rotate:-10deg}
+.blue .seal {color:#264d89}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3em}
+.choice {
+  display:grid;place-content:center;min-width:0;min-height:max(96px,calc(var(--u)*11.5));line-height:1.19;
+  background:var(--cream);font-size:.94em;padding:.3em .24em;border:2px dashed var(--team);border-radius:.45em;
+  animation:arrive .36s both;animation-delay:calc(var(--order,0)*45ms)
+}
+@keyframes arrive {from{transform:translateY(10px) scale(.98);opacity:.65}}
+.choice:nth-child(2) {--order:1}
+.choice:nth-child(3) {--order:2}
+.choice.correct,.choice.collected {background:#e1efbc;border-style:solid}
+.choice.wrong {opacity:.46;animation:wobble .28s}
+.choice.changed {background:#fff1cf;animation:flip .4s}
+.choice.reviewed {animation:flip .5s}
+@keyframes wobble {25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes flip {50%{transform:rotateY(89deg)}}
+.choice small {display:block;margin-top:.25em;font-weight:800;font-size:.67em}
+.note {position:absolute;z-index:4;top:34%;left:50%;translate:-50%;max-width:95%;width:max-content;
+  padding:.4em .65em;border-radius:.85em;border:3px solid #7c4f41;background:#fff3c8;
+  font-size:1.23em;font-weight:900;box-shadow:.12em .15em #ac654c;pointer-events:none}
+.note span {display:inline-block;white-space:pre;animation:bounce .4s both;animation-delay:calc(var(--i)*32ms)}
+@keyframes bounce {40%{transform:translateY(-.34em) scale(1.15)}}
+#screen.scene .actions,#screen.bonus .actions {margin-top:auto}
+.bonus h1 {font-size:1.7em;background:var(--cream);border-radius:1em;padding:.22em .8em;margin-top:.65em}
+.bonus .team h2 {gap:.65em}
+.postbag {position:relative;display:inline-block;width:1.65em;height:1.2em;border:2px solid #604535;border-radius:18% 18% 42% 42%;background:var(--team);box-shadow:inset 0 -.17em #2f2a2633}
+.postbag:before {content:"";position:absolute;inset:4% 12% 34%;border:2px solid #604535;border-radius:20% 20% 44% 44%;background:#fff1cf}
+.postbag.empty:after {content:"";position:absolute;inset:14% 40% 32%;background:#e8a23a;border:1px solid #604535;border-radius:20%}
+.postbag:has(img) {background:transparent;border:0;box-shadow:none}
+.postbag:has(img):before {display:none}
+.postbag img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mail-flight {position:absolute;z-index:4;pointer-events:none;padding:.22em .55em;border:2px solid #604535;border-radius:.7em;background:var(--cream);font-size:.65em;font-weight:900;animation:mail 480ms ease-in both}
+@keyframes mail {to {transform:translate(var(--dx),var(--dy)) scale(.13);opacity:0}}
+.team.waiting {filter:saturate(.54)}
+.team.active-turn {outline:3px solid #fff5ac;outline-offset:2px}
+.heart-seal {position:absolute;width:3.3em;aspect-ratio:1;right:5%;top:7%;display:grid;place-items:center;border:5px double #a5384a;border-radius:50%;rotate:13deg;background:var(--cream);box-shadow:.1em .12em #a5384a80;animation:stamp .55s both}
+.heart-seal.empty:before {content:"";width:48%;aspect-ratio:1;clip-path:polygon(50% 18%,75% 0,100% 19%,98% 46%,50% 100%,2% 46%,0 19%,25% 0);background:#d9534f;border:0;border-radius:0}
+@keyframes stamp {from {transform:scale(1.6);opacity:.3} 72%{transform:scale(.91)}}
+.bonus .cards {grid-template-rows:repeat(2,1fr)}
+.bonus .choice {min-height:max(96px,calc(var(--u)*7));border-radius:48% 48% 24% 24% / 34%;animation:float .65s ease-out both;animation-delay:calc(var(--order,0)*65ms)}
+@keyframes float {from{transform:translateY(18px);opacity:.6} 75%{transform:translateY(-4px)}}
+.bonus .choice.changed {animation:flip .4s}
+.finish > .art {width:min(64%,28em);flex:1;border-radius:.7em;border:3px solid #805f4f}
+.finish h1 {font-size:1.65em;background:var(--cream);border-radius:1em;padding:.12em .55em}
+.finish .seal {padding:.15em .65em;height:auto;border-radius:2em}
+.finish .actions {margin-bottom:.35em}
+.finish p {font-size:.7em;font-weight:800;background:var(--cream);border-radius:.5em;padding:.2em .55em}
+.confetti {position:absolute;z-index:3;inset:0;pointer-events:none;overflow:hidden}
+.confetti i {position:absolute;left:50%;top:36%;width:var(--size);height:var(--size);background:var(--color);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);animation:burst 1.35s ease-out both}
+.confetti i:nth-child(3n) {clip-path:polygon(50% 17%,74% 0,100% 18%,98% 46%,50% 100%,2% 46%,0 18%,26% 0)}
+.confetti i:nth-child(4n) {clip-path:polygon(0 23%,100% 0,62% 100%,48% 57%)}
+@keyframes burst {to{transform:translate(var(--x),var(--y)) rotate(260deg);opacity:0}}
+.pulled .rope-line {animation:wobble .35s}
+.seal.stamped {animation:stamp .45s both}
+.porong[data-mood="happy"],.porong[data-mood="cheer"] {animation:bounce .46s}
+.porong[data-mood="curious"] {transform:rotate(-9deg)}
+.porong[data-mood="surprised"] {animation:arrive .32s}
+#rotate {display:none}
+dialog {max-width:min(92vw,870px);max-height:90dvh;border:3px solid #685140;border-radius:18px;background:var(--cream);padding:1.2em;font-size:18px;color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop {background:#2f2a2680}
+dialog fieldset {margin:1em 0;border:2px solid var(--green);border-radius:.6em}
+dialog legend {font-weight:900}
+dialog label {display:block;margin:.45em 0}
+dialog input:is([type=text],[type=number]) {width:100%;padding:.45em;border:1px solid #685140;border-radius:.3em}
+dialog input[type=checkbox] {width:1.15em;height:1.15em;vertical-align:middle}
+dialog .actions {justify-content:start}
+[hidden] {display:none!important}
+@media (max-width:1100px) {header {grid-template-columns:1fr 1fr auto;gap:.25em;padding:.3em .7em}header .brand{text-align:left}header nav {grid-column:3;grid-row:1 / 3} header strong{text-align:left} .choice{font-size:.95em}}
+@media (orientation:portrait) {
+  header {grid-template-columns:1fr 1fr;gap:.2em}header nav {grid-column:1/-1;grid-row:auto;flex-wrap:wrap}
+  #screen,#scenery {visibility:hidden}#rotate {display:grid;position:absolute;inset:0;place-content:center;text-align:center;font-size:clamp(23px,5vw,44px);font-weight:900}
+}
+@media (prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.reduce *, .reduce *::before,.reduce *::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
+</style>
+</head>
+<body>
+<header>
+  <span>세계 친구에게 띄우는 움직이는 그림 편지</span><strong>다를 뿐이야! 줄다리기</strong><span class="brand">잇:다 AI 러닝랩</span>
+  <nav aria-label="공통 메뉴">
+    <button id="fullscreen">전체 화면</button><button id="home">처음으로</button><button id="mute" aria-pressed="false">소리 끄기</button><button id="settings">설정</button>
+  </nav>
+</header>
+<main>
+  <div id="canvas">
+    <div id="scenery" aria-hidden="true"></div>
+    <section id="screen" aria-label="줄다리기 놀이"></section>
+    <div id="rotate">가로로 돌려 주세요</div>
+  </div>
+</main>
+<dialog id="teacher" aria-labelledby="settings-title">
+  <form id="teacher-form">
+    <h2 id="settings-title">설정</h2>
+    <div id="lock"></div>
+    <div id="options" hidden></div>
+    <div class="actions"><button type="button" id="close">닫기</button></div>
+  </form>
+</dialog>
+<script>
+"use strict";
+const $ = (selector, root = document) => root.querySelector(selector);
+const screen = $("#screen");
+const dialog = $("#teacher");
+const storageKey = "lo-3-just-different-tug-v1";
+const teams = ["빨강 팀", "파랑 팀"];
+const scenes = [
+  ["손으로 밥을 먹어요", "손으로 먹는 것이 그 나라의 오래된 식사 예절이에요.", "숟가락이 없어서예요.", "바빠서예요.", "tug-eating-by-hand.webp"],
+  ["집에 들어갈 때 신발을 벗어요", "바닥에 앉거나 누워 생활해서 바닥을 깨끗하게 하려고요.", "신발이 작아서예요.", "발이 아파서예요.", "tug-shoes-off.webp"],
+  ["뜨거운 지역에서 몸을 덮는 긴 옷을 입어요", "뜨거운 햇볕과 모래바람을 막으려고요.", "추워서예요.", "옷이 하나뿐이어서예요.", "tug-sun-clothing.webp"],
+  ["젓가락으로 먹는 나라, 포크와 나이프로 먹는 나라가 있어요", "즐겨 먹는 음식과 오래된 습관이 달라서예요.", "손잡이 모양이 달라서예요.", "젓가락이 비싸서예요.", "tug-utensils.webp"],
+  ["아주 추운 지역에서 털모자와 두꺼운 털옷을 입어요", "매우 추운 날씨에서 몸을 따뜻하게 지키려고요.", "모자 놀이를 하려고요.", "비가 와서예요.", "tug-winter-clothing.webp"]
+];
+const phrases = ["너희 나라 이야기가 궁금해", "나랑 달라서 재미있어", "너희 놀이를 알려 줘", "우리 같이 해 보자", "이상해", "이상하게 먹네"];
+const reformulation = "나랑 달라서 신기해";
+const chant = "이상한 게 아니라 다른 거야!";
+const artNames = {
+  festival:"tug-festival-background.webp", friendship:"tug-friendship.webp",
+  default:"porong-default.webp", happy:"porong-happy.webp", curious:"porong-curious.webp",
+  surprised:"porong-surprised.webp", cheer:"porong-cheer.webp", bag:"porong-postbag.webp",
+  envelope:"postal-envelope.webp", airplane:"postal-airplane.webp",
+  mailbox:"postal-mailbox.webp", stamp:"postal-stamp-heart.webp"
+};
+// List supplied files here when copying them to assets/. Missing art keeps its layout.
+const installedArt = new Set([]);
+const sceneColors = ["#f4d1a0", "#cfe6bf", "#f3ca92", "#f3d2d1", "#cfebf5"];
+const defaults = () => ({
+  scenes: Array.from({length:8}, (_, i) => ({
+    enabled:i < 5, checked:false, values:scenes[i]?.slice(0,4) ?? ["","","",""]
+  })),
+  bonus:true, bonusChecked:false, limit:5, limitChecked:false, turns:false,
+  turnsChecked:false, reduced:false, reducedChecked:false, muted:false
+});
+function readSettings() {
+  const result = defaults();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved || typeof saved !== "object") return result;
+    for (const key of Object.keys(result)) {
+      if (typeof result[key] === "boolean" && typeof saved[key] === "boolean") result[key] = saved[key];
+    }
+    if (Number.isInteger(saved.limit) && saved.limit >= 1 && saved.limit <= 10) result.limit = saved.limit;
+    result.scenes.forEach((scene,i) => {
+      const item = saved.scenes?.[i];
+      if (Array.isArray(item?.values) && item.values.length === 4 && item.values.every(value => typeof value === "string")) {
+        scene.values = item.values.map((value,j) => value.slice(0,j === 0 ? 85 : 75));
+        scene.enabled = Boolean(item.enabled);
+        scene.checked = Boolean(item.checked);
+      }
+    });
+  } catch {}
+  return result;
+}
+let settings = readSettings();
+function storeSettings() {
+  try {localStorage.setItem(storageKey, JSON.stringify(settings));} catch {}
+  document.body.classList.toggle("reduce",settings.reduced);
+  $("#mute").textContent = settings.muted ? "소리 켜기" : "소리 끄기";
+  $("#mute").setAttribute("aria-pressed",String(settings.muted));
+}
+storeSettings();
+let audio;
+function sound(kind) {
+  if (settings.muted) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+    const notes = {
+      correct:[[174,.22,"triangle",79],[660,.17,"sine"],[880,.22,"sine"]],
+      flip:[[344,.16,"triangle",105]], pop:[[415,.16,"sine",715]],
+      end:[[100,.21,"triangle",52],[380,.1,"triangle"],[510,.1,"triangle"],[620,.13,"triangle"],[760,.17,"triangle"]]
+    }[kind];
+    notes.forEach(([hz,duration,wave,end], i) => {
+      const at = audio.currentTime + i * .085;
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = wave;
+      oscillator.frequency.setValueAtTime(hz,at);
+      if (end) oscillator.frequency.exponentialRampToValueAtTime(end,at+duration);
+      gain.gain.setValueAtTime(.001,at);
+      gain.gain.linearRampToValueAtTime(.06,at+.015);
+      gain.gain.exponentialRampToValueAtTime(.001,at+duration);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start(at);
+      oscillator.stop(at+duration);
+    });
+  } catch {}
+}
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function action(text, callback) {
+  const control = el("button","action",text);
+  control.type = "button";
+  control.addEventListener("click",callback);
+  return control;
+}
+function setArt(node,name) {
+  node.querySelector("img")?.remove();
+  node.classList.add("empty");
+  if (!installedArt.has(name)) return;
+  const image = el("img");
+  image.alt = "";
+  image.addEventListener("load",() => node.classList.remove("empty"),{once:true});
+  image.addEventListener("error",() => image.remove(),{once:true});
+  image.src = "assets/" + name;
+  node.append(image);
+}
+const scenery = $("#scenery");
+scenery.append(el("div","cloud"),el("div","cloud"),el("div","field"));
+const festival = el("div");
+setArt(festival,artNames.festival);
+festival.querySelector("img")?.classList.add("festival");
+scenery.append(festival);
+const flags = el("div","flags");
+const flagColors = ["var(--red)","var(--blue)","var(--green)","var(--lemon)","var(--pink)"];
+for (let i=0;i<17;i++) {
+  const flag = el("i");
+  flag.style.setProperty("--flag",flagColors[i%flagColors.length]);
+  flag.style.setProperty("--delay",(-i*.13)+"s");
+  flags.append(flag);
+}
+scenery.append(flags);
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--header", $("header").offsetHeight+"px");
+  positionRibbon();
+}).observe($("header"));
+window.addEventListener("resize",positionRibbon);
+
+let game, stage, ribbon, rope, mascot, cards, controls;
+const timers = new Set();
+const pointers = new Map();
+function later(callback, delay) {
+  const timer = setTimeout(() => {timers.delete(timer);callback();},delay);
+  timers.add(timer);
+}
+function clearTimers() {
+  for (const timer of timers) clearTimeout(timer);
+  timers.clear();
+}
+function show(next) {
+  clearTimers();
+  pointers.clear();
+  stage = next;
+  ribbon = rope = mascot = cards = controls = null;
+  screen.className = next;
+  screen.replaceChildren();
+}
+function renderRope(lowered=false) {
+  rope = el("div","rope");
+  rope.setAttribute("aria-label","줄다리기 리본");
+  const track = el("div","track");
+  for (let i=0;i<=(game?.rules.limit ?? 5)*2;i++) track.append(el("i"));
+  ribbon = el("div","ribbon");
+  rope.append(el("div","rope-line"),track,ribbon);
+  if (!lowered) {
+    mascot = el("div","art porong");
+    mascot.setAttribute("aria-hidden","true");
+    rope.append(mascot);
+    expression("default");
+  }
+  screen.append(rope);
+  positionRibbon();
+}
+function positionRibbon() {
+  if (!ribbon) return;
+  const proportion = game ? -game.position/game.rules.limit : 0;
+  ribbon.style.setProperty("--offset",(rope.clientWidth*.30*proportion)+"px");
+  rope.setAttribute("aria-label","줄다리기 리본 · " + (proportion === 0 ? "가운데" : teams[proportion < 0 ? 0 : 1]));
+}
+function expression(mood) {
+  if (!mascot) return;
+  mascot.dataset.mood = mood;
+  setArt(mascot,artNames[mood]);
+}
+function addActions(...buttons) {
+  controls = el("div","actions");
+  controls.append(...buttons);
+  screen.append(controls);
+}
+function home() {
+  game = null;
+  show("home");
+  const title = el("div","cover");
+  title.append(el("span","eyebrow","포롱의 세계 우체국"),el("h1",null,"다를 뿐이야! 줄다리기"));
+  screen.append(title);
+  renderRope();
+  addActions(action("시작",start));
+}
+function start() {
+  const rules = structuredClone(settings);
+  const lineup = rules.scenes.flatMap((scene,i) =>
+    scene.enabled && scene.values.every(value => value.trim()) ? [{...scene,id:i}] : []
+  );
+  game = {rules,lineup,index:0,position:0,winner:null,scores:[0,0], turn:0};
+  advance();
+}
+function advance() {
+  if (game.index < game.lineup.length) renderScene();
+  else if (game.rules.bonus) renderBonus();
+  else finish();
+}
+function move(team) {
+  // Reaching an end fixes the competition result. Learning continues independently.
+  if (game.winner === null) {
+    game.position += team === 0 ? 1 : -1;
+    if (Math.abs(game.position) === game.rules.limit) game.winner = team;
+    positionRibbon();
+  }
+  rope.classList.remove("pulled");
+  const activeRope = rope;
+  requestAnimationFrame(() => activeRope.classList.add("pulled"));
+}
+function confetti() {
+  const layer = el("div","confetti");
+  layer.setAttribute("aria-hidden","true");
+  for (let i=0;i<40;i++) {
+    const piece = el("i");
+    const angle = i * 2.39996;
+    const range = 9 + (i%9)*3.7;
+    piece.style.setProperty("--color",flagColors[i%flagColors.length]);
+    piece.style.setProperty("--size",(.45+(i%4)*.15)+"em");
+    piece.style.setProperty("--x",Math.cos(angle)*range+"vw");
+    piece.style.setProperty("--y",Math.sin(angle)*range+"vh");
+    layer.append(piece);
+  }
+  screen.append(layer);
+  later(() => layer.remove(),1400);
+}
+function announce(text, duration, bounce=false) {
+  $(".note",screen)?.remove();
+  const note = el("div","note");
+  note.setAttribute("role","status");
+  note.setAttribute("aria-label",text);
+  if (bounce) {
+    Array.from(text).forEach((character,i) => {
+      const letter = el("span",null,character);
+      letter.setAttribute("aria-hidden","true");
+      letter.style.setProperty("--i",i);
+      note.append(letter);
+    });
+  } else note.textContent = text;
+  screen.append(note);
+  later(() => note.remove(),duration);
+}
+function bindChoice(button,team,select) {
+  button.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || pointers.has(event.pointerId) || button.disabled) return;
+    pointers.set(event.pointerId,{button,team});
+    if (event.isTrusted) button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener("pointerup", event => {
+    const tracked = pointers.get(event.pointerId);
+    if (tracked?.button !== button || tracked.team !== team) return;
+    pointers.delete(event.pointerId);
+    const rect = button.getBoundingClientRect();
+    if (!button.disabled && event.clientX >= rect.left && event.clientX <= rect.right &&
+        event.clientY >= rect.top && event.clientY <= rect.bottom) select();
+  });
+  button.addEventListener("lostpointercapture",event => pointers.delete(event.pointerId));
+  button.addEventListener("click",event => {
+    if (event.detail === 0 && !button.disabled) select();
+  });
+}
+window.addEventListener("pointerup",event => pointers.delete(event.pointerId));
+window.addEventListener("pointercancel",event => pointers.delete(event.pointerId));
+function renderTeams(texts,orders,onSelect) {
+  const board = el("div","teams");
+  cards = orders.map((order,team) => {
+    const panel = el("section","team"+(team ? " blue" : ""));
+    const title = el("h2",null,teams[team]);
+    title.append(el("span","seal",stage === "bonus" ? "0/4" : game.scores[team]));
+    if (stage === "bonus") {
+      const bag = el("span","postbag");
+      setArt(bag,artNames.bag);
+      bag.setAttribute("aria-hidden","true");
+      title.append(bag);
+    }
+    const row = el("div","cards");
+    const buttons = [];
+    order.forEach(index => {
+      const button = el("button","choice",texts[index]);
+      button.type = "button";
+      button.dataset.index = index;
+      button.dataset.team = team;
+      bindChoice(button,team,() => onSelect(team,index,button));
+      buttons[index] = button;
+      row.append(button);
+    });
+    panel.append(title,row);
+    board.append(panel);
+    return buttons;
+  });
+  screen.append(board);
+}
+function updateChoices(blocked = false) {
+  cards.forEach((list,team) => {
+    const waiting = game.rules.turns && team !== game.turn;
+    const panel = list[0].closest(".team");
+    panel.classList.toggle("waiting",waiting && !blocked);
+    panel.classList.toggle("active-turn",game.rules.turns && !waiting && !blocked);
+    list.forEach(button => {
+      button.disabled = blocked || waiting || button.matches(".wrong,.collected,.changed");
+    });
+  });
+}
+function renderScene() {
+  show("scene");
+  const item = game.lineup[game.index];
+  const [prompt,...reasons] = item.values;
+  let answered = false;
+  let reviewed = false;
+  const winningTeam = game.index%2;
+  game.turn = winningTeam;
+  const postcard = el("div","postcard");
+  const illustration = el("div","art");
+  illustration.style.setProperty("--art-bg",sceneColors[item.id] ?? "#f0e4bf");
+  illustration.setAttribute("aria-hidden","true");
+  setArt(illustration,scenes[item.id]?.[4]);
+  if (item.id >= 5) illustration.append(el("small",null,"교과서 장면"));
+  const question = el("p",null,"어떤 나라에서는 " + prompt.replace(/^어떤 나라에서는\s*/,"").replace(/[.。?!]+$/,"") + ".");
+  question.append(el("small",null,"왜 그럴까요?"));
+  postcard.append(illustration,question);
+  screen.append(postcard);
+  renderRope();
+  const offset = game.index%3;
+  const orders = [[offset,(offset+1)%3,(offset+2)%3],[(offset+1)%3,(offset+2)%3,offset]];
+  renderTeams(reasons,orders,(team,index,button) => {
+    if (answered) return;
+    if (index !== 0) {
+      button.classList.add("wrong");
+      expression("curious");
+      announce("다시 해 볼까요?",2000);
+      if (game.rules.turns) game.turn = 1-team;
+      updateChoices();
+      later(() => {
+        button.classList.remove("wrong");
+        if (!answered) {
+          expression("default");
+          updateChoices();
+        }
+      },2000);
+      return;
+    }
+    answered = true;
+    game.scores[team]++;
+    const seal = screen.querySelectorAll(".seal")[team];
+    seal.textContent = game.scores[team];
+    seal.classList.add("stamped");
+    button.classList.add("correct");
+    updateChoices(true);
+    move(team);
+    expression("happy");
+    sound("correct");
+    announce(chant,3000,true);
+    confetti();
+    later(() => review.hidden=false,3000);
+  });
+  updateChoices();
+  const review = action("다른 까닭 카드도 읽어 볼까요?",() => {
+    if (!answered || reviewed) return;
+    reviewed = true;
+    cards.forEach(list => list.forEach((button,i) => {
+      button.classList.remove("wrong");
+      button.classList.add("reviewed");
+      if (i === 0) button.classList.add("correct");
+      else button.append(el("small",null,"이 까닭은 아니에요"));
+    }));
+    sound("flip");
+    review.hidden = true;
+    next.hidden = false;
+    next.focus();
+  });
+  const next = action("다음 장면",() => {game.index++;advance();});
+  review.hidden = next.hidden = true;
+  addActions(review,next);
+}
+function flyToBag(button) {
+  const bag = $(".postbag",button.closest(".team"));
+  const origin = button.getBoundingClientRect();
+  const target = bag.getBoundingClientRect();
+  const boundary = screen.getBoundingClientRect();
+  const message = el("span","mail-flight",button.textContent);
+  message.setAttribute("aria-hidden","true");
+  message.style.left = (origin.left-boundary.left+origin.width*.12)+"px";
+  message.style.top = (origin.top-boundary.top+origin.height*.25)+"px";
+  message.style.setProperty("--dx",(target.left-origin.left)+"px");
+  message.style.setProperty("--dy",(target.top-origin.top)+"px");
+  screen.append(message);
+  later(() => message.remove(),500);
+}
+function renderBonus() {
+  show("bonus");
+  screen.append(el("h1",null,"존중의 말 고르기"));
+  renderRope();
+  const collected = [new Set(),new Set()];
+  let bonusWinner = null;
+  game.turn = game.index%2;
+  renderTeams(phrases,[[0,4,1,2,5,3],[5,2,0,3,1,4]],(team,index,button) => {
+    if (index < 4) {
+      if (collected[team].has(index)) return;
+      flyToBag(button);
+      collected[team].add(index);
+      button.classList.add("collected");
+      [...screen.querySelectorAll(".seal")][team].textContent = collected[team].size + "/4";
+      sound("pop");
+      if (collected[team].size === 4 && bonusWinner === null) {
+        bonusWinner = team;
+        move(team);
+        expression("cheer");
+        confetti();
+        next.hidden = false;
+      }
+    } else {
+      button.classList.add("changed");
+      button.replaceChildren(el("small",null,"이렇게 바꾸어 말해요"),document.createTextNode(reformulation));
+      sound("flip");
+      expression("surprised");
+    }
+    // A completed team yields remaining practice turns to the other team.
+    if (game.rules.turns) {
+      const other = 1-team;
+      const hasChoices = cards[other].some(card => !card.matches(".collected,.changed"));
+      game.turn = hasChoices ? other : team;
+    }
+    updateChoices();
+  });
+  updateChoices();
+  const next = action("마무리",finish);
+  next.hidden = true;
+  addActions(next);
+}
+function finish() {
+  show("finish");
+  screen.append(el("h1",null,"서로 다른 모습을 존중해요"));
+  const picture = el("div","art");
+  setArt(picture,artNames.friendship);
+  screen.append(picture);
+  const heart = el("div","art heart-seal");
+  heart.setAttribute("aria-hidden","true");
+  setArt(heart,artNames.stamp);
+  picture.append(heart);
+  const stamps = el("div","actions");
+  for (const team of teams) stamps.append(el("div","seal",team+" · 멋진 응원 소인"));
+  screen.append(stamps);
+  renderRope(true);
+  screen.append(el("p",null,"활동지 ③-3에 내가 고른 장면과 까닭을 써요."));
+  addActions(action("한 판 더",start),action("처음으로",home));
+  sound("end");
+  confetti();
+}
+const form = $("#teacher-form");
+const lock = $("#lock");
+const options = $("#options");
+let gateAnswer;
+
+function checkbox(labelText, checked, update) {
+  const label = el("label");
+  const input = el("input");
+  input.type = "checkbox";
+  input.checked = checked;
+  input.addEventListener("change",() => update(input.checked));
+  label.append(input," "+labelText);
+  return label;
+}
+function field(labelText, value, update, config = {}) {
+  const label = el("label",null,labelText);
+  const input = el("input");
+  input.type = config.number ? "number" : "text";
+  input.value = value;
+  if (config.number) {
+    input.min = 1;
+    input.max = 10;
+  } else input.maxLength = config.length ?? 75;
+  input.addEventListener("input",() => update(input.value));
+  label.append(input);
+  return label;
+}
+function settingsPanel() {
+  lock.hidden = true;
+  options.hidden = false;
+  options.replaceChildren(el("p",null,"선생님이 교과서와 확인한 뒤 쓰세요"));
+  const draft = structuredClone(settings);
+  const general = el("fieldset");
+  general.append(el("legend",null,"놀이 설정"));
+  const rows = [
+    ["보너스 판","bonus"],["번갈아 하기","turns"],["움직임 줄이기","reduced"]
+  ];
+  rows.forEach(([label,key]) => {
+    general.append(checkbox(label,draft[key],value => draft[key]=value),
+      checkbox(label+" 확인함",draft[key+"Checked"],value => draft[key+"Checked"]=value));
+  });
+  general.append(field("리본이 끝까지 가는 칸 수",draft.limit,value => draft.limit=Number(value),{number:true}),
+    checkbox("칸 수 확인함",draft.limitChecked,value => draft.limitChecked=value));
+  options.append(general);
+  const sceneList = el("div");
+  draft.scenes.forEach((scene,i) => {
+    const group = el("fieldset");
+    group.append(el("legend",null,i<5 ? "장면 "+(i+1) : "교과서 장면 "+(i-4)),
+      checkbox("사용",scene.enabled,value => scene.enabled=value),
+      checkbox("확인함",scene.checked,value => scene.checked=value));
+    const labels = ["장면 문장","정답 까닭","아닌 까닭 1","아닌 까닭 2"];
+    labels.forEach((label,j) => group.append(field(label,scene.values[j],value => scene.values[j]=value,{length:j===0?85:75})));
+    sceneList.append(group);
+  });
+  const feedback = el("p");
+  feedback.setAttribute("role","alert");
+  const buttons = el("div","actions");
+  buttons.append(action("저장",() => {
+    if (!Number.isInteger(draft.limit) || draft.limit<1 || draft.limit>10) {
+      feedback.textContent = "칸 수를 1부터 10까지 적어 주세요.";
+      return;
+    }
+    if (draft.scenes.some(scene => scene.enabled && scene.values.some(value => !value.trim()))) {
+      feedback.textContent = "사용할 장면의 문장과 까닭 세 가지를 모두 적어 주세요.";
+      return;
+    }
+    if (!draft.bonus && !draft.scenes.some(scene => scene.enabled)) {
+      feedback.textContent = "장면 또는 보너스 판을 하나 이상 켜 주세요.";
+      return;
+    }
+    settings = draft;
+    storeSettings();
+    dialog.close();
+  }), action("처음 상태로 되돌리기",() => {
+    settings = defaults();
+    storeSettings();
+    settingsPanel();
+    dialog.scrollTop = 0;
+  }));
+  options.append(buttons,feedback,sceneList);
+}
+function openSettings() {
+  const a = 3 + Math.floor(Math.random()*5);
+  const b = 2 + Math.floor(Math.random()*5);
+  gateAnswer = a+b;
+  lock.hidden = false;
+  options.hidden = true;
+  options.replaceChildren();
+  const challenge = el("label",null,a+" + "+b+" = ");
+  const answer = el("input");
+  answer.type = "number";
+  answer.id = "gate-answer";
+  answer.inputMode = "numeric";
+  challenge.append(answer);
+  const submit = el("button",null,"잠금 해제");
+  submit.type = "submit";
+  const feedback = el("p",null,"");
+  feedback.id = "gate-feedback";
+  feedback.setAttribute("role","status");
+  lock.replaceChildren(challenge,submit,feedback);
+  dialog.showModal();
+  answer.focus();
+}
+form.addEventListener("submit",event => {
+  event.preventDefault();
+  const input = $("#gate-answer");
+  if (lock.hidden) return;
+  if (input.valueAsNumber === gateAnswer) settingsPanel();
+  else $("#gate-feedback").textContent = "다시 해 볼까요?";
+});
+$("#settings").addEventListener("click",openSettings);
+$("#close").addEventListener("click",() => dialog.close());
+$("#home").addEventListener("click",home);
+$("#mute").addEventListener("click",() => {
+  settings.muted = !settings.muted;
+  if (game) game.rules.muted = settings.muted;
+  storeSettings();
+  if (audio) {
+    const operation = settings.muted ? audio.suspend() : audio.resume();
+    operation.catch(() => {});
+  }
+});
+$("#fullscreen").addEventListener("click",async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {}
+});
+document.addEventListener("fullscreenchange",() => {
+  $("#fullscreen").textContent = document.fullscreenElement ? "전체 화면 닫기" : "전체 화면";
+});
+home();
+</script>
+</body>
+</html>
