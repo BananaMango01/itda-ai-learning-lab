@@ -28,7 +28,7 @@ main.play{touch-action:none;user-select:none;overscroll-behavior:none}
 .scenery{z-index:-1;overflow:hidden}
 .scenery svg,.background{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
 .scenery svg{opacity:.95}
-.sky-plane,.sky-mailbox{position:absolute;width:8%;object-fit:contain}.sky-plane{right:14%;top:17%;animation:drift 12s ease-in-out infinite alternate}.sky-mailbox{left:9%;bottom:2%}
+.sky-plane,.sky-mailbox{position:absolute;width:8%;object-fit:contain}.sky-plane{right:14%;top:17%;animation:drift 12s ease-in-out infinite alternate}.sky-mailbox{left:3%;bottom:1%;width:6%}
 .scenery .far{animation:drift 22s ease-in-out infinite alternate}
 .scenery .near{animation:drift 12s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translateX(36px)}}
@@ -40,7 +40,7 @@ h1{font-size:clamp(48px,5.2vw,154px);line-height:1.1}
 .hero-art{height:100%;position:relative}
 .mascot{position:absolute;object-fit:contain;width:100%;height:100%;inset:0}
 .mascot-slot{position:absolute;bottom:13%;left:22%;width:59%;height:48%;border-radius:48%;background:radial-gradient(ellipse,#fffbec88,transparent 67%);animation:bob 2.5s ease-in-out infinite}
-.mascot-slot.small{width:105px;height:90px;left:auto;right:100%;bottom:0}
+.hero-art .mascot-slot{z-index:1;bottom:4%;left:20%;width:60%;height:56%}
 .decor,.balloon{--size:clamp(180px,12vw,400px);width:var(--size);height:var(--size);border-radius:51% 49% 48% 52% / 46% 47% 53% 54%;border:3px solid var(--ink);background:radial-gradient(ellipse at 27% 21%,#fff9 0 5%,transparent 7%),radial-gradient(ellipse at 36% 28%,#fff5,transparent 48%),var(--color);box-shadow:inset -9px -10px #68425326,4px 4px #2f2a2635}
 .decor::before,.balloon::before{content:"";position:absolute;top:99%;left:calc(50% - 8px);width:16px;height:12px;background:var(--color);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .decor::after,.balloon::after{content:"";position:absolute;top:calc(100% + 10px);left:50%;width:16px;height:28px;border-left:2px solid #66564b;border-radius:50%;animation:sway 2s ease-in-out infinite alternate;pointer-events:none}
@@ -62,18 +62,19 @@ h1{font-size:clamp(48px,5.2vw,154px);line-height:1.1}
 .balloon{position:absolute;top:0;padding:12px;display:grid;place-items:center;font-size:clamp(32px,2.1vw,64px);line-height:1.05;overflow-wrap:anywhere;touch-action:none}
 .balloon span{display:block;max-width:100%}
 .balloon.changed{border-style:double;border-width:5px}
-.team-foot{height:clamp(94px,15vh,295px);justify-content:center;position:relative}
+.team-foot{height:clamp(94px,15vh,295px);justify-content:center;position:relative;background:linear-gradient(transparent,#fdf8eed6 85%)}
 .bag{position:relative;width:clamp(125px,14vw,420px);height:100%;color:var(--team)}
 .bag svg{height:100%;width:100%;overflow:visible}
 .bag img,.garden,.overlay-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.garden{inset:auto 0 0;height:38%;object-fit:cover;object-position:center bottom}
+.garden{display:none;object-fit:cover;object-position:center}.results .garden{display:block}
 .stamps{display:flex;flex-wrap:wrap;width:clamp(45px,8vw,250px);gap:2px;color:var(--team)}
 .stamps .stamp{margin-right:-9px}.stamp{position:relative;border:2px solid currentColor;border-radius:50%;background:var(--paper);display:grid;place-items:center;width:22px;height:22px;animation:stamp .35s both}
 .stamp-image{position:absolute;width:95%;height:95%;object-fit:contain}.divider{width:24px;position:absolute;inset:0 auto 0 calc(50% - 12px);pointer-events:none;background:radial-gradient(ellipse at center,#fdf8ee 48%,transparent 51%) center / 100% 42px repeat-y;opacity:.92}
-.game-mascot,.end-mascot{position:absolute;bottom:2%;left:50%;width:clamp(64px,10vw,190px);height:17%;transform:translateX(-50%);pointer-events:none}.end-mascot{left:13%}.feedback{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;font-size:clamp(18px,1.8vw,45px);font-weight:900;background:var(--paper);border:2px solid var(--blue);padding:6px 12px;border-radius:18px;white-space:nowrap}
+.game-mascot,.end-mascot{position:absolute;bottom:2%;left:50%;width:clamp(64px,10vw,190px);height:17%;transform:translateX(-50%);pointer-events:none}.end-mascot{left:10%;bottom:1%;height:7vh}.game-mascot{z-index:1;width:clamp(68px,8vw,235px);height:14%;bottom:1%}.feedback{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;font-size:clamp(18px,1.8vw,45px);font-weight:900;background:var(--paper);border:2px solid var(--blue);padding:6px 12px;border-radius:18px;white-space:nowrap}
+.untimed .team.blue .team-head{padding-inline-start:max(78px,2.5vw)}
 .end-round{position:absolute;top:10px;left:50%;translate:-50%;z-index:3;background:var(--paper)}
 .end{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(8px,1.5vh,26px);justify-items:center;text-align:center;padding:clamp(12px,2vw,60px)}
-.end h1{font-size:clamp(48px,4vw,112px);text-shadow:2px 2px var(--paper)}
+.end h1,.end p{background:#fdf8eeeb;border-radius:20px;padding:.12em .45em}.end h1{font-size:clamp(48px,4vw,112px);text-shadow:2px 2px var(--paper)}
 .seals{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .seal{border:4px double var(--team);border-radius:50%;background:var(--paper);font-weight:900;padding:7px 15px;animation:stamp .5s both}
 .cards{width:100%;min-height:0;overflow:auto;display:grid;align-content:center;align-content:safe center;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;padding:8px}
@@ -101,7 +102,7 @@ input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:v
 .flying{background:var(--paper);border:3px solid var(--blue);border-radius:9px;padding:6px 12px;font-weight:900;font-size:24px;max-width:220px;overflow-wrap:anywhere}
 .envelope-icon{width:28px;height:20px;object-fit:contain;margin-left:5px;vertical-align:middle}
 @media(orientation:portrait){.rotate{display:block}.hero{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:4%}.hero-copy{justify-items:center;text-align:center}.top nav{width:100%}}
-@media(max-width:590px){.top{padding:5px 8px 9px;gap:3px}.top nav{gap:4px}.top button{padding:4px 8px}.hero-copy{padding:14px}.hero-copy h1,.end h1{font-size:40px}.team-head,.team-foot{padding-inline:4px}.team-head h2,.clock,.score{font-size:16px;padding:4px}.end-round{top:auto;bottom:3px}.feedback{bottom:55px}.balloon{width:min(180px,calc(50vw - 20px));height:min(180px,calc(50vw - 20px));font-size:25px}}
+@media(max-width:590px){.untimed .team.blue .team-head{padding-inline-start:4px}.top{padding:5px 8px 9px;gap:3px}.top nav{gap:4px}.top button{padding:4px 8px}.hero-copy{padding:14px}.hero-copy h1,.end h1{font-size:40px}.team-head,.team-foot{padding-inline:4px}.team-head h2,.clock,.score{font-size:16px;padding:4px}.end-round{top:auto;bottom:3px}.feedback{bottom:55px}.balloon{width:min(180px,calc(50vw - 20px));height:min(180px,calc(50vw - 20px));font-size:25px}}
 .reduce *, .reduce *::before,.reduce *::after{animation:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
@@ -215,18 +216,17 @@ const assets = {
   envelope:'postal-envelope.webp',airplane:'postal-airplane.webp',
   mailbox:'postal-mailbox.webp',heart:'postal-stamp-heart.webp'
 };
-// Add each delivered file key here once its image has been copied into assets.
-const availableAssets = new Set([]);
 function art(target, name, className, onLoad) {
-  if (!availableAssets.has(name)) return;
   const image = make('img',className);
   image.alt = '';
   image.addEventListener('error', () => image.remove(), {once:true});
   image.addEventListener('load', () => onLoad?.(), {once:true});
   target.append(image);
-  image.src = 'assets/' + assets[name];
+  image.src = './assets/' + assets[name];
+  return image;
 }
-art($('.scenery'),'sky','background');
+const scenery = $('.scenery');
+art(scenery,'sky','background',() => $('svg',scenery).hidden = true);
 art($('.scenery'),'garden','garden');
 art($('.scenery'),'airplane','sky-plane');
 art($('.scenery'),'mailbox','sky-mailbox');
@@ -277,13 +277,13 @@ function resetScene() {
   presses.clear();
   scene.replaceChildren();
   fx.replaceChildren();
-  main.classList.remove('play');
+  main.classList.remove('play','results');
 }
 function home() {
   resetScene();
   scene.innerHTML = '<section class="hero"><div class="hero-copy"><h1>고운 말 풍선 잡기</h1><button class="big" data-action="start">풍선 띄우기</button><p>고운 말 풍선만 눌러 우리 팀 가방에 모아요.</p></div><div class="hero-art" aria-hidden="true"><div class="mascot-slot"></div></div></section>';
   const slot = $('.mascot-slot');
-  art(slot,availableAssets.has('postbag') ? 'postbag' : 'default','mascot');
+  art(slot,'postbag','mascot');
   const positions = [[1,11,13],[25,1,11],[48,9,16],[77,18,13],[5,48,16],[70,56,17],[44,65,11]];
   positions.forEach(([left,top,size],index) => {
     const balloon = make('i','decor');
@@ -334,6 +334,7 @@ function start() {
   divider.setAttribute('aria-hidden','true');
   game.append(divider,feedback);
   if (!config.time) {
+    game.classList.add('untimed');
     const end = make('button','end-round','놀이 끝내기');
     end.dataset.action = 'end';
     game.append(end);
@@ -466,10 +467,14 @@ function burst(x,y,count,fall=false) {
 }
 function expression(name) {
   const mascot = $('.game-mascot');
-  if (!mascot || !availableAssets.has(name)) return;
-  art(mascot,name,'mascot',() => {
-    while (mascot.childElementCount > 1) mascot.firstElementChild.remove();
+  if (!mascot) return;
+  mascot.querySelector('[data-pending]')?.remove();
+  const image = art(mascot,name,'mascot',() => {
+    if (!image.isConnected) return;
+    mascot.replaceChildren(image);
+    delete image.dataset.pending;
   });
+  image.dataset.pending = '';
 }
 function choose(team,lane,index) {
   const balloon = lane.balloon;
@@ -490,9 +495,6 @@ function choose(team,lane,index) {
     playAnimation(button,[{transform:transform+' rotate(-16deg) scale(.8)'},{transform:transform+' rotate(344deg) scale(1.08)'},{transform}],560);
     const hint = round.feedback;
     hint.textContent = '이렇게 바꾸어 말해요!';
-    const slot = make('span','mascot-slot small');
-    hint.append(slot);
-    art(slot,availableAssets.has('curious') ? 'curious' : 'default','mascot');
     hint.hidden = false;
     clearTimeout(feedbackTimer);
     const current = round;
@@ -549,6 +551,7 @@ function finish() {
   if (!round) return;
   const {teams,good} = round;
   resetScene();
+  main.classList.add('results');
   scene.innerHTML = '<section class="end"><h1>세계 친구에게 건넬 마음 한 줄을 골라 보아요</h1><div class="seals"></div><div class="cards"></div><p>활동지 ③-5의 2번에 내 마음 한 줄을 써요.</p><div class="actions"><button class="big" data-action="start">한 판 더</button><button class="big" data-action="home">처음으로</button></div></section>';
   const cards = $('.cards');
   for (const [index,team] of teams.entries()) {
