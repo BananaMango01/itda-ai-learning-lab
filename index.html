@@ -393,6 +393,14 @@ header nav{align-items:center}
 .v-count{font-family:var(--latin);font-weight:600;min-width:64px;text-align:center}
 .v-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .v-body img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px #0008;-webkit-user-drag:none;user-select:none;background:#fff}
+.v-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;height:100%;min-height:0}
+.v-pair figure{margin:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.v-pair figure[hidden]{display:none}
+.v-pair.solo{grid-template-columns:1fr}
+.v-pair figcaption{font-family:var(--display);font-size:14px;color:#fff;background:#ffffff22;border-radius:999px;padding:3px 14px}
+.v-pair figure.t figcaption{background:#F6D58E;color:#1C2433}
+.v-pair img{flex:1;min-height:0}
+@media (max-width:760px){.v-pair{grid-template-columns:1fr;overflow-y:auto}}
 .v-body iframe{width:100%;height:100%;border:0;border-radius:10px;background:#fff}
 .v-strip{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;margin-top:8px}
 .v-strip button{flex:0 0 auto;border:2px solid transparent;border-radius:6px;padding:0;background:none;cursor:pointer;opacity:.55}
@@ -753,7 +761,7 @@ const P=[
   ai:"학생이 질문과 조건을 설계해 AI 캐릭터 인터뷰·AI 그림을 만들고 교과서로 확인해요. 학생 글 피드백 초안은 교사만 AI로 만들고 직접 확인해 답장 카드로 줘요.",
   std:[["6사01-02","독도의 지리적 특성과 독도에 대한 역사 기록을 바탕으로 영토로서 독도의 중요성을 이해한다."],["6국03-01","알맞은 내용을 선정하여 대상의 특성이 나타나게 설명하는 글을 쓴다."],["6미01-04","이미지가 나타내는 의미를 비판적으로 이해하고 느낌과 생각을 전달하는 데 활용할 수 있다."],["6미02-02","디지털 매체 등 다양한 표현 재료와 용구를 탐색하여 작품 제작에 활용할 수 있다."]],
   res:[["학생 활동지",[{n:"학생 활동지 11장(22쪽)",sub:"과정중심평가 수행지 1~3 포함 · 모두 앞뒷면",img:Array.from({length:22},(_,k)=>`materials/hi-2/sheets/p-${String(k+1).padStart(2,"0")}.jpg`)},{n:"교사용 활동지(정답·예시 답안)",sub:"모든 칸 예시 · 해설 · 채점 기준과 운영 · 선생님 한마디 피드백 문장 모음",img:Array.from({length:31},(_,k)=>`materials/hi-2/teacher/p-${String(k+1).padStart(2,"0")}.jpg`)}]],
-       ["수업용 웹앱",[{n:"안용복의 답장(교사용)",sub:"AI 피드백 초안 → 교사 확인 → 답장 카드. 교사 구글 계정에서 실행",ext:"https://github.com/BananaMango01/itda-ai-learning-lab/tree/main/apps/hi-2/reply",extMsg:"교사용 앱이라 선생님 구글 계정에서 실행해요. 코드 사본과 설치 안내를 열어요."}]],
+       ["수업용 웹앱","「안용복의 답장」(교사용) · 「안용복의 뱃길 지도」 준비 중"],
        ["수업 결과물",[]]]},
  {id:"hi-3",line:"hi",no:3,name:"생활 속 문제를 푸는 우리들의 앱 디자인 랩",sub:"학교 안의 불편을 찾아 다른 학년 친구들의 하루와 잇다",
   grade:"6학년 2학기 SW·AI 메이커스 동아리",subj:"창체(동아리 활동), 국어, 실과, 도덕",theme:"SW·AI 교육",hours:"시수 10 = 창체 6, 국어 2, 실과 1, 도덕 1",
@@ -1011,7 +1019,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&full.classList.cont
 
 /* 자료 보기 창: 사이트 안에서만 보기(내려받기 단추 없음) */
 const viewer=document.getElementById("viewer"); let vG=null, vPages=[], vPage=0, vItem=0, vBack=null;
-/* 자료 묶음: [종류, [{n, sub, img|url|ext, note}, ...]] — 같은 성격 자료는 한 단추로 모아 보여 줌 */
+/* 자료 묶음: [종류, [{n, sub, img|url|ext, note, tImg}, ...]] — 같은 성격 자료는 한 단추로. tImg(교사용 쪽)가 있으면 학생용(img)과 나란히 보여 줌 */
 /* 자료 칸은 모든 프로젝트 공통: 윗줄 [교사] 수업 자료 · [학생] 활동지 · 수업용 웹앱 및 챗봇 / 아랫줄 학생 결과물 */
 const RES_SLOTS=[
   {t:"[교사] 수업 자료",keys:["수업 자료","안내"],unit:"쪽"},
@@ -1037,12 +1045,13 @@ function resBlock(res){const G=resGroups(res);return {html:`<div class="res"><h4
 function openViewer(g){
   vG=g; vBack=document.activeElement; vPage=0; vItem=0;
   const [t,items]=g, isImg=items.every(x=>x.img);
-  vPages=isImg?items.flatMap((x,k)=>x.img.map(src=>({src,k}))):[];
+  vPages=isImg?items.flatMap((x,k)=>x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map(src=>({src,k}))):[];
+  const hasPair=isImg&&items.some(x=>x.tImg);
   viewer.innerHTML=`<div class="v-top"><div class="v-title"><small>${esc(t)}</small><b id="vName"></b></div>
     <div class="v-ctrl">${isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
     ${items.length>1?`<div class="v-tabs" role="tablist">${items.map((x,k)=>`<button type="button" role="tab" data-vt="${k}">${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</button>`).join("")}</div>`:""}
-    <div class="v-body" id="vBody">${isImg?`<img id="vImg" alt="" draggable="false">`:""}</div>
-    ${isImg&&vPages.length>2?`<div class="v-strip">${vPages.map((pg,i)=>`<button type="button" data-vp="${i}" aria-label="${i+1}쪽"><img src="${pg.src}" alt="" draggable="false" loading="lazy"></button>`).join("")}</div>`:""}
+    <div class="v-body" id="vBody">${isImg?(hasPair?`<div class="v-pair" id="vPair"><figure id="vFigS"><figcaption>학생용</figcaption><img id="vImg" alt="" draggable="false"></figure><figure class="t" id="vFigT"><figcaption>교사용 (정답·예시)</figcaption><img id="vImgT" alt="" draggable="false"></figure></div>`:`<img id="vImg" alt="" draggable="false">`):""}</div>
+    ${isImg&&vPages.length>2?`<div class="v-strip">${vPages.map((pg,i)=>`<button type="button" data-vp="${i}" aria-label="${i+1}쪽"><img src="${pg.src||pg.tsrc}" alt="" draggable="false" loading="lazy"></button>`).join("")}</div>`:""}
     <p class="v-note" id="vNote"></p>`;
   viewer.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>vGo(vPage+Number(b.dataset.v))));
   viewer.querySelectorAll("[data-vp]").forEach(b=>b.addEventListener("click",()=>vGo(Number(b.dataset.vp))));
@@ -1059,7 +1068,12 @@ function vMark(k){
 }
 function vGo(i){
   if(!vPages.length)return; vPage=(i+vPages.length)%vPages.length;
-  document.getElementById("vImg").src=vPages[vPage].src; vMark(vPages[vPage].k);
+  const pg=vPages[vPage], iS=document.getElementById("vImg"), iT=document.getElementById("vImgT");
+  if(iT){const fS=document.getElementById("vFigS"),fT=document.getElementById("vFigT"),pr=document.getElementById("vPair");
+    fS.hidden=!pg.src; fT.hidden=!pg.tsrc; if(pg.src)iS.src=pg.src; if(pg.tsrc)iT.src=pg.tsrc; pr.classList.toggle("solo",!(pg.src&&pg.tsrc));
+    if(!pg.tsrc&&pg.src&&!vG[1][pg.k].tImg){fS.querySelector("figcaption").textContent=vG[1][pg.k].n;}else{fS.querySelector("figcaption").textContent="학생용";}}
+  else iS.src=pg.src;
+  vMark(pg.k);
   const c=document.getElementById("vCount"); if(c)c.textContent=`${vPage+1} / ${vPages.length}`;
   viewer.querySelectorAll("[data-vp]").forEach(b=>b.classList.toggle("on",Number(b.dataset.vp)===vPage));
   const on=viewer.querySelector("[data-vp].on"); if(on)on.scrollIntoView({block:"nearest",inline:"center"});
