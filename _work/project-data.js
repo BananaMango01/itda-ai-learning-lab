@@ -115,7 +115,7 @@ const P=[
         {n:"③-8 다국어 편지책 쪽 설계표 (6~7차시)",img:["materials/mid-2/sheets/p-12.jpg"],tImg:["materials/mid-2/teacher/p-16.jpg"]},
         {n:"③-9 역할극과 장면 엽서 (8차시 · 과정중심평가 3-1)",img:["materials/mid-2/sheets/p-13.jpg","materials/mid-2/sheets/p-14.jpg"],tImg:["materials/mid-2/teacher/p-17.jpg","materials/mid-2/teacher/p-18.jpg","materials/mid-2/teacher/p-19.jpg"]},
         {n:"③-10 우리 모둠 웹앱 설계 학습지 (9차시)",img:["materials/mid-2/sheets/p-15.jpg","materials/mid-2/sheets/p-16.jpg","materials/mid-2/sheets/p-17.jpg"],tImg:["materials/mid-2/teacher/p-20.jpg","materials/mid-2/teacher/p-21.jpg","materials/mid-2/teacher/p-22.jpg","materials/mid-2/teacher/p-23.jpg"]},
-        {n:"③-11 관람 카드와 돌아보기 (10차시 · 과정중심평가 3-2)",img:["materials/mid-2/sheets/p-18.jpg","materials/mid-2/sheets/p-19.jpg"],tImg:["materials/mid-2/teacher/p-24.jpg","materials/mid-2/teacher/p-25.jpg","materials/mid-2/teacher/p-26.jpg"]}]],
+        {n:"③-11 관람 카드와 돌아보기 (10차시 · 과정중심평가 3-2)",img:["materials/mid-2/sheets/p-18.jpg","materials/mid-2/sheets/p-19.jpg"],tImg:["materials/mid-2/teacher/p-24.jpg","materials/mid-2/teacher/p-25.jpg","materials/mid-2/teacher/p-26.jpg"]}],"활동지 11개 · 학생용과 교사용 해설(예시 답안·지도 방법·피드백)을 나란히"],
        ["수업용 웹앱",[{n:"북항에 온 상어 부캉이",sub:"4차시 · 미조우 챗봇",ext:"https://mizou.com/preview-bot?ID=168497",extMsg:"미조우(Mizou)로 만든 부캉이 캐릭터 챗봇이에요. 미조우 누리집에서 열려요. 학생은 수업 때 선생님이 New Session으로 만든 링크로 들어가요."}],"「부캉이와 떠나는 바다 지킴이 탐사」 준비 중"],
        ["수업 결과물",[{n:"캠페인 앱 ① 나만의 바다 되살리기",sub:"9차시 · 캔바 코드",img:["materials/mid-2/works/w-01.jpg"],note:"학생이 캔바 코드로 만든 앱 화면이에요. 만든 사람 표시는 가렸습니다."},
         {n:"캠페인 앱 ② 바다 다른 그림 찾기",sub:"9차시 · 캔바 코드",img:["materials/mid-2/works/w-02.jpg"],note:"학생이 캔바 코드로 만든 앱 화면이에요. 만든 사람 표시는 가렸습니다."},
