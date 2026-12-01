@@ -413,6 +413,13 @@ header nav{align-items:center}
 .v-ext{background:#fff;color:var(--ink);border-radius:16px;padding:32px 36px;max-width:520px;text-align:center}
 .v-ext b{display:block;font-family:var(--display);font-size:22px;margin-bottom:10px}.v-ext p{margin:0 0 18px;line-height:1.6}
 .v-ext .v-btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border:0;padding:10px 22px}
+/* 링크 자료 미리보기: 왼쪽 실제 화면(또는 만든 예시 화면) + 오른쪽 설명·열기 */
+.v-shot{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:22px;align-items:center;width:100%;height:100%;min-height:0}
+.v-shot figure{margin:0;min-height:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.v-shot figure img{max-height:calc(100% - 34px)}
+.v-shot figcaption{font-family:var(--display);font-size:13px;color:#fff;background:#ffffff22;border-radius:999px;padding:3px 14px}
+.v-shot .v-ext{max-width:none;text-align:left}
+@media (max-width:760px){.v-shot{grid-template-columns:1fr;overflow-y:auto;align-items:start}.v-shot figure{height:auto}.v-shot .v-ext{text-align:center}}
 .v-note{margin:6px 0 0;font-size:12.5px;color:#BAC6DA;text-align:center}
 .res-list a{position:relative;padding-right:42px;border:2px solid color-mix(in srgb,var(--c,#2BB3A6) 60%,#fff);color:var(--ink);font-weight:700;transition:background .15s,transform .15s}
 .res-list a::after{content:"↗";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--c,#2BB3A6)}
@@ -922,7 +929,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&full.classList.cont
 
 /* 자료 보기 창: 사이트 안에서만 보기(내려받기 단추 없음) */
 const viewer=document.getElementById("viewer"); let vG=null, vPages=[], vPage=0, vItem=0, vBack=null;
-/* 자료 묶음: [종류, [{n, sub, img|url|ext, note, tImg}, ...]] — 같은 성격 자료는 한 단추로. tImg(교사용 쪽)가 있으면 학생용(img)과 나란히 보여 줌 */
+/* 자료 묶음: [종류, [{n, sub, img|url|ext, note, tImg, shot, shotCap}, ...]] — 같은 성격 자료는 한 단추로. tImg(교사용 쪽)가 있으면 학생용(img)과 나란히 보여 줌. ext(새 창 링크)에 shot(실제 화면 그림)이 있으면 왼쪽에 그림, 오른쪽에 설명·열기 */
 /* 자료 칸은 모든 프로젝트 공통: 윗줄 [교사] 수업 자료 · [학생] 활동지 · 수업용 웹앱 및 챗봇 / 아랫줄 학생 결과물 */
 const RES_SLOTS=[
   {t:"[교사] 수업 자료",keys:["수업 자료","안내"],unit:"쪽"},
@@ -983,7 +990,8 @@ function vGo(i){
 }
 function vWeb(k){
   const x=vG[1][k], body=document.getElementById("vBody"), out=document.getElementById("vOut"); vMark(k);
-  if(x.ext){ body.innerHTML=`<div class="v-ext"><b>${esc(x.n)}</b><p>${esc(x.extMsg||"이 자료는 다른 누리집에서 열려요.")}</p><a class="v-btn v-close" href="${x.ext}" target="_blank" rel="noopener">열기 ↗</a></div>`; out.href=x.ext; out.style.display="none"; }
+  if(x.ext){ const box=`<div class="v-ext"><b>${esc(x.n)}</b><p>${esc(x.extMsg||"이 자료는 다른 누리집에서 열려요.")}</p><a class="v-btn v-close" href="${x.ext}" target="_blank" rel="noopener">열기 ↗</a></div>`;
+    body.innerHTML=x.shot?`<div class="v-shot"><figure><img src="${x.shot}" alt="${esc(x.n)} 화면" draggable="false"><figcaption>${esc(x.shotCap||"실제 화면")}</figcaption></figure>${box}</div>`:box; out.href=x.ext; out.style.display="none"; }
   else { body.innerHTML=`<iframe src="${x.url}" title="${esc(x.n)}" loading="lazy" allow="fullscreen"></iframe>`; out.href=x.url; out.style.display="";
     if(!x.note)document.getElementById("vNote").textContent="화면이 보이지 않으면 오른쪽 위 '새 창에서 열기'를 눌러 주세요."; }
 }
