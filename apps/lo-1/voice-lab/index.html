@@ -202,7 +202,7 @@ const artworkFiles = new Map([
 
 let screen = 'home', scene = 0, quiz = 0, stars = 0, showGuide = false;
 let slow = false, muted = false, reading = 0, speech = 0;
-let audio, currentUtterance, turnTimer, hold, draft, editScene, editQuiz;
+let audio, currentUtterance, currentClip, speechTimer, turnTimer, hold, draft, editScene, editQuiz;
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
 const button = (label, attrs = '') => '<button type="button" ' + attrs + '>' + label + '</button>';
@@ -252,7 +252,10 @@ function stopReading() {
 }
 function stopSpeech() {
   speech++;
+  clearTimeout(speechTimer);
   currentUtterance = null;
+  currentClip?.pause();
+  currentClip = null;
   synth?.cancel();
 }
 function stopActivity() {
@@ -391,26 +394,94 @@ function listen() {
   endTurn();
   const run = speech;
   const note = $('#voice-note');
-  const missing = '이 기기에는 한국어 읽어 주기 목소리가 없어요. 다른 기기에서 열어 주세요.';
-  note.textContent = '';
-  const voice = synth?.getVoices().find(item => /^ko(?:[-_]|$)/i.test(item.lang) && item.localService);
-  if (!voice || !window.SpeechSynthesisUtterance) {
-    note.textContent = missing;
+  const text = config.scenes[scene].text;
+  const rate = config.rate;
+  const bundledIndex = defaults.scenes.findIndex(item => item.text === text);
+  const missing = '이 기기에는 한국어 읽어 주기 목소리가 없어요. 한국어 음성을 추가하거나 다른 기기에서 열어 주세요.';
+  const failed = '읽어 주기 소리를 시작하지 못했어요. 기기 소리를 확인하고 다시 눌러 주세요.';
+  const preparing = '한국어 목소리를 준비하고 있어요.';
+  note.textContent = preparing;
+
+  function playBundled(message) {
+    if (run !== speech) return;
+    clearTimeout(speechTimer);
+    if (bundledIndex < 0) {
+      note.textContent = message;
+      return;
+    }
+    const number = String(bundledIndex + 1).padStart(2, '0');
+    const clip = new Audio('assets/audio/scene-' + number + '.mp3');
+    currentClip = clip;
+    clip.playbackRate = rate;
+    const finish = message => {
+      if (run !== speech || currentClip !== clip) return;
+      clearTimeout(speechTimer);
+      clip.pause();
+      currentClip = null;
+      note.textContent = message;
+    };
+    clip.addEventListener('playing', () => {
+      if (run !== speech || currentClip !== clip) return;
+      clearTimeout(speechTimer);
+      note.textContent = '읽고 있어요!';
+    });
+    clip.addEventListener('ended', () => finish(''), {once:true});
+    clip.addEventListener('error', () => finish(failed), {once:true});
+    speechTimer = setTimeout(() => finish(failed), 8000);
+    clip.play().catch(() => finish(failed));
+  }
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    playBundled(missing);
     return;
   }
-  const utterance = new SpeechSynthesisUtterance(config.scenes[scene].text);
-  currentUtterance = utterance;
-  utterance.lang = 'ko-KR';
-  utterance.voice = voice;
-  utterance.rate = config.rate;
-  utterance.onend = () => { if (run === speech) currentUtterance = null; };
-  utterance.onerror = () => {
-    if (run === speech) {
-      currentUtterance = null;
-      note.textContent = missing;
+  const deadline = performance.now() + 1800;
+  function speakWhenReady() {
+    if (run !== speech) return;
+    const voice = synth.getVoices().find(item => item.localService && /^ko(?:[-_]|$)/i.test(item.lang));
+    if (!voice) {
+      // Start the bundled clip on the click so browsers that require a user gesture can play it.
+      if (bundledIndex >= 0 || performance.now() >= deadline) playBundled(missing);
+      else speechTimer = setTimeout(speakWhenReady, 100);
+      return;
     }
-  };
-  try { synth.speak(utterance); } catch { note.textContent = missing; }
+    const utterance = new SpeechSynthesisUtterance(text);
+    let started = false;
+    currentUtterance = utterance;
+    utterance.lang = 'ko-KR';
+    utterance.voice = voice;
+    utterance.rate = rate;
+    const finish = message => {
+      if (run !== speech || currentUtterance !== utterance) return;
+      clearTimeout(speechTimer);
+      currentUtterance = null;
+      note.textContent = message;
+    };
+    const recover = () => {
+      if (run !== speech || currentUtterance !== utterance) return;
+      finish(failed);
+      if (!started) {
+        synth.cancel();
+        note.textContent = preparing;
+        playBundled(failed);
+      }
+    };
+    utterance.onstart = () => {
+      if (run !== speech || currentUtterance !== utterance) return;
+      started = true;
+      clearTimeout(speechTimer);
+      note.textContent = '읽고 있어요!';
+    };
+    utterance.onend = () => started ? finish('') : recover();
+    utterance.onerror = recover;
+    speechTimer = setTimeout(recover, 4000);
+    try {
+      if (synth.paused) synth.resume();
+      synth.speak(utterance);
+    } catch {
+      recover();
+    }
+  }
+  speakWhenReady();
 }
 function endTurn() {
   clearTimeout(turnTimer);
