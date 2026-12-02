@@ -140,3 +140,10 @@ EDIT the first image, with the second image for lighting and outline style only.
 EDIT: Erase the entire bird, land, sea, rocks, sky and plants in the first image. Recenter the small red square as the sole object, enlarging it to fill about 75% of canvas. True transparent exterior and true transparent empty square interior. The second image is a style reference only. Absolutely no bird or other objects.
 
 참고 이미지 — gull-basic.webp
+
+## piece-spindle-tree.webp
+
+입체감 있는 2D 일러스트(부드러운 그림자, 바위 질감, 하늘·바다 색 변화). 사진처럼 보이지 않게. 색은 바다 #1F5E8C·#3FA7C9·#BFE6F0, 하늘 #FCE9C8→#9FD3EE, 바위 #7B6A58·#A89272, 풀 #6FA35B, 주홍 #E0603A, 한지 미색 #F6EEDC. 도트 게임풍(독도365) 금지. 사람 얼굴, 국기, 기관 로고·캐릭터 금지. 그림 속 글자 없음. 독도의 정확한 해안선 모양은 앱이 실제 지도 자료로 그리므로, 그림의 독도는 옆모습·분위기용.
+독도 항해 앱의 작은 모형 조각으로 쓸 사철나무 한 그루만 그린다. 첨부 3장의 모형 조각은 외곽선 굵기, 재질과 명암의 참고용이다. 최종 그림에는 첨부 그림의 대상이 등장하지 않는다. 위에서 비스듬히 내려다본 3/4 시점. 낮고 둥근 상록 떨기나무에 두껍고 윤기 있는 짙은 초록의 타원형 잎이 모여 있고, 짧게 갈라진 줄기가 바로 발밑 작은 바위의 틈에 뿌리내린다. 잎은 #6FA35B와 그보다 짙은 초록, 줄기와 바위는 #7B6A58·#A89272. 짙은 회갈색 외곽선, 왼쪽 위 광원, 부드러운 명암을 적용한다. 384×384 정사각형용 단독 소품으로, 전체 실루엣을 중앙에 배치한다. 배경은 실제 알파 투명. 나무와 발밑의 작은 바위만 남긴다. 바다, 풍경, 바닥판, 땅에 드리운 그림자, 흰 테두리, 스티커 테두리, 사람, 국기, 로고, 글자 없음.
+
+참고 이미지 — piece-aster.webp, piece-gull.webp, piece-lighthouse.webp
