@@ -11,3 +11,7 @@
 - 속성: name_ko(한국어 나라 이름), iso(나라 코드). 지도에 나라 이름을 쓰지 않아도 됩니다.
 - 출처 표시(앱 지도 아래 작은 글씨): "지도 모양: Natural Earth"
 - 원본: https://www.naturalearthdata.com/ (GitHub nvkelso/natural-earth-vector 의 geojson 폴더)
+
+## 다시 만들기
+`python3 make-paths.py` (shapely 필요) → 두 지도의 단순화한 SVG 경로를 `../index.html` 안 `const MAPS=` 한 줄에 다시 넣어요.
+투영 공식은 index.html의 KPROJ·WPROJ와 같아요.
