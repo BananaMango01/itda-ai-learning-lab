@@ -557,7 +557,7 @@ const DEFAULT = {school:3, lat:35.13, lon:129.04, items:[[1,1],[2,2],[3,11],[4,1
 const DECEMBER = {school:3, lat:35.13, lon:129.04, items:[[1,1],[2,2],[8,7],[3,11],[4,13],[7,6],[5,15],[17,24]]};
 const sameItems = (a, b) => JSON.stringify(a.items)===JSON.stringify(b.items) && a.school===b.school;
 // 아직 코덱스가 올리지 않은 그림(주문서 '추가 주문'). 올라오면 이 목록에서 지운다 → 임시 그림 대신 진짜 그림
-const MISSING = new Set(['food-pollock']);
+const MISSING = new Set([]);
 const TEAM_NAMES = ['','1모둠','2모둠','3모둠','4모둠','5모둠','6모둠'];
 const KEY = 'itda-mid3-food-distance-map-v1';
 
