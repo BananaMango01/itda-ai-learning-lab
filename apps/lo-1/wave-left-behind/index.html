@@ -218,20 +218,26 @@ input[type="checkbox"]{min-height:0;width:1.25em;height:1.25em;vertical-align:mi
 .sand-hint .art{width:clamp(140px,15vw,460px);height:clamp(140px,15vw,460px);opacity:.95;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6%)}}
 @media(max-width:900px){.solo-beach{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.solo-beach .sand-items{grid-column:1/-1}.solo-beach .bin{grid-row:3;min-height:0}.solo-beach .bin[data-kind="trash"]{grid-column:2}.solo-beach .bin .art{width:clamp(80px,16vw,160px);height:clamp(74px,15vw,150px)}.solo-beach .sand-items .item .art{width:clamp(96px,22vw,200px);height:clamp(90px,20vw,190px)}}
+#listen{display:inline-flex;align-items:center;justify-content:center;gap:.28em;background:#e4f5ec;border-color:#479596}
+#listen img{width:1.25em;height:1.25em}
+.audio-notice{position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:.45em .8em;border:2px solid #6ca49e;border-radius:16px;background:#fff9ef;box-shadow:var(--shadow);text-align:center}
+@media print{.audio-notice{display:none}}
 </style>
 </head>
 <body>
 <header class="itda-band itda-band--lo top">
   <div class="itda-band__title"><img class="itda-band__sign" src="assets/title-project.webp" alt="바다 그림책"><img class="itda-band__app" src="assets/title-app.webp" alt="파도가 두고 간 것"></div>
-  <div class="itda-band__tools tools"><button id="fullscreen" type="button">전체 화면</button><button id="home" type="button">처음으로</button><button id="sound" type="button">소리 끄기</button></div>
+  <div class="itda-band__tools tools"><button id="listen" class="itda-btn itda-btn--light" type="button"><img src="../../_shared/ui/icon-sound-on.webp" alt="">안내 듣기</button><button id="fullscreen" type="button">전체 화면</button><button id="home" type="button">처음으로</button><button id="sound" type="button">소리 끄기</button></div>
   <img class="itda-band__lockup" src="../../_shared/brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
 </header>
 <main id="game"></main>
 <div id="announce" class="visually-hidden" aria-live="polite"></div>
+<p id="audio-notice" class="audio-notice" role="status" hidden></p>
 <dialog id="news" aria-labelledby="news-title">
   <form method="dialog">
     <h2 id="news-title">부산항 소식</h2>
     <p>부산항 바닷속에서도 버려진 타이어를 건져 냈어요.</p>
+    <button id="listen-news" type="button">소식 듣기</button>
     <button class="primary" value="ok">계속하기</button>
   </form>
 </dialog>
@@ -270,6 +276,31 @@ const friends = [
   { name: "고래", art: "friend-whale", symbol: "🐋", request: "물병을 들고 다니면 페트병이 줄어요." }
 ];
 const duelIds = ["01", "02", "03", "04", "07", "08", "11", "09"];
+
+const voiceLines = {
+  home: "파도가 두고 간 것. 모두 선물일까? 함께 나누기, 두 사람 대결, 우리 반 약속 중 하나를 골라요.",
+  solo: "함께 나누기. 파도야, 와라 단추를 눌러요.",
+  sort: "그림을 누르면 물건 이름을 들을 수 있어요. 물건을 누른 뒤 알맞은 바구니를 눌러요. 바구니까지 끌어도 돼요.",
+  wrong: "다시 볼까? 누가 만들었을까? 바다일까, 사람일까?",
+  gift: "바다의 선물이에요.",
+  trash: "사람이 버린 것이에요.",
+  plastic: "사람이 버린 플라스틱이에요.",
+  news: "부산항 바닷속에서도 버려진 타이어를 건져 냈어요.",
+  result: "다 나누었어요! 바다에는 바다의 선물과 사람이 버린 것이 함께 밀려와요. 바다 친구의 부탁을 들어 볼까요?",
+  friends: "바다 친구를 누르면 부탁을 들을 수 있어요. 짝과 함께 따라 말해요.",
+  duel: "두 사람 대결. 두 친구가 왼쪽과 오른쪽에 서요. 각자 자기 쪽 물건만 알맞은 바구니에 넣어요.",
+  "duel-result": "두 사람 모두 바다 지킴이! 우리 반이 함께 지킬 약속을 골라 볼까요?",
+  promises: "우리 반 약속. 지키고 싶은 약속 그림을 눌러요. 그림을 누르면 조개가 하나씩 쌓여요. 다 골랐으면 약속 정하기를 눌러요.",
+  postcard: "우리 반이 바다를 위해 지킬 약속이에요.",
+  activity: "활동지에 내가 지킬 약속을 그림과 한 문장으로 나타내요.",
+  custom: "이 이름은 선생님과 함께 읽어 보세요."
+};
+const audioFiles = new Map([
+  ...Object.entries(voiceLines).map(([file, words]) => [words, file]),
+  ...originalItems.map(item => [item.name, "item-" + item.id]),
+  ...originalPromises.map((words, index) => [words, "promise-" + (index + 1)]),
+  ...friends.map((entry, index) => [entry.request, "friend-" + (index + 1)])
+]);
 
 // Add delivered filenames here. Unlisted illustrations use the local fallback without a network request.
 const installedArtwork = new Set([
@@ -342,19 +373,80 @@ let votes;
 let selectedFriend = 0;
 let muted = false;
 let audio;
+const narration = new Audio();
+let reading = 0;
+let noticeTimer;
 let waveTimer;
 let holdTimer;
 const pointers = new Map();
 const focusAfter = { home: "start-solo", solo: "wave", friends: "friend-0", duel: "duel-heading", promises: "promise-0", postcard: "postcard-heading", result: "see-friends", duelResult: "duel-result-heading" };
 
-function play(name) {
+function stopReading() {
+  reading++;
+  narration.onended = null;
+  narration.pause();
+  window.speechSynthesis?.cancel();
+}
+function audioNotice(message) {
+  const notice = $("#audio-notice");
+  clearTimeout(noticeTimer);
+  notice.textContent = message;
+  notice.hidden = false;
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, 4500);
+}
+function read(...lines) {
+  if (muted) return;
+  stopReading();
+  $("#audio-notice").hidden = true;
+  const request = reading;
+  const next = () => {
+    if (request !== reading || !lines.length) return;
+    const words = lines.shift();
+    const file = audioFiles.get(words);
+    if (!file) {
+      const voice = window.speechSynthesis?.getVoices().find(entry => entry.localService && /^ko(?:[-_]|$)/i.test(entry.lang));
+      if (voice) {
+        const utterance = new SpeechSynthesisUtterance(words);
+        utterance.voice = voice;
+        utterance.lang = "ko-KR";
+        utterance.rate = .85;
+        utterance.onend = next;
+        utterance.onerror = () => {
+          if (request === reading) { lines.unshift(voiceLines.custom); next(); }
+        };
+        window.speechSynthesis.speak(utterance);
+        return;
+      }
+    }
+    narration.src = "assets/voice/" + (file || "custom") + ".mp3";
+    narration.onended = next;
+    narration.play().catch(() => {
+      if (request === reading) audioNotice("음성을 재생하지 못했어요. 안내 듣기를 다시 눌러 주세요.");
+    });
+  };
+  next();
+}
+function readScreen() {
+  if (view === "friends") read(friends[selectedFriend].request);
+  else if (view === "solo" && solo.order.some(id => !solo.sorted.has(id))) read(voiceLines.sort);
+  else if (view === "postcard") {
+    const top = Math.max(...votes);
+    read(voiceLines.postcard, ...config.promises.filter((_, index) => votes[index] === top), voiceLines.activity);
+  } else read(voiceLines[view === "duelResult" ? "duel-result" : view]);
+}
+async function play(name) {
   if (muted) return;
   const melody = {
     click: [510], good: [520, 780], wrong: [360, 270], stamp: [440, 590, 740], postcard: [490, 620, 740, 980]
   };
   try {
-    if (!audio) audio = new AudioContext();
-    if (audio.state === "suspended") audio.resume().catch(() => {});
+    if (!audio) {
+      const AudioEngine = window.AudioContext || window.webkitAudioContext;
+      if (!AudioEngine) return;
+      audio = new AudioEngine();
+    }
+    if (audio.state !== "running") await audio.resume();
+    if (muted || audio.state !== "running") return;
     const now = audio.currentTime;
     if (name === "wave") {
       const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * .55), audio.sampleRate);
@@ -367,7 +459,7 @@ function play(name) {
       filter.type = "lowpass";
       filter.frequency.value = 650;
       volume.gain.setValueAtTime(.001, now);
-      volume.gain.exponentialRampToValueAtTime(.16, now + .21);
+      volume.gain.exponentialRampToValueAtTime(.3, now + .21);
       volume.gain.exponentialRampToValueAtTime(.001, now + .54);
       source.connect(filter).connect(volume).connect(audio.destination);
       source.start(now);
@@ -380,7 +472,7 @@ function play(name) {
       tone.type = "sine";
       tone.frequency.value = frequency;
       volume.gain.setValueAtTime(.001, start);
-      volume.gain.exponentialRampToValueAtTime(.11, start + .02);
+      volume.gain.exponentialRampToValueAtTime(.19, start + .02);
       volume.gain.exponentialRampToValueAtTime(.001, start + .15);
       tone.connect(volume).connect(audio.destination);
       tone.start(start);
@@ -424,6 +516,8 @@ function show(next) {
   view = next;
   render();
   document.getElementById(focusAfter[next])?.focus({ preventScroll: true });
+  if (next === "friends") read(voiceLines.friends);
+  else readScreen();
 }
 function home() {
   return '<section class="home"' + scene("bg-home") + '><div class="home-copy"><h1>파도가 두고 간 것</h1><p>모두 선물일까?</p><div class="actions">' +
@@ -561,6 +655,7 @@ function callWave() {
   solo.feedback = "";
   solo.collected = null;
   solo.lastKind = "";
+  stopReading();
   play("wave");
   render();
   waveTimer = setTimeout(() => {
@@ -571,6 +666,7 @@ function callWave() {
     render();
     $(".sand-items .item")?.focus({ preventScroll: true });
     announce("모래사장에 물건 " + solo.order.length + "개가 나타났어요.");
+    if (!solo.sorted.size) read(voiceLines.sort);
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 30 : 1180);
 }
 function stateFor(lane) {
@@ -588,8 +684,10 @@ function completeSoloDrop() {
   if (solo.pendingNews) {
     solo.pendingNews = false;
     news.showModal();
+    read(voiceLines.news);
     news.addEventListener("close", () => {
       if (view !== "solo") return;
+      stopReading();
       if (finished) show("result");
       else if (batchDone) $("#wave")?.focus({ preventScroll: true });
       else $(".sand-items .item")?.focus({ preventScroll: true });
@@ -615,6 +713,7 @@ function drop(lane, id, kind, keyboard = false) {
       solo.feedback = '토토: 다시 볼까? 누가 만들었을까? 바다일까, 사람일까?';
     }
     play("wrong");
+    if (lane === "solo") read(voiceLines.wrong);
     announce(lane === "solo" ? solo.feedback : state.message);
   } else {
     state.sorted.add(id);
@@ -625,6 +724,7 @@ function drop(lane, id, kind, keyboard = false) {
     if (lane === "solo") {
       solo.collected = item;
       solo.feedback = "별을 얻었어요!";
+      if (state.sorted.size !== config.items.length && !(id === "11" && config.showNews && !solo.newsSeen)) read(voiceLines[item.plastic ? "plastic" : kind]);
       if (id === "11" && kind === "trash" && config.showNews && !solo.newsSeen) {
         solo.newsSeen = true;
         solo.pendingNews = true;
@@ -645,7 +745,7 @@ function select(lane, id) {
   const state = stateFor(lane);
   if (!state || state.sorted.has(id)) return;
   state.selected = state.selected === id ? null : id;
-  play("click");
+  read(getItem(id).name);
   renderLane(lane);
   $('.item[data-lane="' + lane + '"][data-id="' + id + '"]')?.focus({ preventScroll: true });
 }
@@ -708,12 +808,12 @@ game.addEventListener("click", event => {
     if (state?.selected) drop(lane, state.selected, kind, event.detail === 0);
   } else if (friend !== undefined) {
     selectedFriend = Number(friend);
-    play("click");
+    read(friends[selectedFriend].request);
     render();
     $("#friend-" + friend).focus({ preventScroll: true });
   } else if (vote !== undefined) {
     votes[Number(vote)]++;
-    play("click");
+    read(config.promises[Number(vote)]);
     render();
     $("#promise-" + vote).focus({ preventScroll: true });
     announce(config.promises[Number(vote)] + ", 조개 " + votes[Number(vote)] + "개");
@@ -806,11 +906,24 @@ form.addEventListener("submit", event => {
   settings.close();
 });
 $("#home").addEventListener("click", () => { play("click"); show("home"); });
-$("#sound").addEventListener("click", () => {
-  muted = !muted;
+function setMuted(value) {
+  muted = value;
   $("#sound").textContent = muted ? "소리 켜기" : "소리 끄기";
-  if (muted && audio?.state === "running") audio.suspend().catch(() => {});
-  if (!muted) play("click");
+  if (!muted) return;
+  stopReading();
+  if (audio?.state === "running") audio.suspend().catch(() => {});
+}
+$("#sound").addEventListener("click", () => {
+  setMuted(!muted);
+  if (!muted) readScreen();
+});
+$("#listen").addEventListener("click", () => {
+  setMuted(false);
+  readScreen();
+});
+$("#listen-news").addEventListener("click", () => {
+  setMuted(false);
+  read(voiceLines.news);
 });
 $("#fullscreen").addEventListener("click", async () => {
   try {
