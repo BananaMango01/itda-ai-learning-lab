@@ -929,19 +929,20 @@ function setMuted(value) {
 }
 $("#sound").addEventListener("click", () => setMuted(!muted));
 const guide = $("#guide");
+let openedGuideLines = [];
 $("#listen").addEventListener("click", () => {
-  const lines = guideLines();
-  $("#guide-copy").replaceChildren(...lines.map(words => {
+  openedGuideLines = guideLines();
+  $("#guide-copy").replaceChildren(...openedGuideLines.map(words => {
     const paragraph = document.createElement("p");
     paragraph.textContent = words;
     return paragraph;
   }));
   guide.showModal();
-  read(...lines);
+  read(...openedGuideLines);
 });
 $("#guide-play").addEventListener("click", () => {
   setMuted(false);
-  read(...guideLines());
+  read(...openedGuideLines);
 });
 guide.addEventListener("close", stopReading);
 $("#listen-news").addEventListener("click", () => {
