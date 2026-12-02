@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태풍 대비 앱 공방 · 우리 가족을 지키는 태풍 대비 앱 프로젝트 · 잇:다 AI 러닝랩</title>
+<link rel="stylesheet" href="../../_shared/itda-base.css">
+<style>
+:root{
+  --sky-bg:#EAF4FB; --navy:#1D3557; --yellow:#F4C430; --sky:#3BA3E0; --orange:#F28C28; --green:#2EB872; --red:#E5484D;
+  --band-bg:#1D3557;
+  --btn-bg:#3BA3E0; --btn-edge:#1f6b99; --btn-ink:#fff; --btn-focus:#1D3557;
+  --itda-ink:#1D3557;
+  --wrap:min(94vw,max(1680px,87.5vw));
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--sky-bg);min-height:100vh}
+body::after{ /* 레이더 동심원 무늬 */
+  content:"";position:fixed;right:-14vmin;bottom:-14vmin;width:62vmin;aspect-ratio:1;z-index:0;pointer-events:none;border-radius:50%;
+  background:
+    conic-gradient(from 200deg,rgb(59 163 224/.20),rgb(59 163 224/0) 22%),
+    repeating-radial-gradient(circle,rgb(29 53 87/0) 0 calc(6.2vmin - 2px),rgb(29 53 87/.13) calc(6.2vmin - 2px) 6.2vmin);
+  animation:sweep 9s linear infinite;
+}
+@keyframes sweep{to{transform:rotate(360deg)}}
+body.big{--fs-body:clamp(27px,2.1vw,80px);--fs-strong:clamp(32px,2.6vw,96px);--fs-small:clamp(22px,1.6vw,60px)}
+.itda-band__tools .itda-btn{--btn-bg:#ffffff;--btn-ink:var(--navy);--btn-edge:#9fb3c8;text-shadow:none}
+.itda-band__tools .itda-btn[aria-pressed="true"]{--btn-bg:var(--yellow);--btn-edge:#b48a12}
+.itda-band__sign{max-width:46%}
+
+/* 단계 표시 줄 */
+.stepbar{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;
+  width:var(--wrap);margin:var(--sp-2) auto 0;padding:var(--sp-2) var(--sp-3);background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card)}
+.stepbar .itda-steps{gap:clamp(8px,1.4vw,40px)}
+.stepbar .itda-steps li{padding:0}
+.stepbar .itda-steps button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;min-height:56px;border-radius:var(--r-m);padding:4px 8px}
+.stepbar .itda-steps button:focus-visible{outline:4px solid var(--navy)}
+.stepbar .itda-steps .arrow{align-self:center;opacity:.5;font-weight:800}
+.stampboard{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stampboard b{font-size:var(--fs-small);margin-right:4px}
+.stampboard .pic{width:clamp(48px,3.6vw,120px);height:clamp(48px,3.6vw,120px);filter:grayscale(1) opacity(.28);transition:filter .3s,transform .3s}
+.stampboard .pic.on{filter:none;animation:stampin .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes stampin{from{transform:scale(2) rotate(-20deg);opacity:0}}
+
+main{position:relative;z-index:1;width:var(--wrap);margin:var(--sp-3) auto var(--sp-8)}
+.screen[hidden]{display:none!important}
+.screen{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+.card{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:clamp(16px,2vw,64px)}
+.row{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:center}
+.center{text-align:center;justify-content:center}
+.muted{color:#4a5f7a}
+.lead{font-size:var(--fs-strong);font-weight:800}
+.note{font-size:var(--fs-small);background:#FFF6D6;border-left:8px solid var(--yellow);border-radius:var(--r-s);padding:.4em .8em;margin:var(--sp-2) 0}
+.btn-yellow{--btn-bg:var(--yellow);--btn-edge:#b48a12;--btn-ink:var(--navy)}
+.btn-orange{--btn-bg:var(--orange);--btn-edge:#a85a12}
+.btn-green{--btn-bg:var(--green);--btn-edge:#1c7f4e}
+.btn-navy{--btn-bg:var(--navy);--btn-edge:#0b1a2e}
+.btn-sm{--btn-h:56px;font-size:var(--fs-small)}
+.screen-title{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-3)}
+.screen-title .itda-badge{height:calc(var(--badge-h)*.9)}
+.screen-title .badge{font-family:var(--font-body);font-size:var(--fs-strong);letter-spacing:0}
+
+/* 그림 자리: 그림이 없으면 둥근 실루엣 + 작은 그림 이름 */
+.pic{position:relative;display:inline-grid;place-items:center;flex:none}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic .ph-label{display:none}
+.pic.ph{background:radial-gradient(circle at 50% 40%,#bfe0f5,#8cc6ea);border-radius:42% 42% 36% 36%/50% 50% 40% 40%}
+.pic.ph .ph-label{display:block;font-style:normal;font-size:16px;font-weight:600;color:var(--navy);opacity:.75;padding:4px;text-align:center}
+
+/* 1 처음 화면 */
+.home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--sp-4);align-items:center}
+.home .itda-sign{margin:0 0 var(--sp-2)}
+.hello{display:flex;align-items:flex-end;gap:var(--sp-2)}
+.hello .pic{width:clamp(150px,15vw,560px);height:clamp(150px,15vw,560px);animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.bubble{flex:1 1 auto;min-width:7em;position:relative;background:#fff;border:4px solid var(--navy);border-radius:var(--r-l);padding:.6em .9em;font-weight:800;font-size:var(--fs-strong);line-height:1.35;margin-bottom:clamp(60px,6vw,200px)}
+.bubble::after{content:"";position:absolute;left:-22px;bottom:26px;border:14px solid transparent;border-right:22px solid var(--navy)}
+.howto{list-style:none;padding:0;margin:var(--sp-3) 0;display:grid;gap:var(--sp-2)}
+.howto li{display:flex;gap:.6em;align-items:center;background:#fff;border-radius:var(--r-m);padding:.45em .7em;box-shadow:var(--shadow-card)}
+.howto li b{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;color:#fff;font-weight:800}
+.howto li:nth-child(1) b{background:var(--yellow);color:var(--navy)}.howto li:nth-child(2) b{background:var(--sky)}.howto li:nth-child(3) b{background:var(--orange)}
+.who{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:flex-end;margin:var(--sp-3) 0}
+.who label{display:grid;gap:4px;font-weight:800}
+.who input{width:6.5em;min-height:64px;font-size:var(--fs-strong);font-weight:800;text-align:center;border:4px solid #b9d4ea;border-radius:var(--r-m);background:#fff;padding:0 .3em}
+.who input::placeholder,.addline input::placeholder,.fix input::placeholder,.codein input::placeholder{color:#9db3c8;font-weight:600}
+.who input:focus{outline:none;border-color:var(--sky)}
+.teacher-btn{position:fixed;right:clamp(10px,1.2vw,40px);bottom:clamp(10px,1.2vw,40px);z-index:20}
+
+/* 2 가족 카드 */
+.grid-fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.fcard{all:unset;box-sizing:border-box;width:100%;cursor:pointer;perspective:1200px;display:block;min-height:clamp(270px,18vw,680px);border-radius:var(--r-l)}
+.fcard:focus-visible{outline:5px solid var(--navy);outline-offset:4px}
+.fcard .in{display:block;position:relative;width:100%;height:100%;min-height:inherit;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.fcard.flip .in{transform:rotateY(180deg)}
+.fcard .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r-l);background:#fff;box-shadow:var(--shadow-card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sp-2);text-align:center;gap:var(--sp-1);border:5px solid transparent}
+.fcard .front .pic{width:100%;flex:1 1 0;min-height:0}
+.fcard .front .pic img{position:absolute;inset:0}
+.fcard .face b{font-size:var(--fs-strong);line-height:1.25}
+.fcard .back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#e2f1fb);justify-content:center}
+.fcard .back small{font-weight:800;color:var(--orange)}
+.fcard .back p{margin:0;font-weight:600}
+.fcard.sel .face{border-color:var(--yellow);box-shadow:0 0 0 6px rgb(244 196 48/.35),var(--shadow-float)}
+.bottombar{display:flex;gap:var(--sp-3);justify-content:center;align-items:center;flex-wrap:wrap;margin-top:var(--sp-4)}
+
+/* 미션 */
+.mtabs{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-3)}
+.mtab{all:unset;cursor:pointer;display:flex;align-items:center;gap:.4em;min-height:64px;padding:0 .9em;border-radius:999px;background:#fff;font-weight:800;box-shadow:var(--shadow-card);border:4px solid transparent}
+.mtab.now{border-color:var(--navy)}
+.mtab .ok{width:1.3em;height:1.3em;border-radius:50%;background:#d7e3ee;display:grid;place-items:center;color:#fff;font-size:.8em}
+.mtab.done .ok{background:var(--green)}
+.turn{display:inline-flex;align-items:center;gap:.4em;background:var(--navy);color:#fff;border-radius:999px;padding:.2em .8em;font-weight:800;font-size:var(--fs-small)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--sp-3);align-items:start}
+.plan{position:relative;width:100%;aspect-ratio:1600/1000;border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow-card);background:#cfe6f6}
+.plan>.pic{position:absolute;inset:0;width:100%;height:100%}
+.spot{all:unset;cursor:pointer;position:absolute;transform:translate(-50%,-50%);min-width:56px;min-height:56px;width:clamp(56px,4.2vw,150px);height:clamp(56px,4.2vw,150px);border-radius:50%;display:grid;place-items:center;
+  background:rgb(255 255 255/.85);border:5px solid var(--sky);box-shadow:0 6px 14px -4px rgb(19 33 58/.5);font-weight:800;color:var(--navy);font-size:var(--fs-small)}
+.spot::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:4px solid rgb(59 163 224/.6);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(1.4);opacity:0}}
+.spot.danger{background:var(--red);border-color:#fff;color:#fff}
+.spot.danger::before{border-color:rgb(229 72 77/.6)}
+.spot.cur{outline:5px solid var(--yellow);outline-offset:4px}
+.side{display:grid;gap:var(--sp-2)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.chip{all:unset;cursor:pointer;min-height:56px;padding:0 .8em;display:inline-flex;align-items:center;border-radius:999px;background:#eef5fb;border:3px solid #c6dcee;font-weight:700;font-size:var(--fs-small)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.red.on{background:var(--red);border-color:var(--red)}
+.chip:focus-visible{outline:4px solid var(--navy)}
+.list{margin:0;padding-left:1.2em;font-size:var(--fs-small)}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}
+.item{all:unset;box-sizing:border-box;width:100%;cursor:pointer;background:#fff;border-radius:var(--r-m);box-shadow:var(--shadow-card);display:flex;flex-direction:column;align-items:center;padding:8px;gap:2px;border:4px solid transparent;transition:transform .2s}
+.item:active{transform:scale(.95)}
+.item .spr{width:78%;aspect-ratio:1;background:url(assets/bag-items.webp) no-repeat;background-size:400% 300%}
+.item span{font-weight:700;font-size:var(--fs-small);text-align:center;line-height:1.2}
+.item.in{opacity:.35;border-color:var(--green)}
+.item.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bag{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:var(--sp-2);display:grid;gap:var(--sp-2);justify-items:center}
+.bag>.pic{width:min(220px,60%);aspect-ratio:1}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.slot{all:unset;cursor:pointer;aspect-ratio:1;border-radius:var(--r-m);border:4px dashed #b9d4ea;display:grid;place-items:center;background:#f6fbff;min-height:56px}
+.slot .spr{width:80%;aspect-ratio:1;background:url(assets/bag-items.webp) no-repeat;background-size:400% 300%;animation:drop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-40px) scale(1.3);opacity:0}}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}
+.person{all:unset;box-sizing:border-box;width:100%;cursor:pointer;position:relative;min-height:clamp(120px,9vw,320px);border-radius:var(--r-l);background:#fff;box-shadow:var(--shadow-card);display:grid;place-items:center;text-align:center;font-weight:800;font-size:var(--fs-strong);padding:var(--sp-2);border:5px solid transparent}
+.person .num{position:absolute;top:-16px;left:-10px;width:1.7em;height:1.7em;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:var(--fs-strong);box-shadow:var(--shadow-card);animation:stampin .4s}
+.person.picked{border-color:var(--orange)}
+.person:focus-visible{outline:5px solid var(--navy)}
+.design{background:#13243d;color:#fff;border-radius:var(--r-m);padding:.6em .9em;font-size:var(--fs-small);margin-top:var(--sp-3)}
+.design b{color:var(--yellow)}
+
+/* 3 콘셉트 */
+.grid-con{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
+.ccard{all:unset;box-sizing:border-box;width:100%;cursor:pointer;background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:var(--sp-2);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:5px solid transparent;transition:transform .25s}
+.ccard:hover{transform:translateY(-4px)}
+.ccard .pic{width:58%;aspect-ratio:1}
+.ccard b{font-size:var(--fs-strong);line-height:1.2}
+.ccard .stars{color:var(--orange);font-size:var(--fs-strong);letter-spacing:.05em}
+.ccard p{margin:0;font-size:var(--fs-small);line-height:1.4}
+.ccard.sel{border-color:var(--yellow);box-shadow:0 0 0 6px rgb(244 196 48/.35),var(--shadow-float);transform:translateY(-6px)}
+.ccard:focus-visible{outline:5px solid var(--navy)}
+.stars-on{color:var(--orange)}
+
+/* 4 프롬프트 */
+.chosen{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-3)}
+.badge{display:inline-flex;align-items:center;gap:.5em;background:#fff;border-radius:999px;padding:.2em .9em .2em .3em;box-shadow:var(--shadow-card);font-weight:800}
+.badge .pic{width:clamp(56px,4vw,140px);height:clamp(56px,4vw,140px)}
+.prompt{white-space:pre-wrap;background:#fbfdff;border:4px solid #cfe2f1;border-radius:var(--r-m);padding:.7em .9em;margin:0;font-family:var(--font-body);font-size:var(--fs-body);line-height:1.6;max-height:60vh;overflow:auto}
+.prompt mark{background:#FFE58A;color:inherit;border-radius:6px;padding:0 .15em}
+.prompt .mine{display:block;background:#E3F6EC;border-left:8px solid var(--green);padding:.2em .5em;border-radius:6px;margin-top:.3em}
+.addline{display:grid;gap:6px;margin:var(--sp-3) 0;font-weight:800}
+.addline input,.fix input{min-height:64px;font-size:var(--fs-body);border:4px solid #b9d4ea;border-radius:var(--r-m);padding:0 .5em;background:#fff;width:100%}
+.addline input:focus,.fix input:focus{outline:none;border-color:var(--sky)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.36fr);gap:var(--sp-3);align-items:start}
+.sheet-tip{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:var(--sp-3);display:grid;gap:var(--sp-2);justify-items:center;text-align:center}
+.sheet-tip .pic{width:min(180px,70%);aspect-ratio:1}
+
+/* AI 약속 */
+details.promise{margin-top:var(--sp-4);background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:0 var(--sp-3)}
+details.promise summary{cursor:pointer;min-height:72px;display:flex;align-items:center;gap:.5em;font-weight:800;font-size:var(--fs-strong);list-style:none}
+details.promise summary::before{content:"▶";font-size:.6em;transition:transform .2s;color:var(--sky)}
+details.promise[open] summary::before{transform:rotate(90deg)}
+details.promise summary .pic{width:clamp(56px,4vw,120px);height:clamp(56px,4vw,120px);margin-left:auto}
+.checks{display:grid;gap:var(--sp-1);padding-bottom:var(--sp-3)}
+.check{all:unset;cursor:pointer;display:flex;align-items:center;gap:.6em;min-height:64px;padding:0 .6em;border-radius:var(--r-m);background:#f3f8fc;font-weight:600}
+.check .box{flex:none;width:1.4em;height:1.4em;border-radius:8px;border:4px solid var(--sky);display:grid;place-items:center;background:#fff;color:#fff;font-weight:800}
+.check.on .box{background:var(--green);border-color:var(--green)}
+.check:focus-visible{outline:4px solid var(--navy)}
+
+/* 5 고치기 */
+.tabs{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-3) 0}
+.tab{all:unset;cursor:pointer;min-height:72px;min-width:120px;padding:0 1em;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-m) var(--r-m) 0 0;font-weight:800;font-size:var(--fs-strong);background:#fff;opacity:.6;border-bottom:8px solid transparent}
+.tab.on{opacity:1}
+.tab[data-k="가"].on{border-color:var(--yellow)}.tab[data-k="나"].on{border-color:var(--sky)}.tab[data-k="다"].on{border-color:var(--orange)}.tab[data-k="공통"].on{border-color:var(--green)}
+.tab:focus-visible{outline:4px solid var(--navy)}
+.fix{display:grid;gap:var(--sp-2)}
+.fixcard{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:var(--sp-3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2);align-items:center}
+.fixcard p{margin:0;line-height:1.9}
+.fixcard input{display:inline-block;width:auto;min-width:8em;max-width:100%;min-height:56px;margin:2px 0}
+.fixcard .done{color:var(--green);font-weight:800;font-size:var(--fs-small)}
+.duel-call{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#1D3557,#2a4d7d);color:#fff;border-radius:var(--r-l);padding:var(--sp-2) var(--sp-3)}
+.duel-call b{font-size:var(--fs-strong)}
+
+/* 소문 대항 */
+.duel{display:grid;gap:var(--sp-3)}
+.pick-row{display:flex;gap:var(--sp-1);flex-wrap:wrap;align-items:center}
+.pick-row .lbl{font-weight:800;min-width:6em}
+.rumor{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-float);padding:clamp(20px,3vw,96px);text-align:center;display:grid;gap:var(--sp-3);justify-items:center}
+.rumor .q{font-size:var(--fs-screen);font-family:var(--font-title);font-weight:800;line-height:1.3;max-width:24em}
+.rumor .count{font-weight:800;color:var(--sky)}
+.vs{display:flex;gap:var(--sp-4);flex-wrap:wrap;justify-content:center}
+.vs .itda-btn{min-width:min(320px,40vw);font-size:var(--fs-screen)}
+.answer{font-size:var(--fs-strong);font-weight:800;padding:.4em 1em;border-radius:var(--r-m)}
+.answer.good{background:#E3F6EC;color:#16784a}.answer.bad{background:#FDE7E8;color:#b3262b}
+.code{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.code span{display:grid;place-items:center;width:1.4em;height:1.7em;background:var(--navy);color:#fff;border-radius:12px;font-size:var(--fs-screen);font-weight:800;font-variant-numeric:tabular-nums}
+.code i{align-self:center;font-style:normal;font-size:var(--fs-screen);font-weight:800;opacity:.4}
+
+/* 선생님 보기 */
+.tgrid{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
+.tgrid th{font-size:var(--fs-small);background:var(--navy);color:#fff;border-radius:var(--r-s);padding:.4em .3em;line-height:1.25}
+.tgrid th.rowh{text-align:left}
+.tgrid td{background:#fff;border-radius:var(--r-s);text-align:center;padding:6px 4px;box-shadow:var(--shadow-card)}
+.tgrid td .st{display:block;color:var(--orange);font-weight:800;font-size:var(--fs-small)}
+.tgrid td .itda-btn{--btn-h:56px;min-width:0;width:100%;font-size:var(--fs-small);padding:0 .2em;margin-bottom:6px}
+.tgrid td.seen{background:#E3F6EC}
+.score-table{width:100%;border-collapse:collapse;font-size:var(--fs-body)}
+.score-table th,.score-table td{border-bottom:2px solid #dbe7f1;padding:.35em .4em;text-align:center}
+.score-table td.win{font-weight:800;color:#16784a}
+.miss{display:grid;gap:6px;margin:var(--sp-2) 0 0;padding:0;list-style:none}
+.miss li{background:#fff;border-radius:var(--r-s);padding:.4em .7em;box-shadow:var(--shadow-card);display:flex;gap:.6em;justify-content:space-between;align-items:center}
+.miss li b{flex:none;color:var(--red)}
+.codein{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}
+.codein input{min-height:72px;font-size:var(--fs-strong);font-weight:800;letter-spacing:.15em;width:9em;text-align:center;border:4px solid #b9d4ea;border-radius:var(--r-m)}
+
+/* 보기 창·알림·완성 연출 */
+.overlay{position:fixed;inset:0;z-index:50;background:rgb(13 26 46/.6);display:grid;place-items:center;padding:clamp(10px,2vw,60px)}
+.overlay[hidden]{display:none}
+.modal{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-float);padding:clamp(16px,2vw,64px);width:min(96vw,max(1500px,78vw));max-height:92vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--sp-2)}
+.modal .prompt{max-height:none}
+.toast{position:fixed;left:50%;top:18vh;transform:translateX(-50%);z-index:60;background:var(--navy);color:#fff;font-weight:800;font-size:var(--fs-strong);padding:.6em 1.2em;border-radius:var(--r-l);box-shadow:var(--shadow-float);display:flex;align-items:center;gap:.5em;max-width:92vw;text-align:center}
+.toast[hidden]{display:none}
+.toast .pic{width:clamp(64px,5vw,180px);height:clamp(64px,5vw,180px);animation:stampin .5s cubic-bezier(.3,1.7,.5,1)}
+.finale{background:radial-gradient(circle at 50% 40%,rgb(59 163 224/.9),rgb(13 26 46/.85))}
+.finale .confetti{position:absolute;inset:0;background:url(../../_shared/ui/confetti-set.webp) center/cover;opacity:.75;animation:fall 3s ease-in}
+@keyframes fall{from{transform:translateY(-30%);opacity:0}}
+.finale .box{position:relative;display:grid;justify-items:center;gap:var(--sp-2);text-align:center;color:#fff}
+.finale .pic{width:clamp(220px,28vw,900px);height:clamp(220px,28vw,900px);animation:pop 1s cubic-bezier(.3,1.6,.5,1),float 3s 1s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.2) rotate(-30deg)}}
+.finale h1{font-size:calc(var(--fs-screen)*1.4);color:var(--yellow);text-shadow:0 5px 0 var(--navy),0 0 30px rgb(0 0 0/.3)}
+
+@media (max-width:1200px){
+  .grid-con{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  .home{grid-template-columns:1fr}
+  .mgrid,.pgrid{grid-template-columns:1fr}
+  .grid-fam{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .grid-con{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .items{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fixcard{grid-template-columns:1fr}
+  .stampboard b{display:none}
+}
+</style>
+</head>
+<body class="itda-app">
+<header class="itda-band">
+  <div class="itda-band__title">
+    <img class="itda-band__sign" src="assets/title-project.webp" alt="우리 가족을 지키는 태풍 대비 앱 프로젝트">
+    <img class="itda-band__app" src="assets/title-app.webp" alt="태풍 대비 앱 공방">
+  </div>
+  <div class="itda-band__tools">
+    <button class="itda-btn" id="b-home" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-home.webp" alt="">처음으로</button>
+    <button class="itda-btn" id="b-sound" type="button" aria-pressed="false"><img class="itda-btn__icon" id="i-sound" src="../../_shared/ui/icon-sound-on.webp" alt=""><span>소리 끄기</span></button>
+    <button class="itda-btn" id="b-big" type="button" aria-pressed="false"><img class="itda-btn__icon" src="../../_shared/ui/icon-fullscreen.webp" alt=""><span>크게 보기</span></button>
+  </div>
+  <img class="itda-band__lockup" src="../../_shared/brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
+</header>
+
+<nav class="stepbar" aria-label="단계">
+  <ol class="itda-steps" id="steps"></ol>
+  <div class="stampboard" id="stampboard" aria-label="도장판"></div>
+</nav>
+
+<main>
+  <section class="screen" id="s-home"></section>
+  <section class="screen" id="s-family" hidden></section>
+  <section class="screen" id="s-mission" hidden></section>
+  <section class="screen" id="s-concept" hidden></section>
+  <section class="screen" id="s-prompt" hidden></section>
+  <section class="screen" id="s-fix" hidden></section>
+  <section class="screen" id="s-duel" hidden></section>
+  <section class="screen" id="s-teacher" hidden></section>
+</main>
+<button class="itda-btn itda-btn--light btn-sm teacher-btn" id="b-teacher" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-settings.webp" alt="">선생님</button>
+
+<div class="overlay" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-title">
+  <div class="modal">
+    <h2 id="v-title"></h2>
+    <pre class="prompt" id="v-body"></pre>
+    <div class="row center">
+      <button class="itda-btn btn-yellow" id="v-copy" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-check.webp" alt="">복사하기</button>
+      <button class="itda-btn itda-btn--light" id="v-close" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="overlay finale" id="finale" hidden role="dialog" aria-modal="true" aria-label="앱 1.0 출발">
+  <div class="confetti"></div>
+  <div class="box">
+    <span class="pic" data-pic="assets/baram-open.webp" data-label="baram-open"></span>
+    <h1>앱 1.0 출발!</h1>
+    <p class="lead">도장 4개를 다 모았어요. 이제 캔바 코드에서 우리 앱을 한 가지씩 고쳐 봐요.</p>
+    <button class="itda-btn btn-yellow" id="finale-close" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">계속하기</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">{"prompts": [{"n": 1, "concept": "태풍 모드 스위치", "ci": 1, "fshort": "바닷가 1층", "flong": "바닷가 1층 집 · 다섯 살 동생", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍 모드 스위치 · 바닷가 1층\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 바닷가 가까운 아파트 1층에 사는 가족이야. 다섯 살 동생이 있어서 글자를 잘 못 읽어. 동생도 알아볼 수 있게 글보다 그림 아이콘을 크게 써 줘.\n평소에는 날씨 앱처럼 기온·바람·비 카드 3장이 보이는 화면이야. 가운데에 큰 [태풍 모드] 스위치를 넣어 줘.\n스위치를 켜면 배경이 어두운 남색으로 바뀌고, 위쪽에 [태풍 예보 때] [태풍 특보 때] [태풍이 지나간 뒤] 탭 3개가 나와.\n탭마다 우리 가족이 할 미션 카드 4개가 체크 상자와 함께 나오고, 다 체크하면 '우리 가족 준비 완료!' 배지가 반짝이며 나타나.\n[우리 가족 맞춤] 미션 예: 예보 때 '동생 신발과 겉옷을 현관에 두기', 특보 때 '바닷가와 지하 주차장에 가지 않기, 물이 들어오면 동생 손잡고 높은 곳으로', 지나간 뒤 '물에 젖은 콘센트 만지지 않기'. 미션마다 큰 그림 아이콘.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 2, "concept": "태풍 모드 스위치", "ci": 1, "fshort": "고층·반려견", "flong": "고층 아파트 · 반려견", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍 모드 스위치 · 고층·반려견\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 아파트 25층에 사는 가족이고 반려견 한 마리를 키워. 강아지를 챙기는 일과 높은 층에서 조심할 일을 꼭 넣어 줘.\n평소에는 날씨 앱처럼 기온·바람·비 카드 3장이 보이는 화면이야. 가운데에 큰 [태풍 모드] 스위치를 넣어 줘.\n스위치를 켜면 배경이 어두운 남색으로 바뀌고, 위쪽에 [태풍 예보 때] [태풍 특보 때] [태풍이 지나간 뒤] 탭 3개가 나와.\n탭마다 우리 가족이 할 미션 카드 4개가 체크 상자와 함께 나오고, 다 체크하면 '우리 가족 준비 완료!' 배지가 반짝이며 나타나.\n[우리 가족 맞춤] 미션 예: 예보 때 '베란다 화분과 물건을 안으로 들이기, 강아지 사료·목줄 챙기기', 특보 때 '큰 유리창에서 먼 곳에 있기, 정전에 대비해 엘리베이터 대신 계단 이용', 지나간 뒤 '강아지 산책은 바람이 그친 뒤에'.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 3, "concept": "태풍 모드 스위치", "ci": 1, "fshort": "할머니·약", "flong": "할머니와 함께 · 매일 먹는 약", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍 모드 스위치 · 할머니·약\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 할머니와 함께 사는 가족이야. 할머니는 매일 약을 드시고 작은 글씨를 읽기 어려워하셔. 글자는 아주 크게, 단추는 적게, 누르면 소리로도 읽어 주게 해 줘.\n평소에는 날씨 앱처럼 기온·바람·비 카드 3장이 보이는 화면이야. 가운데에 큰 [태풍 모드] 스위치를 넣어 줘.\n스위치를 켜면 배경이 어두운 남색으로 바뀌고, 위쪽에 [태풍 예보 때] [태풍 특보 때] [태풍이 지나간 뒤] 탭 3개가 나와.\n탭마다 우리 가족이 할 미션 카드 4개가 체크 상자와 함께 나오고, 다 체크하면 '우리 가족 준비 완료!' 배지가 반짝이며 나타나.\n[우리 가족 맞춤] 미션 예: 예보 때 '할머니 약이 넉넉한지 확인하기, 손전등을 할머니 방에 두기', 특보 때 '할머니 외출 미루기', 지나간 뒤 '할머니 몸 상태 여쭤보기'. 미션 글자는 아주 크게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 4, "concept": "태풍 모드 스위치", "ci": 1, "fshort": "맞벌이·아이 둘", "flong": "맞벌이 · 집에 있는 아이 둘", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍 모드 스위치 · 맞벌이·아이 둘\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 부모님이 두 분 다 일하셔서 낮에 5학년 언니(형)와 2학년 동생 둘만 집에 있을 때가 많은 가족이야. 어른이 없을 때 아이 둘이 스스로 할 수 있는 일과 부모님께 연락하는 순서를 넣어 줘.\n평소에는 날씨 앱처럼 기온·바람·비 카드 3장이 보이는 화면이야. 가운데에 큰 [태풍 모드] 스위치를 넣어 줘.\n스위치를 켜면 배경이 어두운 남색으로 바뀌고, 위쪽에 [태풍 예보 때] [태풍 특보 때] [태풍이 지나간 뒤] 탭 3개가 나와.\n탭마다 우리 가족이 할 미션 카드 4개가 체크 상자와 함께 나오고, 다 체크하면 '우리 가족 준비 완료!' 배지가 반짝이며 나타나.\n[우리 가족 맞춤] 미션 예: 예보 때 '부모님께 연락할 순서 정하기', 특보 때 '문 잠그고 창문에서 먼 곳에 둘이 함께 있기, 부모님께 괜찮다고 문자 보내기', 지나간 뒤 '부모님 오시기 전 전기 기구 만지지 않기'. 2학년 동생용 그림도 넣어 줘.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 5, "concept": "태풍 모드 스위치", "ci": 1, "fshort": "산 아래 주택", "flong": "산 아래 주택", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍 모드 스위치 · 산 아래 주택\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 산 바로 아래 주택에 사는 가족이야. 집 뒤에 축대와 작은 계곡이 있어. 비가 많이 올 때 산과 계곡 쪽에서 생길 수 있는 위험을 꼭 넣어 줘.\n평소에는 날씨 앱처럼 기온·바람·비 카드 3장이 보이는 화면이야. 가운데에 큰 [태풍 모드] 스위치를 넣어 줘.\n스위치를 켜면 배경이 어두운 남색으로 바뀌고, 위쪽에 [태풍 예보 때] [태풍 특보 때] [태풍이 지나간 뒤] 탭 3개가 나와.\n탭마다 우리 가족이 할 미션 카드 4개가 체크 상자와 함께 나오고, 다 체크하면 '우리 가족 준비 완료!' 배지가 반짝이며 나타나.\n[우리 가족 맞춤] 미션 예: 예보 때 '어른과 함께 집 뒤 배수구 살펴보기, 가까운 대피 장소 알아 두기', 특보 때 '산 쪽 창문에서 떨어져 있기, 흙탕물이나 돌 구르는 소리가 나면 바로 대피', 지나간 뒤 '계곡에 가까이 가지 않기'.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 6, "concept": "태풍 모드 스위치", "ci": 1, "fshort": "한국어가 서툰 가족", "flong": "한국어가 서툰 가족", "stars": 3, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍 모드 스위치 · 한국어가 서툰 가족\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 한국에 온 지 얼마 안 되어 엄마가 한국어를 아직 어려워하시는 가족이야. 쉬운 한국어로 짧게 쓰고, 그림 아이콘을 함께 넣고, 영어로 바꿔 보는 [English] 단추를 넣어 줘.\n평소에는 날씨 앱처럼 기온·바람·비 카드 3장이 보이는 화면이야. 가운데에 큰 [태풍 모드] 스위치를 넣어 줘.\n스위치를 켜면 배경이 어두운 남색으로 바뀌고, 위쪽에 [태풍 예보 때] [태풍 특보 때] [태풍이 지나간 뒤] 탭 3개가 나와.\n탭마다 우리 가족이 할 미션 카드 4개가 체크 상자와 함께 나오고, 다 체크하면 '우리 가족 준비 완료!' 배지가 반짝이며 나타나.\n[우리 가족 맞춤] 미션 카드마다 쉬운 한국어 한 줄과 큰 그림 아이콘. [English] 단추를 누르면 미션이 영어로 바뀌고, 아래에 '번역은 가족과 다시 확인해요' 문구.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 7, "concept": "바람 세기 체험기", "ci": 2, "fshort": "바닷가 1층", "flong": "바닷가 1층 집 · 다섯 살 동생", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 바람 세기 체험기 · 바닷가 1층\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 바닷가 가까운 아파트 1층에 사는 가족이야. 다섯 살 동생이 있어서 글자를 잘 못 읽어. 동생도 알아볼 수 있게 글보다 그림 아이콘을 크게 써 줘.\n화면 가운데에 우리 집 주변 장면을 코드로 그려 줘. 아래에 풍속 막대(0~35m/s)를 두고, 지금 풍속 숫자를 크게 보여 줘.\n막대를 올리면 나무가 기울고, 10m/s부터 우산이 뒤집히고, 20m/s부터 간판이 떨어지는 움직임을 보여 줘.\n풍속에 따라 안내 문장이 6단계로 바뀌고, 막대 색이 초록 → 노랑 → 주황 → 빨강으로 바뀌게 해 줘. 단계 기준 숫자는 화면 구석에 표로 보여 줘.\n[우리 가족 맞춤] 장면은 바닷가 아파트 1층과 바다야. 풍속이 커질수록 파도가 높아지고, 20m/s를 넘으면 '바닷물이 넘칠 수 있어요. 높은 곳으로!' 경고가 깜빡여.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 8, "concept": "바람 세기 체험기", "ci": 2, "fshort": "고층·반려견", "flong": "고층 아파트 · 반려견", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 바람 세기 체험기 · 고층·반려견\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 아파트 25층에 사는 가족이고 반려견 한 마리를 키워. 강아지를 챙기는 일과 높은 층에서 조심할 일을 꼭 넣어 줘.\n화면 가운데에 우리 집 주변 장면을 코드로 그려 줘. 아래에 풍속 막대(0~35m/s)를 두고, 지금 풍속 숫자를 크게 보여 줘.\n막대를 올리면 나무가 기울고, 10m/s부터 우산이 뒤집히고, 20m/s부터 간판이 떨어지는 움직임을 보여 줘.\n풍속에 따라 안내 문장이 6단계로 바뀌고, 막대 색이 초록 → 노랑 → 주황 → 빨강으로 바뀌게 해 줘. 단계 기준 숫자는 화면 구석에 표로 보여 줘.\n[우리 가족 맞춤] 장면은 25층 아파트 창문과 베란다 화분, 강아지야. 풍속이 커질수록 창문이 흔들리고, 15m/s부터 '화분이 떨어질 수 있어요' 경고가 나와. 강아지는 소파 뒤로 숨어.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 9, "concept": "바람 세기 체험기", "ci": 2, "fshort": "할머니·약", "flong": "할머니와 함께 · 매일 먹는 약", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 바람 세기 체험기 · 할머니·약\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 할머니와 함께 사는 가족이야. 할머니는 매일 약을 드시고 작은 글씨를 읽기 어려워하셔. 글자는 아주 크게, 단추는 적게, 누르면 소리로도 읽어 주게 해 줘.\n화면 가운데에 우리 집 주변 장면을 코드로 그려 줘. 아래에 풍속 막대(0~35m/s)를 두고, 지금 풍속 숫자를 크게 보여 줘.\n막대를 올리면 나무가 기울고, 10m/s부터 우산이 뒤집히고, 20m/s부터 간판이 떨어지는 움직임을 보여 줘.\n풍속에 따라 안내 문장이 6단계로 바뀌고, 막대 색이 초록 → 노랑 → 주황 → 빨강으로 바뀌게 해 줘. 단계 기준 숫자는 화면 구석에 표로 보여 줘.\n[우리 가족 맞춤] 장면은 우산을 든 할머니가 동네 길을 걷는 모습이야. 10m/s부터 '할머니, 오늘은 외출을 미뤄요' 큰 알림이 나오고 소리로 읽어 줘.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 10, "concept": "바람 세기 체험기", "ci": 2, "fshort": "맞벌이·아이 둘", "flong": "맞벌이 · 집에 있는 아이 둘", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 바람 세기 체험기 · 맞벌이·아이 둘\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 부모님이 두 분 다 일하셔서 낮에 5학년 언니(형)와 2학년 동생 둘만 집에 있을 때가 많은 가족이야. 어른이 없을 때 아이 둘이 스스로 할 수 있는 일과 부모님께 연락하는 순서를 넣어 줘.\n화면 가운데에 우리 집 주변 장면을 코드로 그려 줘. 아래에 풍속 막대(0~35m/s)를 두고, 지금 풍속 숫자를 크게 보여 줘.\n막대를 올리면 나무가 기울고, 10m/s부터 우산이 뒤집히고, 20m/s부터 간판이 떨어지는 움직임을 보여 줘.\n풍속에 따라 안내 문장이 6단계로 바뀌고, 막대 색이 초록 → 노랑 → 주황 → 빨강으로 바뀌게 해 줘. 단계 기준 숫자는 화면 구석에 표로 보여 줘.\n[우리 가족 맞춤] 장면은 아이 둘이 집 창문으로 밖을 보는 모습이야. 14m/s부터 '밖에 나가지 말고 부모님께 연락해요' 알림과 [부모님께 보낼 문장 보기] 단추가 나와.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 11, "concept": "바람 세기 체험기", "ci": 2, "fshort": "산 아래 주택", "flong": "산 아래 주택", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 바람 세기 체험기 · 산 아래 주택\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 산 바로 아래 주택에 사는 가족이야. 집 뒤에 축대와 작은 계곡이 있어. 비가 많이 올 때 산과 계곡 쪽에서 생길 수 있는 위험을 꼭 넣어 줘.\n화면 가운데에 우리 집 주변 장면을 코드로 그려 줘. 아래에 풍속 막대(0~35m/s)를 두고, 지금 풍속 숫자를 크게 보여 줘.\n막대를 올리면 나무가 기울고, 10m/s부터 우산이 뒤집히고, 20m/s부터 간판이 떨어지는 움직임을 보여 줘.\n풍속에 따라 안내 문장이 6단계로 바뀌고, 막대 색이 초록 → 노랑 → 주황 → 빨강으로 바뀌게 해 줘. 단계 기준 숫자는 화면 구석에 표로 보여 줘.\n[우리 가족 맞춤] 장면은 산 아래 집과 나무야. 풍속 막대 옆에 비의 양 막대(0~100mm)도 넣어 줘. 비가 많아질수록 계곡물이 불어나고, 둘 다 높으면 '산사태 위험! 대피 장소로' 경고가 나와.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 12, "concept": "바람 세기 체험기", "ci": 2, "fshort": "한국어가 서툰 가족", "flong": "한국어가 서툰 가족", "stars": 3, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 바람 세기 체험기 · 한국어가 서툰 가족\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 한국에 온 지 얼마 안 되어 엄마가 한국어를 아직 어려워하시는 가족이야. 쉬운 한국어로 짧게 쓰고, 그림 아이콘을 함께 넣고, 영어로 바꿔 보는 [English] 단추를 넣어 줘.\n화면 가운데에 우리 집 주변 장면을 코드로 그려 줘. 아래에 풍속 막대(0~35m/s)를 두고, 지금 풍속 숫자를 크게 보여 줘.\n막대를 올리면 나무가 기울고, 10m/s부터 우산이 뒤집히고, 20m/s부터 간판이 떨어지는 움직임을 보여 줘.\n풍속에 따라 안내 문장이 6단계로 바뀌고, 막대 색이 초록 → 노랑 → 주황 → 빨강으로 바뀌게 해 줘. 단계 기준 숫자는 화면 구석에 표로 보여 줘.\n[우리 가족 맞춤] 단계마다 안내 문장을 쉬운 한국어와 그림 아이콘으로 보여 주고, [English] 단추로 영어 안내를 함께 볼 수 있게 해 줘.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 13, "concept": "진짜일까? 태풍 소문 판별기", "ci": 3, "fshort": "바닷가 1층", "flong": "바닷가 1층 집 · 다섯 살 동생", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 진짜일까? 태풍 소문 판별기 · 바닷가 1층\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 바닷가 가까운 아파트 1층에 사는 가족이야. 다섯 살 동생이 있어서 글자를 잘 못 읽어. 동생도 알아볼 수 있게 글보다 그림 아이콘을 크게 써 줘.\n태풍 소문 카드 6장을 한 장씩 보여 주는 퀴즈 앱이야. 카드마다 [진짜] [가짜] 단추가 있어.\n단추를 누르면 정답과 까닭 한두 줄, 그리고 '근거: 행정안전부 국민행동요령(태풍)' 줄이 나와.\n6장을 다 풀면 맞힌 개수와 '가족에게 꼭 알려 줄 카드' 한 장을 골라 크게 보여 주는 화면이 나와. [다시 하기] 단추도 넣어 줘.\n[우리 가족 맞춤] 소문 카드 6장: ① 태풍의 눈이 지나가 바람이 잠잠해지면 다 끝난 것이다(가짜) ② 너울 구경은 멀리서 하면 괜찮다(가짜) ③ 태풍 오기 전 욕조에 물을 받아 두면 도움이 된다(진짜) ④ 끊어진 전선이나 신호등 가까이 가지 않는다(진짜) ⑤ 1층에 물이 들어오면 문을 닫고 집 안에서 기다린다(가짜) ⑥ 물이 차오를 때 지하 주차장에 차를 옮기러 내려간다(가짜).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 14, "concept": "진짜일까? 태풍 소문 판별기", "ci": 3, "fshort": "고층·반려견", "flong": "고층 아파트 · 반려견", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 진짜일까? 태풍 소문 판별기 · 고층·반려견\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 아파트 25층에 사는 가족이고 반려견 한 마리를 키워. 강아지를 챙기는 일과 높은 층에서 조심할 일을 꼭 넣어 줘.\n태풍 소문 카드 6장을 한 장씩 보여 주는 퀴즈 앱이야. 카드마다 [진짜] [가짜] 단추가 있어.\n단추를 누르면 정답과 까닭 한두 줄, 그리고 '근거: 행정안전부 국민행동요령(태풍)' 줄이 나와.\n6장을 다 풀면 맞힌 개수와 '가족에게 꼭 알려 줄 카드' 한 장을 골라 크게 보여 주는 화면이 나와. [다시 하기] 단추도 넣어 줘.\n[우리 가족 맞춤] 소문 카드 6장: ① 태풍의 눈이 지나가 바람이 잠잠해지면 다 끝난 것이다(가짜) ② 창문에 테이프를 X자로 붙이면 유리가 절대 안 깨진다(가짜) ③ 정전에 대비해 바람이 셀 때는 엘리베이터보다 계단이 안전하다(진짜) ④ 높은 층은 땅에서 멀어서 바람이 약하다(가짜) ⑤ 베란다 화분은 미리 안으로 들여 놓는다(진짜) ⑥ 강아지는 바람이 세도 산책해도 괜찮다(가짜).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 15, "concept": "진짜일까? 태풍 소문 판별기", "ci": 3, "fshort": "할머니·약", "flong": "할머니와 함께 · 매일 먹는 약", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 진짜일까? 태풍 소문 판별기 · 할머니·약\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 할머니와 함께 사는 가족이야. 할머니는 매일 약을 드시고 작은 글씨를 읽기 어려워하셔. 글자는 아주 크게, 단추는 적게, 누르면 소리로도 읽어 주게 해 줘.\n태풍 소문 카드 6장을 한 장씩 보여 주는 퀴즈 앱이야. 카드마다 [진짜] [가짜] 단추가 있어.\n단추를 누르면 정답과 까닭 한두 줄, 그리고 '근거: 행정안전부 국민행동요령(태풍)' 줄이 나와.\n6장을 다 풀면 맞힌 개수와 '가족에게 꼭 알려 줄 카드' 한 장을 골라 크게 보여 주는 화면이 나와. [다시 하기] 단추도 넣어 줘.\n[우리 가족 맞춤] 소문 카드 6장: ① 태풍의 눈이 지나가 바람이 잠잠해지면 다 끝난 것이다(가짜) ② 태풍 오기 전 욕조에 물을 받아 두면 도움이 된다(진짜) ③ 어르신은 태풍 전에 드시는 약을 넉넉히 챙겨 둔다(진짜) ④ 밤에 바람이 어떤지 직접 나가서 보는 것이 좋다(가짜) ⑤ 끊어진 전선 가까이 가지 않는다(진짜) ⑥ 정전 때는 촛불이 손전등보다 안전하다(가짜). 글자를 아주 크게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 16, "concept": "진짜일까? 태풍 소문 판별기", "ci": 3, "fshort": "맞벌이·아이 둘", "flong": "맞벌이 · 집에 있는 아이 둘", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 진짜일까? 태풍 소문 판별기 · 맞벌이·아이 둘\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 부모님이 두 분 다 일하셔서 낮에 5학년 언니(형)와 2학년 동생 둘만 집에 있을 때가 많은 가족이야. 어른이 없을 때 아이 둘이 스스로 할 수 있는 일과 부모님께 연락하는 순서를 넣어 줘.\n태풍 소문 카드 6장을 한 장씩 보여 주는 퀴즈 앱이야. 카드마다 [진짜] [가짜] 단추가 있어.\n단추를 누르면 정답과 까닭 한두 줄, 그리고 '근거: 행정안전부 국민행동요령(태풍)' 줄이 나와.\n6장을 다 풀면 맞힌 개수와 '가족에게 꼭 알려 줄 카드' 한 장을 골라 크게 보여 주는 화면이 나와. [다시 하기] 단추도 넣어 줘.\n[우리 가족 맞춤] 소문 카드 6장: ① 태풍의 눈이 지나가 바람이 잠잠해지면 다 끝난 것이다(가짜) ② 어른이 없으면 특보 중이라도 친구 집에 가서 함께 있는다(가짜) ③ 부모님과 미리 연락 순서를 정해 둔다(진짜) ④ 공사장 옆길로 다니면 비를 피할 수 있다(가짜) ⑤ 끊어진 전선이나 신호등 가까이 가지 않는다(진짜) ⑥ 태풍 오기 전 욕조에 물을 받아 두면 도움이 된다(진짜).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 17, "concept": "진짜일까? 태풍 소문 판별기", "ci": 3, "fshort": "산 아래 주택", "flong": "산 아래 주택", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 진짜일까? 태풍 소문 판별기 · 산 아래 주택\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 산 바로 아래 주택에 사는 가족이야. 집 뒤에 축대와 작은 계곡이 있어. 비가 많이 올 때 산과 계곡 쪽에서 생길 수 있는 위험을 꼭 넣어 줘.\n태풍 소문 카드 6장을 한 장씩 보여 주는 퀴즈 앱이야. 카드마다 [진짜] [가짜] 단추가 있어.\n단추를 누르면 정답과 까닭 한두 줄, 그리고 '근거: 행정안전부 국민행동요령(태풍)' 줄이 나와.\n6장을 다 풀면 맞힌 개수와 '가족에게 꼭 알려 줄 카드' 한 장을 골라 크게 보여 주는 화면이 나와. [다시 하기] 단추도 넣어 줘.\n[우리 가족 맞춤] 소문 카드 6장: ① 태풍의 눈이 지나가 바람이 잠잠해지면 다 끝난 것이다(가짜) ② 산 아래는 나무가 바람을 막아 줘서 더 안전하다(가짜) ③ 비가 그쳐도 한동안 계곡에 가까이 가지 않는다(진짜) ④ 산에서 흙탕물이 흘러내리면 바로 대피한다(진짜) ⑤ 집 앞 배수구를 미리 치워 둔다(진짜) ⑥ 계곡물이 불어나면 구경하러 가까이 간다(가짜).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 18, "concept": "진짜일까? 태풍 소문 판별기", "ci": 3, "fshort": "한국어가 서툰 가족", "flong": "한국어가 서툰 가족", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 진짜일까? 태풍 소문 판별기 · 한국어가 서툰 가족\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 한국에 온 지 얼마 안 되어 엄마가 한국어를 아직 어려워하시는 가족이야. 쉬운 한국어로 짧게 쓰고, 그림 아이콘을 함께 넣고, 영어로 바꿔 보는 [English] 단추를 넣어 줘.\n태풍 소문 카드 6장을 한 장씩 보여 주는 퀴즈 앱이야. 카드마다 [진짜] [가짜] 단추가 있어.\n단추를 누르면 정답과 까닭 한두 줄, 그리고 '근거: 행정안전부 국민행동요령(태풍)' 줄이 나와.\n6장을 다 풀면 맞힌 개수와 '가족에게 꼭 알려 줄 카드' 한 장을 골라 크게 보여 주는 화면이 나와. [다시 하기] 단추도 넣어 줘.\n[우리 가족 맞춤] 소문 카드 6장: ① 태풍의 눈이 지나가 바람이 잠잠해지면 다 끝난 것이다(가짜) ② 번역기로 바꾼 안내는 언제나 정확하다(가짜) ③ 그림 카드로 행동 요령을 미리 익혀 두면 도움이 된다(진짜) ④ 끊어진 전선 가까이 가지 않는다(진짜) ⑤ 태풍 오기 전 욕조에 물을 받아 두면 도움이 된다(진짜) ⑥ 바닷가 너울 구경은 멀리서 하면 괜찮다(가짜). 카드마다 [English] 단추.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 19, "concept": "3분 비상 가방 챌린지", "ci": 4, "fshort": "바닷가 1층", "flong": "바닷가 1층 집 · 다섯 살 동생", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 3분 비상 가방 챌린지 · 바닷가 1층\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 바닷가 가까운 아파트 1층에 사는 가족이야. 다섯 살 동생이 있어서 글자를 잘 못 읽어. 동생도 알아볼 수 있게 글보다 그림 아이콘을 크게 써 줘.\n물건 카드 12개가 바둑판처럼 놓여 있고, 아래에 비상 가방 그림이 있어. 3분(180초) 타이머가 위에 보여.\n필요한 물건을 누르면 가방 안으로 쏙 들어가며 +10점, 필요 없는 물건을 누르면 카드가 흔들리며 '지금은 필요 없어요!'와 -5점.\n필요한 물건 7개를 다 담거나 시간이 끝나면 점수, 담은 물건 목록, 빠뜨린 물건을 보여 주고 [다시 하기] 단추를 넣어 줘.\n[우리 가족 맞춤] 필요한 물건 7개: 물, 손전등, 비상식량, 보조 배터리, 동생 갈아입을 옷, 장화, 동생이 아끼는 작은 인형(마음을 편하게 해 줌). 필요 없는 물건 5개: 물놀이 튜브, 큰 장난감 자동차, 게임기, 화분, 만화책 10권.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 20, "concept": "3분 비상 가방 챌린지", "ci": 4, "fshort": "고층·반려견", "flong": "고층 아파트 · 반려견", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 3분 비상 가방 챌린지 · 고층·반려견\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 아파트 25층에 사는 가족이고 반려견 한 마리를 키워. 강아지를 챙기는 일과 높은 층에서 조심할 일을 꼭 넣어 줘.\n물건 카드 12개가 바둑판처럼 놓여 있고, 아래에 비상 가방 그림이 있어. 3분(180초) 타이머가 위에 보여.\n필요한 물건을 누르면 가방 안으로 쏙 들어가며 +10점, 필요 없는 물건을 누르면 카드가 흔들리며 '지금은 필요 없어요!'와 -5점.\n필요한 물건 7개를 다 담거나 시간이 끝나면 점수, 담은 물건 목록, 빠뜨린 물건을 보여 주고 [다시 하기] 단추를 넣어 줘.\n[우리 가족 맞춤] 필요한 물건 7개: 물, 손전등, 비상식량, 보조 배터리, 강아지 사료, 강아지 목줄, 배변 봉투. 필요 없는 물건 5개: 큰 강아지 집, 베란다 화분, 게임기, 볼링공, 전기난로.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 21, "concept": "3분 비상 가방 챌린지", "ci": 4, "fshort": "할머니·약", "flong": "할머니와 함께 · 매일 먹는 약", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 3분 비상 가방 챌린지 · 할머니·약\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 할머니와 함께 사는 가족이야. 할머니는 매일 약을 드시고 작은 글씨를 읽기 어려워하셔. 글자는 아주 크게, 단추는 적게, 누르면 소리로도 읽어 주게 해 줘.\n물건 카드 12개가 바둑판처럼 놓여 있고, 아래에 비상 가방 그림이 있어. 3분(180초) 타이머가 위에 보여.\n필요한 물건을 누르면 가방 안으로 쏙 들어가며 +10점, 필요 없는 물건을 누르면 카드가 흔들리며 '지금은 필요 없어요!'와 -5점.\n필요한 물건 7개를 다 담거나 시간이 끝나면 점수, 담은 물건 목록, 빠뜨린 물건을 보여 주고 [다시 하기] 단추를 넣어 줘.\n[우리 가족 맞춤] 필요한 물건 7개: 물, 손전등, 비상식량, 보조 배터리, 할머니 약, 할머니 안경, 약 이름을 적은 메모. 필요 없는 물건 5개: 무거운 사진 앨범, 큰 화분, 전기장판, 게임기, 꽃병. 물건 카드 글자는 크게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 22, "concept": "3분 비상 가방 챌린지", "ci": 4, "fshort": "맞벌이·아이 둘", "flong": "맞벌이 · 집에 있는 아이 둘", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 3분 비상 가방 챌린지 · 맞벌이·아이 둘\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 부모님이 두 분 다 일하셔서 낮에 5학년 언니(형)와 2학년 동생 둘만 집에 있을 때가 많은 가족이야. 어른이 없을 때 아이 둘이 스스로 할 수 있는 일과 부모님께 연락하는 순서를 넣어 줘.\n물건 카드 12개가 바둑판처럼 놓여 있고, 아래에 비상 가방 그림이 있어. 3분(180초) 타이머가 위에 보여.\n필요한 물건을 누르면 가방 안으로 쏙 들어가며 +10점, 필요 없는 물건을 누르면 카드가 흔들리며 '지금은 필요 없어요!'와 -5점.\n필요한 물건 7개를 다 담거나 시간이 끝나면 점수, 담은 물건 목록, 빠뜨린 물건을 보여 주고 [다시 하기] 단추를 넣어 줘.\n[우리 가족 맞춤] 필요한 물건 7개: 물, 손전등, 비상식량, 보조 배터리, 부모님 연락처 카드, 집 열쇠, 우비. 필요 없는 물건 5개: 게임기, 과자 한 상자, 킥보드, 큰 인형, 노트북.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 23, "concept": "3분 비상 가방 챌린지", "ci": 4, "fshort": "산 아래 주택", "flong": "산 아래 주택", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 3분 비상 가방 챌린지 · 산 아래 주택\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 산 바로 아래 주택에 사는 가족이야. 집 뒤에 축대와 작은 계곡이 있어. 비가 많이 올 때 산과 계곡 쪽에서 생길 수 있는 위험을 꼭 넣어 줘.\n물건 카드 12개가 바둑판처럼 놓여 있고, 아래에 비상 가방 그림이 있어. 3분(180초) 타이머가 위에 보여.\n필요한 물건을 누르면 가방 안으로 쏙 들어가며 +10점, 필요 없는 물건을 누르면 카드가 흔들리며 '지금은 필요 없어요!'와 -5점.\n필요한 물건 7개를 다 담거나 시간이 끝나면 점수, 담은 물건 목록, 빠뜨린 물건을 보여 주고 [다시 하기] 단추를 넣어 줘.\n[우리 가족 맞춤] 필요한 물건 7개: 물, 손전등, 비상식량, 보조 배터리, 장화, 호루라기, 우비. 필요 없는 물건 5개: 캠핑 의자, 화분, 게임기, 낚싯대, 만화책 10권.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 24, "concept": "3분 비상 가방 챌린지", "ci": 4, "fshort": "한국어가 서툰 가족", "flong": "한국어가 서툰 가족", "stars": 3, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 3분 비상 가방 챌린지 · 한국어가 서툰 가족\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 한국에 온 지 얼마 안 되어 엄마가 한국어를 아직 어려워하시는 가족이야. 쉬운 한국어로 짧게 쓰고, 그림 아이콘을 함께 넣고, 영어로 바꿔 보는 [English] 단추를 넣어 줘.\n물건 카드 12개가 바둑판처럼 놓여 있고, 아래에 비상 가방 그림이 있어. 3분(180초) 타이머가 위에 보여.\n필요한 물건을 누르면 가방 안으로 쏙 들어가며 +10점, 필요 없는 물건을 누르면 카드가 흔들리며 '지금은 필요 없어요!'와 -5점.\n필요한 물건 7개를 다 담거나 시간이 끝나면 점수, 담은 물건 목록, 빠뜨린 물건을 보여 주고 [다시 하기] 단추를 넣어 줘.\n[우리 가족 맞춤] 필요한 물건 7개: 물, 손전등, 비상식량, 보조 배터리, 그림 안내 카드, 두 언어로 쓴 가족 연락처 카드(실제 번호는 넣지 않음), 우비. 필요 없는 물건 5개: 게임기, 큰 여행 가방, 화분, 기념품, 만화책 10권. 물건 이름 아래 영어 이름도 작게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 25, "concept": "우리 집 안전 지도", "ci": 5, "fshort": "바닷가 1층", "flong": "바닷가 1층 집 · 다섯 살 동생", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 우리 집 안전 지도 · 바닷가 1층\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 바닷가 가까운 아파트 1층에 사는 가족이야. 다섯 살 동생이 있어서 글자를 잘 못 읽어. 동생도 알아볼 수 있게 글보다 그림 아이콘을 크게 써 줘.\n가상의 우리 집 평면도를 위에서 내려다본 그림으로 코드로 그려 줘(실제 주소나 우리 집 구조는 넣지 않아).\n평면도 위에 장소 표시 5개가 반짝이고, 누르면 '위험해요(빨강)' 또는 '안전해요(초록)'와 까닭 한 줄이 말풍선으로 나와.\n5곳을 다 확인하면 '태풍 때 우리 가족이 모일 곳'을 한 곳 골라 별을 표시하는 마무리 화면을 넣어 줘.\n[우리 가족 맞춤] 평면도는 바닷가 아파트 1층이야. 장소 5곳: 현관(물막이판 확인), 바다 쪽 베란다(위험), 거실 가운데(창에서 멀어서 안전), 욕실(물 받아 두기), 두꺼비집(물이 들어오면 어른이 전기 차단). 그림 아이콘을 크게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 26, "concept": "우리 집 안전 지도", "ci": 5, "fshort": "고층·반려견", "flong": "고층 아파트 · 반려견", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 우리 집 안전 지도 · 고층·반려견\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 아파트 25층에 사는 가족이고 반려견 한 마리를 키워. 강아지를 챙기는 일과 높은 층에서 조심할 일을 꼭 넣어 줘.\n가상의 우리 집 평면도를 위에서 내려다본 그림으로 코드로 그려 줘(실제 주소나 우리 집 구조는 넣지 않아).\n평면도 위에 장소 표시 5개가 반짝이고, 누르면 '위험해요(빨강)' 또는 '안전해요(초록)'와 까닭 한 줄이 말풍선으로 나와.\n5곳을 다 확인하면 '태풍 때 우리 가족이 모일 곳'을 한 곳 골라 별을 표시하는 마무리 화면을 넣어 줘.\n[우리 가족 맞춤] 평면도는 25층 아파트야. 장소 5곳: 베란다(화분 치우기), 큰 유리창(멀리 떨어지기), 안쪽 방(안전), 엘리베이터 앞(정전 위험, 계단 이용), 강아지 자리(창에서 먼 곳으로 옮기기).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 27, "concept": "우리 집 안전 지도", "ci": 5, "fshort": "할머니·약", "flong": "할머니와 함께 · 매일 먹는 약", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 우리 집 안전 지도 · 할머니·약\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 할머니와 함께 사는 가족이야. 할머니는 매일 약을 드시고 작은 글씨를 읽기 어려워하셔. 글자는 아주 크게, 단추는 적게, 누르면 소리로도 읽어 주게 해 줘.\n가상의 우리 집 평면도를 위에서 내려다본 그림으로 코드로 그려 줘(실제 주소나 우리 집 구조는 넣지 않아).\n평면도 위에 장소 표시 5개가 반짝이고, 누르면 '위험해요(빨강)' 또는 '안전해요(초록)'와 까닭 한 줄이 말풍선으로 나와.\n5곳을 다 확인하면 '태풍 때 우리 가족이 모일 곳'을 한 곳 골라 별을 표시하는 마무리 화면을 넣어 줘.\n[우리 가족 맞춤] 평면도는 1층 주택이야. 장소 5곳: 할머니 방(약과 손전등 두는 곳), 현관 문턱(미끄러짐 조심), 창가 침대(창에서 먼 곳으로 옮기기), 부엌(불 쓰지 않기), 거실(가족이 모이는 곳). 글자를 아주 크게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 28, "concept": "우리 집 안전 지도", "ci": 5, "fshort": "맞벌이·아이 둘", "flong": "맞벌이 · 집에 있는 아이 둘", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 우리 집 안전 지도 · 맞벌이·아이 둘\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 부모님이 두 분 다 일하셔서 낮에 5학년 언니(형)와 2학년 동생 둘만 집에 있을 때가 많은 가족이야. 어른이 없을 때 아이 둘이 스스로 할 수 있는 일과 부모님께 연락하는 순서를 넣어 줘.\n가상의 우리 집 평면도를 위에서 내려다본 그림으로 코드로 그려 줘(실제 주소나 우리 집 구조는 넣지 않아).\n평면도 위에 장소 표시 5개가 반짝이고, 누르면 '위험해요(빨강)' 또는 '안전해요(초록)'와 까닭 한 줄이 말풍선으로 나와.\n5곳을 다 확인하면 '태풍 때 우리 가족이 모일 곳'을 한 곳 골라 별을 표시하는 마무리 화면을 넣어 줘.\n[우리 가족 맞춤] 평면도는 아파트야. 장소 5곳: 현관(문 잠그기), 거실 큰 창(멀리 떨어지기), 부엌(불 쓰지 않기), 안쪽 방(둘이 함께 있을 곳), 냉장고 앞(부모님 연락 순서 붙여 두기).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 29, "concept": "우리 집 안전 지도", "ci": 5, "fshort": "산 아래 주택", "flong": "산 아래 주택", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 우리 집 안전 지도 · 산 아래 주택\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 산 바로 아래 주택에 사는 가족이야. 집 뒤에 축대와 작은 계곡이 있어. 비가 많이 올 때 산과 계곡 쪽에서 생길 수 있는 위험을 꼭 넣어 줘.\n가상의 우리 집 평면도를 위에서 내려다본 그림으로 코드로 그려 줘(실제 주소나 우리 집 구조는 넣지 않아).\n평면도 위에 장소 표시 5개가 반짝이고, 누르면 '위험해요(빨강)' 또는 '안전해요(초록)'와 까닭 한 줄이 말풍선으로 나와.\n5곳을 다 확인하면 '태풍 때 우리 가족이 모일 곳'을 한 곳 골라 별을 표시하는 마무리 화면을 넣어 줘.\n[우리 가족 맞춤] 평면도는 산 아래 주택과 마당이야. 장소 5곳: 집 뒤 축대(위험, 가까이 가지 않기), 산 쪽 창문(떨어지기), 마당 배수구(미리 치우기), 마당 물건(날아가지 않게 치우기), 산 반대쪽 방(안전).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 30, "concept": "우리 집 안전 지도", "ci": 5, "fshort": "한국어가 서툰 가족", "flong": "한국어가 서툰 가족", "stars": 3, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 우리 집 안전 지도 · 한국어가 서툰 가족\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 한국에 온 지 얼마 안 되어 엄마가 한국어를 아직 어려워하시는 가족이야. 쉬운 한국어로 짧게 쓰고, 그림 아이콘을 함께 넣고, 영어로 바꿔 보는 [English] 단추를 넣어 줘.\n가상의 우리 집 평면도를 위에서 내려다본 그림으로 코드로 그려 줘(실제 주소나 우리 집 구조는 넣지 않아).\n평면도 위에 장소 표시 5개가 반짝이고, 누르면 '위험해요(빨강)' 또는 '안전해요(초록)'와 까닭 한 줄이 말풍선으로 나와.\n5곳을 다 확인하면 '태풍 때 우리 가족이 모일 곳'을 한 곳 골라 별을 표시하는 마무리 화면을 넣어 줘.\n[우리 가족 맞춤] 평면도는 빌라 2층이야. 장소 5곳마다 그림 기호, 쉬운 한국어 이름, 영어 이름을 함께 보여 줘: 현관, 큰 창, 부엌, 안쪽 방, 신발장(대피 가방 두는 곳).\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 31, "concept": "큰 글씨 태풍 알림", "ci": 6, "fshort": "바닷가 1층", "flong": "바닷가 1층 집 · 다섯 살 동생", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 큰 글씨 태풍 알림 · 바닷가 1층\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 바닷가 가까운 아파트 1층에 사는 가족이야. 다섯 살 동생이 있어서 글자를 잘 못 읽어. 동생도 알아볼 수 있게 글보다 그림 아이콘을 크게 써 줘.\n화면에 아주 큰 단추 3개만 세로로 놓아 줘. 단추마다 큰 그림 아이콘과 짧은 글이 있어.\n단추를 누르면 화면 가득 행동 요령이 큰 글씨로 나오고, 브라우저의 읽어 주기 기능으로 한국어 소리 안내를 해 줘. [처음으로] 단추도 커야 해.\n맨 위에 [글자 더 크게] [글자 작게] 단추를 넣어 줘.\n[우리 가족 맞춤] 단추 3개: [🌊 높은 곳으로] [👟 신발 신기] [🤝 손 꼭 잡기]. 다섯 살 동생이 그림만 보고도 알 수 있게 아이콘을 아주 크게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 32, "concept": "큰 글씨 태풍 알림", "ci": 6, "fshort": "고층·반려견", "flong": "고층 아파트 · 반려견", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 큰 글씨 태풍 알림 · 고층·반려견\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 아파트 25층에 사는 가족이고 반려견 한 마리를 키워. 강아지를 챙기는 일과 높은 층에서 조심할 일을 꼭 넣어 줘.\n화면에 아주 큰 단추 3개만 세로로 놓아 줘. 단추마다 큰 그림 아이콘과 짧은 글이 있어.\n단추를 누르면 화면 가득 행동 요령이 큰 글씨로 나오고, 브라우저의 읽어 주기 기능으로 한국어 소리 안내를 해 줘. [처음으로] 단추도 커야 해.\n맨 위에 [글자 더 크게] [글자 작게] 단추를 넣어 줘.\n[우리 가족 맞춤] 단추 3개: [🪟 창문에서 멀리] [🐶 강아지 챙기기] [🪜 계단으로 다니기].\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 33, "concept": "큰 글씨 태풍 알림", "ci": 6, "fshort": "할머니·약", "flong": "할머니와 함께 · 매일 먹는 약", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 큰 글씨 태풍 알림 · 할머니·약\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 할머니와 함께 사는 가족이야. 할머니는 매일 약을 드시고 작은 글씨를 읽기 어려워하셔. 글자는 아주 크게, 단추는 적게, 누르면 소리로도 읽어 주게 해 줘.\n화면에 아주 큰 단추 3개만 세로로 놓아 줘. 단추마다 큰 그림 아이콘과 짧은 글이 있어.\n단추를 누르면 화면 가득 행동 요령이 큰 글씨로 나오고, 브라우저의 읽어 주기 기능으로 한국어 소리 안내를 해 줘. [처음으로] 단추도 커야 해.\n맨 위에 [글자 더 크게] [글자 작게] 단추를 넣어 줘.\n[우리 가족 맞춤] 단추 3개: [💊 약 챙기기] [🏠 집에 있기] [📞 가족에게 전화하기]. 글자 크기는 화면에서 가장 크게, 소리는 천천히.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 34, "concept": "큰 글씨 태풍 알림", "ci": 6, "fshort": "맞벌이·아이 둘", "flong": "맞벌이 · 집에 있는 아이 둘", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 큰 글씨 태풍 알림 · 맞벌이·아이 둘\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 부모님이 두 분 다 일하셔서 낮에 5학년 언니(형)와 2학년 동생 둘만 집에 있을 때가 많은 가족이야. 어른이 없을 때 아이 둘이 스스로 할 수 있는 일과 부모님께 연락하는 순서를 넣어 줘.\n화면에 아주 큰 단추 3개만 세로로 놓아 줘. 단추마다 큰 그림 아이콘과 짧은 글이 있어.\n단추를 누르면 화면 가득 행동 요령이 큰 글씨로 나오고, 브라우저의 읽어 주기 기능으로 한국어 소리 안내를 해 줘. [처음으로] 단추도 커야 해.\n맨 위에 [글자 더 크게] [글자 작게] 단추를 넣어 줘.\n[우리 가족 맞춤] 단추 3개: [📱 부모님께 문자] [🚪 문 잠그고 집에 있기] [🔌 전기 만지지 않기]. 2학년 동생도 읽을 수 있게 쉬운 낱말로.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 35, "concept": "큰 글씨 태풍 알림", "ci": 6, "fshort": "산 아래 주택", "flong": "산 아래 주택", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 큰 글씨 태풍 알림 · 산 아래 주택\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 산 바로 아래 주택에 사는 가족이야. 집 뒤에 축대와 작은 계곡이 있어. 비가 많이 올 때 산과 계곡 쪽에서 생길 수 있는 위험을 꼭 넣어 줘.\n화면에 아주 큰 단추 3개만 세로로 놓아 줘. 단추마다 큰 그림 아이콘과 짧은 글이 있어.\n단추를 누르면 화면 가득 행동 요령이 큰 글씨로 나오고, 브라우저의 읽어 주기 기능으로 한국어 소리 안내를 해 줘. [처음으로] 단추도 커야 해.\n맨 위에 [글자 더 크게] [글자 작게] 단추를 넣어 줘.\n[우리 가족 맞춤] 단추 3개: [⛰️ 산 쪽에서 떨어지기] [🎒 대피 가방 들기] [📢 마을 방송 듣기].\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 36, "concept": "큰 글씨 태풍 알림", "ci": 6, "fshort": "한국어가 서툰 가족", "flong": "한국어가 서툰 가족", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 큰 글씨 태풍 알림 · 한국어가 서툰 가족\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 한국에 온 지 얼마 안 되어 엄마가 한국어를 아직 어려워하시는 가족이야. 쉬운 한국어로 짧게 쓰고, 그림 아이콘을 함께 넣고, 영어로 바꿔 보는 [English] 단추를 넣어 줘.\n화면에 아주 큰 단추 3개만 세로로 놓아 줘. 단추마다 큰 그림 아이콘과 짧은 글이 있어.\n단추를 누르면 화면 가득 행동 요령이 큰 글씨로 나오고, 브라우저의 읽어 주기 기능으로 한국어 소리 안내를 해 줘. [처음으로] 단추도 커야 해.\n맨 위에 [글자 더 크게] [글자 작게] 단추를 넣어 줘.\n[우리 가족 맞춤] 단추 3개: [🏠 밖에 나가지 않아요] [🎒 가방 챙겨요] [📱 문자 확인해요]. 단추마다 영어 문장도 작게 넣고, 소리 안내는 한국어 다음에 영어로 해 줘.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 37, "concept": "태풍이 지나간 뒤 체크", "ci": 7, "fshort": "바닷가 1층", "flong": "바닷가 1층 집 · 다섯 살 동생", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍이 지나간 뒤 체크 · 바닷가 1층\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 바닷가 가까운 아파트 1층에 사는 가족이야. 다섯 살 동생이 있어서 글자를 잘 못 읽어. 동생도 알아볼 수 있게 글보다 그림 아이콘을 크게 써 줘.\n'태풍이 지나간 뒤' 체크리스트 앱이야. 할 일 카드 6개가 위에서부터 차례로 놓여 있어.\n카드를 누르면 체크 표시와 함께 까닭 한 줄이 펼쳐지고, 위쪽 진행 막대가 차올라.\n6개를 다 체크하면 '이웃에게 안부 묻기' 카드가 마지막으로 나타나고, 다 끝나면 '우리 가족 회복 완료!' 화면이 나와.\n[우리 가족 맞춤] 할 일 6개: 물에 젖은 전기 제품 만지지 않기, 바닷가와 방파제에 가지 않기, 웅덩이에서 놀지 않기, 집 안 물기를 닦을 때 장갑 끼기, 동생과 손 씻기, 냉장고 음식 확인하기.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 38, "concept": "태풍이 지나간 뒤 체크", "ci": 7, "fshort": "고층·반려견", "flong": "고층 아파트 · 반려견", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍이 지나간 뒤 체크 · 고층·반려견\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 아파트 25층에 사는 가족이고 반려견 한 마리를 키워. 강아지를 챙기는 일과 높은 층에서 조심할 일을 꼭 넣어 줘.\n'태풍이 지나간 뒤' 체크리스트 앱이야. 할 일 카드 6개가 위에서부터 차례로 놓여 있어.\n카드를 누르면 체크 표시와 함께 까닭 한 줄이 펼쳐지고, 위쪽 진행 막대가 차올라.\n6개를 다 체크하면 '이웃에게 안부 묻기' 카드가 마지막으로 나타나고, 다 끝나면 '우리 가족 회복 완료!' 화면이 나와.\n[우리 가족 맞춤] 할 일 6개: 깨진 유리가 있는지 어른과 확인하기, 베란다에 고인 물 빼기, 강아지 산책은 떨어진 전선을 피해서 하기, 엘리베이터가 움직이는지 확인하기, 창틀 확인하기, 냉장고 음식 확인하기.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 39, "concept": "태풍이 지나간 뒤 체크", "ci": 7, "fshort": "할머니·약", "flong": "할머니와 함께 · 매일 먹는 약", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍이 지나간 뒤 체크 · 할머니·약\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 할머니와 함께 사는 가족이야. 할머니는 매일 약을 드시고 작은 글씨를 읽기 어려워하셔. 글자는 아주 크게, 단추는 적게, 누르면 소리로도 읽어 주게 해 줘.\n'태풍이 지나간 뒤' 체크리스트 앱이야. 할 일 카드 6개가 위에서부터 차례로 놓여 있어.\n카드를 누르면 체크 표시와 함께 까닭 한 줄이 펼쳐지고, 위쪽 진행 막대가 차올라.\n6개를 다 체크하면 '이웃에게 안부 묻기' 카드가 마지막으로 나타나고, 다 끝나면 '우리 가족 회복 완료!' 화면이 나와.\n[우리 가족 맞춤] 할 일 6개: 할머니 몸 상태 여쭤보기, 약이 얼마나 남았는지 확인하기, 미끄러운 바닥 닦기, 정전이었다면 냉장고 음식 확인하기, 다니는 병원이 문을 여는지 알아보기, 이웃 어르신 안부 여쭙기. 글자를 아주 크게.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 40, "concept": "태풍이 지나간 뒤 체크", "ci": 7, "fshort": "맞벌이·아이 둘", "flong": "맞벌이 · 집에 있는 아이 둘", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍이 지나간 뒤 체크 · 맞벌이·아이 둘\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 부모님이 두 분 다 일하셔서 낮에 5학년 언니(형)와 2학년 동생 둘만 집에 있을 때가 많은 가족이야. 어른이 없을 때 아이 둘이 스스로 할 수 있는 일과 부모님께 연락하는 순서를 넣어 줘.\n'태풍이 지나간 뒤' 체크리스트 앱이야. 할 일 카드 6개가 위에서부터 차례로 놓여 있어.\n카드를 누르면 체크 표시와 함께 까닭 한 줄이 펼쳐지고, 위쪽 진행 막대가 차올라.\n6개를 다 체크하면 '이웃에게 안부 묻기' 카드가 마지막으로 나타나고, 다 끝나면 '우리 가족 회복 완료!' 화면이 나와.\n[우리 가족 맞춤] 할 일 6개: 부모님께 '괜찮아요' 문자 보내기, 떨어진 전선 가까이 가지 않기, 학교 등교 안내 확인하기, 냉장고 음식 확인하기, 창문 확인하기, 친구에게 안부 묻기.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 41, "concept": "태풍이 지나간 뒤 체크", "ci": 7, "fshort": "산 아래 주택", "flong": "산 아래 주택", "stars": 1, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍이 지나간 뒤 체크 · 산 아래 주택\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 산 바로 아래 주택에 사는 가족이야. 집 뒤에 축대와 작은 계곡이 있어. 비가 많이 올 때 산과 계곡 쪽에서 생길 수 있는 위험을 꼭 넣어 줘.\n'태풍이 지나간 뒤' 체크리스트 앱이야. 할 일 카드 6개가 위에서부터 차례로 놓여 있어.\n카드를 누르면 체크 표시와 함께 까닭 한 줄이 펼쳐지고, 위쪽 진행 막대가 차올라.\n6개를 다 체크하면 '이웃에게 안부 묻기' 카드가 마지막으로 나타나고, 다 끝나면 '우리 가족 회복 완료!' 화면이 나와.\n[우리 가족 맞춤] 할 일 6개: 계곡과 하천에 가까이 가지 않기, 축대나 땅이 갈라진 곳을 보면 어른께 알리기, 배수구가 막혔는지 보기, 산길로 다니지 않기, 마을 방송 듣기, 냉장고 음식 확인하기.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}, {"n": 42, "concept": "태풍이 지나간 뒤 체크", "ci": 7, "fshort": "한국어가 서툰 가족", "flong": "한국어가 서툰 가족", "stars": 2, "body": "[앱 맨 위 띠] 앱 맨 위에 진한 남색 띠를 두고 흰 글씨로 \"잇:다 AI 러닝랩 | 우리 가족을 지키는 태풍 대비 앱 프로젝트\"를 써 줘. 그 바로 아래 하늘색 띠에 작은 글씨로 \"5학년 ○반 ○○모둠 · 태풍이 지나간 뒤 체크 · 한국어가 서툰 가족\"을 넣어 줘. 이 두 띠는 어느 화면에서도 항상 맨 위에 보여야 해.\n[사용자] 이 앱을 쓰는 사람은 한국에 온 지 얼마 안 되어 엄마가 한국어를 아직 어려워하시는 가족이야. 쉬운 한국어로 짧게 쓰고, 그림 아이콘을 함께 넣고, 영어로 바꿔 보는 [English] 단추를 넣어 줘.\n'태풍이 지나간 뒤' 체크리스트 앱이야. 할 일 카드 6개가 위에서부터 차례로 놓여 있어.\n카드를 누르면 체크 표시와 함께 까닭 한 줄이 펼쳐지고, 위쪽 진행 막대가 차올라.\n6개를 다 체크하면 '이웃에게 안부 묻기' 카드가 마지막으로 나타나고, 다 끝나면 '우리 가족 회복 완료!' 화면이 나와.\n[우리 가족 맞춤] 할 일 6개: 재난문자 다시 읽기, 번역한 안내를 가족과 다시 확인하기, 그림 카드로 할 일 확인하기, 떨어진 전선 피하기, 동네 안내 게시판 보기, 냉장고 음식 확인하기. [English] 단추.\n[근거와 안전] 화면 맨 아래에 \"행동 요령 근거: 행정안전부 국민행동요령(태풍) · 우리 모둠이 다시 확인함\" 한 줄과 \"AI의 도움을 받아 만든 앱이에요\" 표시를 넣어 줘. 이름, 주소, 전화번호 같은 개인정보는 입력받지 마.\n[화면] 크롬북과 전자칠판에서 잘 보이게 글자와 단추를 크게 하고, 한 화면 안에 들어가게 만들어 줘. 그림은 이모지나 코드로 그린 그림만 써 줘."}], "fixes": ["[가 · 근거] 행동 요령 문장마다 끝에 '(근거: 행정안전부 국민행동요령)'을 붙여 줘. 우리 모둠이 아직 확인하지 못한 문장은 회색 글씨로 바꾸고 '확인 필요' 꼬리표를 달아 줘.", "[가 · 근거] '(고칠 문장)'을 '(공식 자료에 맞게 고친 문장)'으로 바꿔 줘. 다른 부분은 그대로 둬.", "[가 · 근거] 화면 맨 아래에 '참고한 자료' 칸을 만들고, 우리가 확인한 자료 이름 2개를 적어 줘: (자료 이름 1), (자료 이름 2).", "[나 · 사용자] (사용자)가 쓰기 쉽게 글자를 지금보다 두 배 크게 하고, 단추는 꼭 필요한 3개만 남겨 줘.", "[나 · 사용자] 글자를 잘 못 읽는 사람도 알 수 있게 단추마다 큰 그림 아이콘을 넣어 줘.", "[나 · 사용자] 단추를 누르면 안내 문장을 브라우저 읽어 주기 기능으로 천천히 읽어 주게 해 줘.", "[나 · 사용자] 친구가 써 보고 '(불편했던 점)'이라고 말했어. 이 점을 고쳐 줘.", "[다 · 데이터] 풍속(m/s)이나 비의 양(mm) 숫자를 화면에 크게 보여 주고, 숫자가 커질수록 막대 색이 초록 → 노랑 → 빨강으로 바뀌게 해 줘.", "[다 · 데이터] 우리 모둠이 조사한 숫자 '(숫자와 단위, 출처)'를 화면에 넣고, 이 숫자가 왜 중요한지 한 줄 설명을 붙여 줘.", "[공통] 처음 화면에 '이 앱 쓰는 법' 3줄과 [시작하기] 단추를 넣어 줘. 다 끝난 화면에는 [다시 하기] 단추를 넣어 줘."]}</script>
+<script>
+'use strict';
+/* ===== 데이터: prompts42.md 원문 (한 글자도 바꾸지 않음) ===== */
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const PROMPTS = DATA.prompts;   // 42개 {n, concept, ci, fshort, flong, stars, body}
+const FIXES = DATA.fixes;       // 고쳐 달라는 프롬프트 10 (원문 한 줄씩)
+
+const FAMILIES = [
+  {short:'바닷가 1층', img:'family-seaside'},
+  {short:'고층·반려견', img:'family-highrise'},
+  {short:'할머니·약', img:'family-grandma'},
+  {short:'맞벌이·아이 둘', img:'family-twokids'},
+  {short:'산 아래 주택', img:'family-mountain'},
+  {short:'한국어가 서툰 가족', img:'family-language'},
+].map((f,i)=>{
+  const p = PROMPTS.find(x=>x.ci===1 && x.fshort===f.short);
+  const user = p.body.split('\n').find(l=>l.startsWith('[사용자] ')).slice(6);
+  const worry = user.slice(0, user.indexOf('. ')+1 || user.length);
+  return {...f, i, long:p.flong, worry};
+});
+const CONCEPTS = [
+  ['태풍 모드 스위치','concept-switch','평소엔 날씨 앱, 스위치를 켜면 태풍 단계별 미션 카드가 나와요.'],
+  ['바람 세기 체험기','concept-wind','풍속 막대(0~35m/s)를 올리면 우리 집 주변 장면이 달라져요.'],
+  ['진짜일까? 태풍 소문 판별기','concept-rumor','태풍 소문 카드 6장을 [진짜] [가짜]로 가려내는 퀴즈예요.'],
+  ['3분 비상 가방 챌린지','concept-bag','3분 안에 물건 카드 12개 가운데 비상 가방에 넣을 것을 골라요.'],
+  ['우리 집 안전 지도','concept-map','가상의 우리 집 평면도를 위에서 내려다본 그림으로 보여 줘요.'],
+  ['큰 글씨 태풍 알림','concept-bigalert','아주 큰 단추 3개로 지금 할 일을 알려 줘요.'],
+  ['태풍이 지나간 뒤 체크','concept-after','태풍이 지나간 뒤 할 일 카드 6개를 차례로 확인해요.'],
+].map(([name,img,intro],i)=>({name,img,intro,i}));
+const promptOf = (fi,ci)=>PROMPTS.find(p=>p.ci===ci+1 && p.fshort===FAMILIES[fi].short);
+
+/* 소문 카드: 그 가족의 '진짜일까? 태풍 소문 판별기' 프롬프트 원문에서 가져옴 */
+function rumorsOf(fi){
+  const line = promptOf(fi,2).body.split('\n').find(l=>l.includes('소문 카드 6장:'));
+  return [...line.matchAll(/[①②③④⑤⑥] (.+?)\((진짜|가짜)\)/g)].map(m=>({q:m[1], a:m[2]}));
+}
+
+/* 우리 가족 미션 */
+const SPOTS = [
+  {id:'w1', name:'거실 큰 창문', x:25.5, y:6.5},
+  {id:'ve', name:'바깥 베란다', x:6.5, y:50},
+  {id:'lv', name:'거실 가운데', x:28, y:48},
+  {id:'st', name:'지하로 가는 계단', x:48, y:63},
+  {id:'dr', name:'현관', x:45.5, y:89},
+  {id:'ba', name:'화장실', x:77, y:22},
+  {id:'w2', name:'침실 창문', x:74, y:87},
+];
+const REASONS = ['유리가 깨질 수 있어요','물이 들어올 수 있어요','물건이 날아올 수 있어요','전기가 위험해요'];
+const ITEMS = ['물','손전등','구급약','건전지','비옷','휴대용 라디오','마스크','물티슈','간식','담요','곰 인형','게임기'];
+const BAG_MAX = 6;
+const PEOPLE = ['엄마','아빠','이웃 어른','119(위급할 때)'];
+const FIRST_REASONS = ['가장 빨리 올 수 있어요','전화를 잘 받아요','가까이 있어요','위급한 일이라서요'];
+const FIRST_WHY_CLAUSE = {'가장 빨리 올 수 있어요':'가장 빨리 올 수 있어서','전화를 잘 받아요':'전화를 잘 받아서','가까이 있어요':'가까이 있어서','위급한 일이라서요':'위급한 일이라서'};
+const PROMISES = ['이름, 학교, 주소, 전화번호를 넣지 않았어요.','AI가 만든 앱은 초안이라고 생각해요.',"'AI 도움' 표시를 넣었어요.",'요청한 문장을 기록지에 남겼어요.'];
+const BLANKS = ['공식 자료에 맞게 고친 문장','숫자와 단위, 출처','불편했던 점','고칠 문장','자료 이름 1','자료 이름 2','사용자'];
+const FIX_TABS = [
+  {k:'가', tag:'[가 · 근거]', tip:'가 근거 확인: 국민행동요령과 한 줄씩 대조(활동지 ③-7 1번)'},
+  {k:'나', tag:'[나 · 사용자]', tip:'나 사용자 시험: 다른 모둠의 붙임 쪽지(활동지 ③-7 2번)'},
+  {k:'다', tag:'[다 · 데이터]', tip:'다 숫자 확인: 풍속(m/s)·강수량(mm)을 단위와 함께'},
+  {k:'공통', tag:'[공통]', tip:'앱 처음 화면과 끝 화면을 다듬어요.'},
+];
+const STEPS = [
+  {key:'family', label:'1 가족', badge:'I', screen:'family'},
+  {key:'concept', label:'2 콘셉트', badge:'T', screen:'concept'},
+  {key:'prompt', label:'3 프롬프트', badge:'D', screen:'prompt'},
+  {key:'fix', label:'4 고치기', badge:'A', screen:'fix'},
+];
+
+/* ===== 저장 (그 기기 안에만) ===== */
+const KEY = 'itda-hi1-app-workshop-v1';
+const fresh = ()=>({cls:'',grp:'',family:null,concept:null,hazards:{},bag:[],people:[],firstWhy:'',extra:'',
+  stamps:{},promise:[false,false,false,false],fills:{},copied:{},tab:'가',mtab:0,
+  duel:{fam:null,grp:1,pair:1},seen:{},codes:[],finaleShown:false,screen:'home',muted:false,big:false});
+let S = fresh();
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(fresh(), JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ===== 소리 (Web Audio) ===== */
+let AC = null;
+function ac(){ if(S.muted) return null; try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){ AC=null; } return AC; }
+function tone(f,d,type='sine',v=.18,slide=0,delay=0){
+  const a=ac(); if(!a) return; const t=a.currentTime+delay;
+  const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),t+d);
+  g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+.02);
+}
+function noise(d,from,to,v=.25,q=1){
+  const a=ac(); if(!a) return; const t=a.currentTime;
+  const b=a.createBuffer(1,Math.floor(a.sampleRate*d),a.sampleRate), ch=b.getChannelData(0);
+  for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1;
+  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=q;
+  f.frequency.setValueAtTime(from,t); f.frequency.exponentialRampToValueAtTime(to,t+d);
+  const g=a.createGain(); g.gain.setValueAtTime(.001,t); g.gain.linearRampToValueAtTime(v,t+d*.3); g.gain.exponentialRampToValueAtTime(.001,t+d);
+  s.connect(f).connect(g).connect(a.destination); s.start(t);
+}
+const SFX = {
+  click(){ tone(880,.06,'square',.06); },
+  flip(){ noise(.25,600,3000,.18,.8); tone(520,.12,'triangle',.08,300,.05); },
+  stamp(){ tone(140,.22,'sine',.35,-60); noise(.12,400,200,.25,2); },
+  good(){ tone(660,.12,'triangle',.15); tone(990,.2,'triangle',.15,0,.1); },
+  bad(){ tone(220,.25,'sawtooth',.08,-80); },
+  pop(){ tone(500,.1,'sine',.15,400); },
+  wind(){ noise(2.6,200,900,.3,.6); setTimeout(()=>noise(2,900,250,.2,.6),900); },
+};
+
+/* ===== 도움 함수 ===== */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pic(src,label,cls=''){ return `<span class="pic ${cls}" data-pic="${src}" data-label="${esc(label)}"></span>`; }
+const MISSING=new Set(); // 아직 없는 그림은 한 번만 불러 봄
+function hydratePics(root=document){
+  root.querySelectorAll('.pic[data-pic]:not(.ready)').forEach(el=>{
+    el.classList.add('ready');
+    const lb0=()=>{ const lb=document.createElement('i'); lb.className='ph-label'; lb.textContent=el.dataset.label; el.appendChild(lb); };
+    if(MISSING.has(el.dataset.pic)){ el.classList.add('ph'); lb0(); return; }
+    const im=new Image(); im.alt=''; im.decoding='async';
+    im.onerror=()=>{ MISSING.add(el.dataset.pic); im.remove(); el.classList.add('ph'); };
+    im.src=el.dataset.pic; el.appendChild(im);
+    const lb=document.createElement('i'); lb.className='ph-label'; lb.textContent=el.dataset.label; el.appendChild(lb);
+  });
+}
+function starStr(n){ return '★'.repeat(n); }
+function cleanCls(v){ return String(v||'').trim().replace(/\s+/g,'').replace(/반$/,'').slice(0,6); }
+function cleanGrp(v){ return String(v||'').trim().replace(/\s+/g,'').replace(/모둠$/,'').slice(0,6); }
+function fillWho(text){
+  let t = text;
+  if(S.cls) t = t.split('5학년 ○반').join('5학년 '+S.cls+'반');
+  if(S.grp) t = t.split('○○모둠').join(S.grp+'모둠');
+  return t;
+}
+function designLine(){
+  const parts = [];
+  const hz = SPOTS.filter(s=>S.hazards[s.id]).map(s=>`${s.name}(${S.hazards[s.id]})`);
+  if(hz.length) parts.push('위험한 곳: '+hz.join(', '));
+  if(S.bag.length) parts.push('비상 가방: '+S.bag.map(i=>ITEMS[i]).join(', '));
+  if(S.people.length) parts.push('연락할 차례: '+S.people.map((p,k)=>`${k+1} ${PEOPLE[p]}`).join(' → ')+(S.firstWhy?` (1번은 ${FIRST_WHY_CLAUSE[S.firstWhy]||S.firstWhy})`:''));
+  const ex = S.extra.trim();
+  if(ex) parts.push('더하고 싶은 것: '+ex);
+  return parts.length ? '[우리 설계] '+parts.join(' / ') : '';
+}
+function finalPrompt(){
+  const p = promptOf(S.family,S.concept); if(!p) return '';
+  const line = designLine();
+  return fillWho(p.body) + (line ? '\n'+line : '');
+}
+let toastT=null;
+function toast(msg,stampImg){
+  const t=$('#toast'); t.innerHTML=(stampImg?pic('assets/'+stampImg+'.webp',stampImg):'')+`<span>${esc(msg)}</span>`;
+  hydratePics(t); t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2600);
+}
+async function copyText(text, selectEl){
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
+  try{
+    const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0'; document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); if(ok) return true;
+  }catch(e){}
+  if(selectEl){ const r=document.createRange(); r.selectNodeContents(selectEl); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+  toast('Ctrl+C를 눌러 복사하세요'); return false;
+}
+function stamp(key){
+  if(S.stamps[key]) return false;
+  S.stamps[key]=true; save(); SFX.stamp(); renderChrome();
+  if(['family','concept','prompt','fix'].every(k=>S.stamps[k]) && !S.finaleShown){ S.finaleShown=true; save(); setTimeout(showFinale,1300); }
+  return true;
+}
+function showFinale(){ $('#toast').hidden=true; const f=$('#finale'); f.hidden=false; hydratePics(f); SFX.wind(); $('#finale-close').focus(); }
+
+/* ===== 화면 이동 ===== */
+function go(screen){
+  if(screen==='mission' && S.family==null) screen='family';
+  if((screen==='concept') && S.family==null) screen='family';
+  if((screen==='prompt'||screen==='fix') && (S.family==null||S.concept==null)) screen = S.family==null?'family':'concept';
+  S.screen=screen; save();
+  document.querySelectorAll('.screen').forEach(s=>s.hidden = s.id!=='s-'+screen);
+  ({home:rHome,family:rFamily,mission:rMission,concept:rConcept,prompt:rPrompt,fix:rFix,duel:rDuel,teacher:rTeacher})[screen]();
+  hydratePics($('#s-'+screen));
+  renderChrome();
+  $('#b-teacher').hidden = screen!=='home';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function renderChrome(){
+  const cur = {family:0,mission:0,concept:1,prompt:2,fix:3,duel:3}[S.screen];
+  $('#steps').innerHTML = STEPS.map((st,i)=>`${i?'<li class="arrow" aria-hidden="true">→</li>':''}<li class="${i===cur?'is-now':''} ${S.stamps[st.key]?'is-done':''}" ${i===cur?'aria-current="step"':''}><button type="button" data-step="${st.screen}"><img class="itda-badge" src="../../_shared/brand/itda-${st.badge}.webp" alt=""><span>${st.label}</span></button></li>`).join('');
+  const sb=[['family','가족'],['concept','콘셉트'],['prompt','복사'],['fix','고치기'],['promise','AI 약속']];
+  $('#stampboard').innerHTML = '<b>도장판</b>'+sb.map(([k,l])=>`<span class="pic ${S.stamps[k]?'on':''}" data-pic="assets/stamp-${k}.webp" data-label="${l}" title="${l} 도장" role="img" aria-label="${l} 도장 ${S.stamps[k]?'받음':'아직'}"></span>`).join('');
+  hydratePics($('.stepbar'));
+  const snd=$('#b-sound'); snd.setAttribute('aria-pressed',S.muted); snd.querySelector('span').textContent=S.muted?'소리 켜기':'소리 끄기';
+  $('#i-sound').src='../../_shared/ui/icon-sound-'+(S.muted?'off':'on')+'.webp';
+  $('#b-big').setAttribute('aria-pressed',S.big); document.body.classList.toggle('big',S.big);
+}
+
+/* 1 처음 화면 */
+function rHome(){
+  $('#s-home').innerHTML = `
+  <div class="home">
+    <div>
+      <img class="itda-sign" src="assets/title-app.webp" alt="태풍 대비 앱 공방">
+      <ol class="howto">
+        <li><b>①</b>가족 상황 카드 고르기</li>
+        <li><b>②</b>앱 콘셉트 고르기</li>
+        <li><b>③</b>프롬프트 복사해서 캔바 코드에 붙여 넣기</li>
+      </ol>
+      <div class="who">
+        <label>반<input id="in-cls" inputmode="numeric" maxlength="6" placeholder="3반" value="${esc(S.cls?S.cls+'반':'')}" autocomplete="off"></label>
+        <label>모둠<input id="in-grp" maxlength="6" placeholder="2모둠" value="${esc(S.grp?S.grp+'모둠':'')}" autocomplete="off"></label>
+        <button class="itda-btn btn-yellow" id="b-start" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">시작하기</button>
+      </div>
+      <p class="muted itda-small">이름은 쓰지 않아요. 반과 모둠만 써요.</p>
+    </div>
+    <div class="hello">
+      ${pic('assets/baram-talk.webp','baram-talk')}
+      <div class="bubble">우리 가족에게 꼭 맞는 태풍 대비 앱을 함께 설계해요!</div>
+    </div>
+  </div>`;
+  $('#b-start').onclick=()=>{ SFX.click(); S.cls=cleanCls($('#in-cls').value); S.grp=cleanGrp($('#in-grp').value); save(); go('family'); };
+}
+
+/* 2 가족 상황 고르기 */
+let flipped = new Set();
+function rFamily(){
+  if(S.family!=null) flipped.add(S.family);
+  $('#s-family').innerHTML = `
+  <h1 class="screen-title"><img class="itda-badge" src="../../_shared/brand/itda-I.webp" alt="">가족 상황 카드를 골라요</h1>
+  <p class="muted">카드를 누르면 뒤집혀서 이 가족이 걱정하는 것이 보여요.</p>
+  <div class="grid-fam">${FAMILIES.map(f=>`
+    <button type="button" class="fcard ${flipped.has(f.i)?'flip':''} ${S.family===f.i?'sel':''}" data-f="${f.i}" aria-pressed="${S.family===f.i}" aria-label="${esc(f.long)}">
+      <span class="in">
+        <span class="face front">${pic('assets/'+f.img+'.webp',f.img)}<b>${esc(f.long)}</b></span>
+        <span class="face back"><small>이 가족이 걱정하는 것</small><p>${esc(f.worry)}</p><b>${esc(f.long)}</b></span>
+      </span>
+    </button>`).join('')}</div>
+  <div class="bottombar">
+    <button class="itda-btn btn-yellow" id="b-fam" type="button" ${S.family==null?'disabled':''}><img class="itda-btn__icon" src="../../_shared/ui/icon-check.webp" alt="">이 가족으로 정하기</button>
+  </div>`;
+  let pick = S.family;
+  document.querySelectorAll('.fcard').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.f; SFX.flip();
+    if(flipped.has(i) && pick===i){ flipped.delete(i); b.classList.remove('flip'); }
+    else { flipped.add(i); b.classList.add('flip'); }
+    pick=i; document.querySelectorAll('.fcard').forEach(c=>{ c.classList.toggle('sel',+c.dataset.f===i); c.setAttribute('aria-pressed',+c.dataset.f===i); });
+    $('#b-fam').disabled=false;
+  });
+  $('#b-fam').onclick=()=>{
+    if(pick==null) return; SFX.click();
+    if(S.family!==pick){ S.hazards={}; S.bag=[]; S.people=[]; S.firstWhy=''; S.mtab=0; }
+    S.family=pick; if(S.duel.fam==null) S.duel.fam=pick; save();
+    const n=stamp('family'); if(n) toast('가족 고르기 도장!','stamp-family');
+    go('mission');
+  };
+}
+
+/* 2-1 우리 가족 미션 */
+function rMission(){
+  const f=FAMILIES[S.family];
+  const done=[Object.keys(S.hazards).length>0, S.bag.length>0, S.people.length===PEOPLE.length];
+  const tabs=['① 위험한 곳 찍기','② 비상 가방 담기','③ 연락할 차례 정하기'];
+  const turn=['2번','3번','4번'][S.mtab];
+  let body='';
+  if(S.mtab===0){
+    const cur = S._spot || null;
+    body = `<div class="mgrid">
+      <div class="plan">${pic('assets/house-plan.webp','house-plan')}
+        ${SPOTS.map(s=>`<button type="button" class="spot ${S.hazards[s.id]?'danger':''} ${cur===s.id?'cur':''}" data-s="${s.id}" style="left:${s.x}%;top:${s.y}%" aria-label="${s.name}${S.hazards[s.id]?' 위험':''}">${S.hazards[s.id]?'!':'?'}</button>`).join('')}
+      </div>
+      <div class="side">
+        <p class="lead" style="margin:0">태풍이 올 때 우리 집에서 위험한 곳을 찍어요.</p>
+        ${cur ? `<div class="card"><b>${SPOTS.find(s=>s.id===cur).name}</b>은(는) 왜 위험할까요?
+          <div class="chips" style="margin-top:8px">${REASONS.map(r=>`<button type="button" class="chip red ${S.hazards[cur]===r?'on':''}" data-r="${esc(r)}">${r}</button>`).join('')}
+          <button type="button" class="chip" data-r="">위험하지 않아요</button></div></div>`
+          : `<p class="note">반짝이는 동그라미를 눌러 보세요. 위험하다고 생각하면 까닭을 꼭 골라요.</p>`}
+        <div><b>우리가 찍은 곳</b><ul class="list">${SPOTS.filter(s=>S.hazards[s.id]).map(s=>`<li>${s.name} — ${S.hazards[s.id]}</li>`).join('')||'<li class="muted">아직 없어요</li>'}</ul></div>
+      </div></div>`;
+  } else if(S.mtab===1){
+    const pos=i=>`background-position:${(i%4)*100/3}% ${Math.floor(i/4)*50}%`;
+    body = `<div class="mgrid">
+      <div><p class="lead" style="margin-top:0">비상 가방에는 <b class="stars-on">${BAG_MAX}개</b>만 들어가요. 우리 가족에게 꼭 필요한 것을 골라요.</p>
+        <div class="items">${ITEMS.map((n,i)=>`<button type="button" class="item ${S.bag.includes(i)?'in':''}" data-i="${i}" aria-pressed="${S.bag.includes(i)}"><span class="spr" style="${pos(i)}"></span><span>${n}</span></button>`).join('')}</div></div>
+      <div class="bag">${pic('assets/emergency-bag.webp','emergency-bag')}
+        <b>${S.bag.length} / ${BAG_MAX}</b>
+        <div class="slots">${Array.from({length:BAG_MAX},(_,k)=>S.bag[k]!=null?`<button type="button" class="slot" data-out="${S.bag[k]}" aria-label="${ITEMS[S.bag[k]]} 빼기"><span class="spr" style="${pos(S.bag[k])}"></span></button>`:`<span class="slot" aria-hidden="true"></span>`).join('')}</div>
+        <p class="itda-small muted" style="margin:0">가방 속 물건을 누르면 다시 빼요.</p>
+      </div></div>`;
+  } else {
+    body = `<p class="lead" style="margin-top:0">태풍 때 연락할 차례를 정해요. 먼저 연락할 사람부터 차례대로 눌러요.</p>
+      <div class="people">${PEOPLE.map((p,i)=>{const k=S.people.indexOf(i);return `<button type="button" class="person ${k>=0?'picked':''}" data-p="${i}">${k>=0?`<span class="num">${k+1}</span>`:''}${p}</button>`;}).join('')}</div>
+      <div class="row" style="margin-top:var(--sp-3)">
+        <button class="itda-btn itda-btn--light btn-sm" id="b-preset" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">차례 다시 정하기</button>
+      </div>
+      ${S.people.length?`<div class="card" style="margin-top:var(--sp-2)"><b>1번 ${PEOPLE[S.people[0]]}에게 먼저 연락하는 까닭은?</b>
+        <div class="chips" style="margin-top:8px">${FIRST_REASONS.map(r=>`<button type="button" class="chip ${S.firstWhy===r?'on':''}" data-w="${r}">${r}</button>`).join('')}</div></div>`:''}`;
+  }
+  const line=designLine();
+  $('#s-mission').innerHTML = `
+  <h1 class="screen-title"><img class="itda-badge" src="../../_shared/brand/itda-I.webp" alt="">우리 가족 미션 <span class="badge">${pic('assets/'+f.img+'.webp',f.img)}${esc(f.long)}</span></h1>
+  <div class="mtabs">${tabs.map((t,i)=>`<button type="button" class="mtab ${i===S.mtab?'now':''} ${done[i]?'done':''}" data-m="${i}"><span class="ok">✓</span>${t}</button>`).join('')}</div>
+  <p><span class="turn"><img src="../../_shared/ui/icon-hand.webp" alt="" style="height:1.3em">이번엔 모둠 ${turn} 친구가 눌러요</span></p>
+  ${body}
+  <div class="design"><b>프롬프트 맨 끝에 붙을 줄</b><br>${line?esc(line):'미션을 하면 여기에 [우리 설계] 줄이 생겨요.'}</div>
+  <div class="bottombar">
+    ${S.mtab>0?`<button class="itda-btn itda-btn--light" id="b-mprev" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-prev.webp" alt="">앞 미션</button>`:''}
+    ${S.mtab<2?`<button class="itda-btn" id="b-mnext" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">다음 미션</button>`
+      :`<button class="itda-btn btn-yellow" id="b-toconcept" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">콘셉트 고르러 가기</button>`}
+  </div>`;
+  hydratePics($('#s-mission'));
+  const re=()=>{ save(); rMission(); };
+  document.querySelectorAll('.mtab').forEach(b=>b.onclick=()=>{ SFX.click(); S.mtab=+b.dataset.m; S._spot=null; re(); });
+  document.querySelectorAll('.spot').forEach(b=>b.onclick=()=>{ SFX.pop(); S._spot=b.dataset.s; re(); });
+  document.querySelectorAll('.chip[data-r]').forEach(b=>b.onclick=()=>{ const r=b.dataset.r; if(r){ S.hazards[S._spot]=r; SFX.good(); } else { delete S.hazards[S._spot]; SFX.click(); } S._spot=null; re(); });
+  document.querySelectorAll('.item').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; const k=S.bag.indexOf(i);
+    if(k>=0){ S.bag.splice(k,1); SFX.click(); re(); }
+    else if(S.bag.length>=BAG_MAX){ SFX.bad(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); toast('가방이 꽉 찼어요! 하나를 빼고 넣어요.'); }
+    else { S.bag.push(i); SFX.pop(); re(); } });
+  document.querySelectorAll('.slot[data-out]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.out; S.bag=S.bag.filter(x=>x!==i); SFX.click(); re(); });
+  document.querySelectorAll('.person').forEach(b=>b.onclick=()=>{ const i=+b.dataset.p; if(S.people.includes(i)) return; S.people.push(i); SFX.pop(); if(S.people.length===PEOPLE.length) SFX.good(); re(); });
+  document.querySelectorAll('.chip[data-w]').forEach(b=>b.onclick=()=>{ S.firstWhy=b.dataset.w; SFX.click(); re(); });
+  const bp=$('#b-preset'); if(bp) bp.onclick=()=>{ S.people=[]; S.firstWhy=''; SFX.click(); re(); };
+  const pv=$('#b-mprev'); if(pv) pv.onclick=()=>{ SFX.click(); S.mtab--; S._spot=null; re(); };
+  const nx=$('#b-mnext'); if(nx) nx.onclick=()=>{ SFX.click(); S.mtab++; S._spot=null; re(); };
+  const tc=$('#b-toconcept'); if(tc) tc.onclick=()=>{ SFX.click(); go('concept'); };
+}
+
+/* 3 앱 콘셉트 고르기 */
+function rConcept(){
+  const f=FAMILIES[S.family];
+  let pick=S.concept;
+  $('#s-concept').innerHTML = `
+  <h1 class="screen-title"><img class="itda-badge" src="../../_shared/brand/itda-T.webp" alt="">앱 콘셉트를 골라요 <span class="badge">${pic('assets/'+f.img+'.webp',f.img)}${esc(f.long)}</span></h1>
+  <p class="muted">별(★)이 많을수록 만들기 어려워요.</p>
+  <div class="grid-con">${CONCEPTS.map(c=>`
+    <button type="button" class="ccard ${pick===c.i?'sel':''}" data-c="${c.i}" aria-pressed="${pick===c.i}">
+      ${pic('assets/'+c.img+'.webp',c.img)}
+      <b>${esc(c.name)}</b>
+      <span class="stars" aria-label="난이도 별 ${promptOf(S.family,c.i).stars}개">${starStr(promptOf(S.family,c.i).stars)}</span>
+      <p>${esc(c.intro)}</p>
+    </button>`).join('')}</div>
+  <p class="note">같은 콘셉트는 한 반에서 두 모둠까지 골라요.</p>
+  <div class="bottombar">
+    <button class="itda-btn itda-btn--light" id="b-back-m" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-prev.webp" alt="">가족 미션</button>
+    <button class="itda-btn btn-yellow" id="b-con" type="button" ${pick==null?'disabled':''}><img class="itda-btn__icon" src="../../_shared/ui/icon-check.webp" alt="">이 콘셉트로 정하기</button>
+  </div>`;
+  document.querySelectorAll('.ccard').forEach(b=>b.onclick=()=>{ SFX.click(); pick=+b.dataset.c;
+    document.querySelectorAll('.ccard').forEach(c=>{c.classList.toggle('sel',+c.dataset.c===pick); c.setAttribute('aria-pressed',+c.dataset.c===pick);}); $('#b-con').disabled=false; });
+  $('#b-back-m').onclick=()=>{ SFX.click(); go('mission'); };
+  $('#b-con').onclick=()=>{ if(pick==null) return; SFX.click(); S.concept=pick; save(); if(stamp('concept')) toast('콘셉트 고르기 도장!','stamp-concept'); go('prompt'); };
+}
+
+/* AI 약속 */
+function promiseBox(){
+  return `<details class="promise" ${S.stamps.promise?'':'open'}>
+    <summary>AI 약속 (활동지 ③-6 5번) ${pic('assets/stamp-promise.webp','stamp-promise',S.stamps.promise?'':'off')}</summary>
+    <div class="checks">${PROMISES.map((p,i)=>`<button type="button" class="check ${S.promise[i]?'on':''}" data-pr="${i}" aria-pressed="${S.promise[i]}"><span class="box">${S.promise[i]?'✓':''}</span>${esc(p)}</button>`).join('')}</div>
+  </details>`;
+}
+function bindPromise(root){
+  const st=root.querySelector('details.promise .pic'); if(st && !S.stamps.promise) st.style.filter='grayscale(1) opacity(.3)';
+  root.querySelectorAll('.check').forEach(b=>b.onclick=()=>{ const i=+b.dataset.pr; S.promise[i]=!S.promise[i]; save(); SFX.click();
+    b.classList.toggle('on',S.promise[i]); b.setAttribute('aria-pressed',S.promise[i]); b.querySelector('.box').textContent=S.promise[i]?'✓':'';
+    if(S.promise.every(Boolean) && stamp('promise')){ toast('약속 도장! AI를 바르게 써요.','stamp-promise'); if(st) st.style.filter='none'; } });
+}
+
+/* 4 우리 모둠 프롬프트 */
+function rPrompt(){
+  const f=FAMILIES[S.family], c=CONCEPTS[S.concept], p=promptOf(S.family,S.concept);
+  $('#s-prompt').innerHTML = `
+  <h1 class="screen-title"><img class="itda-badge" src="../../_shared/brand/itda-D.webp" alt="">우리 모둠 프롬프트</h1>
+  <div class="chosen">
+    <span class="badge">${pic('assets/'+f.img+'.webp',f.img)}${esc(f.long)}</span>
+    <span class="badge">${pic('assets/'+c.img+'.webp',c.img)}${esc(c.name)} <span class="stars-on">${starStr(p.stars)}</span></span>
+  </div>
+  <div class="pgrid">
+    <div>
+      <pre class="prompt" id="p-body"></pre>
+      <label class="addline">설계도에서 한 줄 더하기 <span class="itda-small muted">(활동지 ③-5 앱 화면 설계도에서 더하고 싶은 것 한 줄)</span>
+        <input id="p-extra" maxlength="80" value="${esc(S.extra)}" placeholder="예: 첫 화면에 우리 가족 모일 곳을 크게 보여 줘" autocomplete="off">
+      </label>
+      <div class="row">
+        <button class="itda-btn btn-yellow" id="b-copy" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-check.webp" alt="">프롬프트 복사하기</button>
+        <button class="itda-btn itda-btn--light" id="b-again" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">다시 고르기</button>
+        <button class="itda-btn btn-green" id="b-tofix" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">고쳐 달라는 프롬프트</button>
+      </div>
+    </div>
+    <aside class="sheet-tip">
+      ${pic('assets/baram-basic.webp','baram-basic')}
+      <p style="margin:0"><b>활동지 ③-6 프롬프트 기록지 2번</b>에 고른 가족 상황과 앱 콘셉트를 적어요.</p>
+      <p class="itda-small muted" style="margin:0">노란 칸은 우리 반·모둠, 초록 칸은 우리 가족 미션에서 정한 것이에요.</p>
+    </aside>
+  </div>
+  ${promiseBox()}`;
+  const draw=()=>{
+    const body=esc(fillWho(p.body)).replace(/5학년 ([^·]+?)모둠/,'<mark>5학년 $1모둠</mark>');
+    const line=designLine();
+    $('#p-body').innerHTML = body + (line?'\n<span class="mine">'+esc(line)+'</span>':'');
+  };
+  draw();
+  $('#p-extra').oninput=e=>{ S.extra=e.target.value; save(); draw(); };
+  $('#b-copy').onclick=async()=>{ SFX.click(); const ok=await copyText(finalPrompt(),$('#p-body'));
+    if(ok){ const n=stamp('prompt'); toast('복사했어요! 캔바 코드에 붙여 넣으세요.', n?'stamp-prompt':null); } };
+  $('#b-again').onclick=()=>{ SFX.click(); go('family'); };
+  $('#b-tofix').onclick=()=>{ SFX.click(); go('fix'); };
+  bindPromise($('#s-prompt'));
+}
+
+/* 5 고쳐 달라는 프롬프트 */
+function blankRe(){ return new RegExp('\\(('+BLANKS.map(b=>b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\)','g'); }
+function rFix(){
+  const tab=FIX_TABS.find(t=>t.k===S.tab)||FIX_TABS[0];
+  const list=FIXES.map((line,idx)=>({line,idx})).filter(o=>o.line.startsWith(tab.tag+' '));
+  $('#s-fix').innerHTML = `
+  <h1 class="screen-title"><img class="itda-badge" src="../../_shared/brand/itda-A.webp" alt="">고쳐 달라는 프롬프트</h1>
+  <div class="duel-call"><img src="../../_shared/ui/icon-team-red.webp" alt="" style="height:clamp(48px,3.5vw,120px)"><b>7차시 몸풀기 · 태풍 소문 진짜·가짜 대항</b>
+    <button class="itda-btn btn-orange btn-sm" id="b-duel" type="button" style="margin-left:auto"><img class="itda-btn__icon" src="../../_shared/ui/icon-timer.webp" alt="">대항 하러 가기</button></div>
+  <p class="note">한 번에 한 가지만 고쳐 달라고 해요. 보낸 문장은 활동지 ③-6 3번에 적어요.</p>
+  <div class="tabs" role="tablist">${FIX_TABS.map(t=>`<button type="button" role="tab" class="tab ${t.k===tab.k?'on':''}" data-k="${t.k}" aria-selected="${t.k===tab.k}">${t.k}</button>`).join('')}</div>
+  <p class="lead" style="margin-top:0">${esc(tab.tip)}</p>
+  <div class="fix">${list.map(o=>{
+    const sent=o.line.slice(tab.tag.length+1);
+    let k=0;
+    const html=esc(sent).replace(blankRe(),(m,name)=>{ const id=o.idx+'-'+(k++); return `(<input data-fill="${id}" aria-label="${esc(name)}" placeholder="${esc(name)}" value="${esc(S.fills[id]||'')}" maxlength="80" autocomplete="off">)`; });
+    return `<div class="fixcard"><p>${html}</p><div><button class="itda-btn btn-sm" type="button" data-copy="${o.idx}"><img class="itda-btn__icon" src="../../_shared/ui/icon-check.webp" alt="">복사하기</button>${S.copied[o.idx]?'<div class="done">복사했어요 ✓</div>':''}</div></div>`;
+  }).join('')}</div>
+  ${promiseBox()}`;
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ SFX.click(); S.tab=b.dataset.k; save(); rFix(); hydratePics($('#s-fix')); });
+  document.querySelectorAll('[data-fill]').forEach(i=>i.oninput=()=>{ S.fills[i.dataset.fill]=i.value; save(); });
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+    SFX.click(); const idx=+b.dataset.copy; const t=FIX_TABS.find(x=>FIXES[idx].startsWith(x.tag+' '));
+    const sent=FIXES[idx].slice(t.tag.length+1); let k=0;
+    const out=sent.replace(blankRe(),(m,name)=>{ const v=(S.fills[idx+'-'+(k++)]||'').trim(); return v?v:m; });
+    const ok=await copyText(out,b.closest('.fixcard').querySelector('p'));
+    if(ok){ S.copied[idx]=true; save(); const n=stamp('fix'); toast('복사했어요! 캔바 코드에 붙여 넣으세요.', n?'stamp-fix':null);
+      if(!b.parentNode.querySelector('.done')) b.insertAdjacentHTML('afterend','<div class="done">복사했어요 ✓</div>'); }
+  });
+  $('#b-duel').onclick=()=>{ SFX.click(); go('duel'); };
+  bindPromise($('#s-fix'));
+}
+
+/* 소문 진짜·가짜 대항 (짝끼리 기기 2대) */
+let D=null; // 진행 중인 판 {fam, list, k, conf, ans:[], score}
+function rDuel(){
+  const el=$('#s-duel');
+  const head=`<h1 class="screen-title"><img class="itda-badge" src="../../_shared/brand/itda-A.webp" alt="">태풍 소문 진짜·가짜 대항</h1>`;
+  if(!D){
+    if(S.duel.fam==null) S.duel.fam = S.family ?? 0;
+    el.innerHTML = head+`<div class="duel">
+      <p class="note">짝끼리 기기를 하나씩 들고 같은 소문 6장을 풀어요. 다 풀면 나오는 <b>결과 번호</b>를 선생님께 알려 주면 칠판에서 합쳐요.</p>
+      <div class="card duel">
+        <div class="pick-row"><span class="lbl">가족 상황</span>${FAMILIES.map(f=>`<button type="button" class="chip ${S.duel.fam===f.i?'on':''}" data-df="${f.i}">${esc(f.short)}</button>`).join('')}</div>
+        <div class="pick-row"><span class="lbl">우리 모둠</span>${[1,2,3,4,5,6].map(g=>`<button type="button" class="chip ${S.duel.grp===g?'on':''}" data-dg="${g}">${g}모둠</button>`).join('')}</div>
+        <div class="pick-row"><span class="lbl">우리 짝</span>${[[1,'가 짝','icon-team-blue'],[2,'나 짝','icon-team-yellow']].map(([v,l,ic])=>`<button type="button" class="chip ${S.duel.pair===v?'on':''}" data-dp="${v}"><img src="../../_shared/ui/${ic}.webp" alt="" style="height:1.4em;margin-right:.3em">${l}</button>`).join('')}</div>
+        <p class="itda-small muted" style="margin:0">맞히면 1점, '확실해'를 고르고 맞히면 1점 더 받아요. 틀리면 0점이에요.</p>
+        <div class="row"><button class="itda-btn btn-orange" id="b-dstart" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-timer.webp" alt="">대항 시작</button>
+        <button class="itda-btn itda-btn--light" id="b-dback" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-prev.webp" alt="">고치기로 돌아가기</button></div>
+      </div></div>`;
+    el.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{ SFX.click(); S.duel.fam=+b.dataset.df; save(); rDuel(); });
+    el.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{ SFX.click(); S.duel.grp=+b.dataset.dg; save(); rDuel(); });
+    el.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{ SFX.click(); S.duel.pair=+b.dataset.dp; save(); rDuel(); });
+    $('#b-dstart').onclick=()=>{ SFX.flip(); D={fam:S.duel.fam, list:rumorsOf(S.duel.fam), k:0, conf:null, ans:[], score:0, shown:false}; rDuel(); };
+    $('#b-dback').onclick=()=>{ SFX.click(); go('fix'); };
+    return;
+  }
+  if(D.k>=D.list.length){
+    const mask=D.ans.reduce((m,a,i)=>m+(a.ok?1<<i:0),0);
+    const code=`${D.fam+1}${S.duel.grp}${S.duel.pair}${String(D.score).padStart(2,'0')}${String(mask).padStart(2,'0')}`;
+    el.innerHTML = head+`<div class="rumor">
+      ${pic('assets/baram-open.webp','baram-open')}
+      <div class="q">${D.ans.filter(a=>a.ok).length}개 맞힘 · ${D.score}점</div>
+      <p class="lead" style="margin:0">결과 번호</p>
+      <div class="code" aria-label="결과 번호 ${code}">${[...code].map((d,i)=>(i===3||i===5?'<i>-</i>':'')+`<span>${d}</span>`).join('')}</div>
+      <p style="margin:0">칠판의 <b>[선생님] → [소문 대항 합치기]</b>에 이 번호를 넣어요.</p>
+      <div class="row center"><button class="itda-btn" id="b-dre" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">다시 하기</button>
+      <button class="itda-btn btn-green" id="b-dfix" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">고치기로 가기</button></div>
+    </div>`;
+    el.querySelector('.rumor .pic').style.cssText='width:clamp(140px,12vw,400px);height:clamp(140px,12vw,400px)';
+    $('#b-dre').onclick=()=>{ SFX.click(); D=null; rDuel(); hydratePics(el); };
+    $('#b-dfix').onclick=()=>{ SFX.click(); D=null; go('fix'); };
+    hydratePics(el); SFX.wind(); return;
+  }
+  const r=D.list[D.k], last=D.ans[D.k];
+  el.innerHTML = head+`<div class="rumor">
+    <span class="count">소문 ${D.k+1} / ${D.list.length} · 지금 ${D.score}점</span>
+    <div class="q">"${esc(r.q)}"</div>
+    ${last ? `<div class="answer ${last.ok?'good':'bad'}">${last.ok?'맞았어요!':'아쉬워요!'} 정답은 [${r.a}]예요.</div>
+      <p class="itda-small muted" style="margin:0">근거: 행정안전부 국민행동요령(태풍)</p>
+      <button class="itda-btn" id="b-dnext" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">${D.k+1<D.list.length?'다음 소문':'결과 보기'}</button>`
+    : `<div class="pick-row center"><span class="lbl" style="min-width:0">먼저 고르기:</span>
+        <button type="button" class="chip ${D.conf==='sure'?'on':''}" data-conf="sure">확실해</button>
+        <button type="button" class="chip ${D.conf==='maybe'?'on':''}" data-conf="maybe">아마도</button></div>
+      <div class="vs">
+        <button class="itda-btn btn-green" type="button" data-ans="진짜" ${D.conf?'':'disabled'}>진짜</button>
+        <button class="itda-btn btn-orange" type="button" data-ans="가짜" ${D.conf?'':'disabled'}>가짜</button>
+      </div>
+      ${D.conf?'':'<p class="itda-small muted" style="margin:0">얼마나 자신 있는지 먼저 고르면 단추가 켜져요.</p>'}`}
+  </div>`;
+  el.querySelectorAll('[data-conf]').forEach(b=>b.onclick=()=>{ SFX.click(); D.conf=b.dataset.conf; rDuel(); });
+  el.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.ans===r.a; D.ans[D.k]={ok,conf:D.conf}; if(ok) D.score+= D.conf==='sure'?2:1; ok?SFX.good():SFX.bad(); rDuel(); });
+  const nb=$('#b-dnext'); if(nb) nb.onclick=()=>{ SFX.flip(); D.k++; D.conf=null; rDuel(); hydratePics(el); };
+}
+
+/* 7 선생님 보기 */
+let tTab='all';
+function parseCode(raw){
+  const d=String(raw).replace(/\D/g,''); if(d.length!==7) return null;
+  const fam=+d[0]-1, grp=+d[1], pair=+d[2], score=+d.slice(3,5), mask=+d.slice(5,7);
+  if(fam<0||fam>5||grp<1||pair<1||pair>2||score>12||mask>63) return null;
+  return {fam,grp,pair,score,mask,code:d};
+}
+function rTeacher(){
+  const el=$('#s-teacher');
+  const tabs=`<div class="tabs"><button type="button" class="tab ${tTab==='all'?'on':''}" data-t="all">42개 프롬프트</button><button type="button" class="tab ${tTab==='duel'?'on':''}" data-t="duel">소문 대항 합치기</button>
+    <button class="itda-btn itda-btn--light btn-sm" id="b-tback" type="button" style="margin-left:auto"><img class="itda-btn__icon" src="../../_shared/ui/icon-home.webp" alt="">처음 화면</button></div>`;
+  let body='';
+  if(tTab==='all'){
+    body=`<table class="tgrid"><thead><tr><th class="rowh" style="width:17%">콘셉트</th>${FAMILIES.map(f=>`<th>${esc(f.short)}</th>`).join('')}</tr></thead><tbody>
+      ${CONCEPTS.map(c=>`<tr><th class="rowh">${esc(c.name)}</th>${FAMILIES.map(f=>{const p=promptOf(f.i,c.i);return `<td class="${S.seen[p.n]?'seen':''}"><span class="st">${starStr(p.stars)}</span><button class="itda-btn btn-sm" type="button" data-n="${p.n}" aria-label="${p.n}번 ${esc(c.name)} ${esc(f.short)} 보기">보기</button></td>`;}).join('')}</tr>`).join('')}
+      </tbody></table>`;
+  } else {
+    const rows=S.codes.map(parseCode).filter(Boolean);
+    const byG={}; rows.forEach(r=>{ (byG[r.grp]=byG[r.grp]||{})[r.pair]=r; });
+    const stat={}; rows.forEach(r=>{ rumorsOf(r.fam).forEach((q,i)=>{ const key=q.q; stat[key]=stat[key]||{q:q.q,a:q.a,ok:0,n:0}; stat[key].n++; if(r.mask>>i&1) stat[key].ok++; }); });
+    const miss=Object.values(stat).sort((a,b)=>(a.ok/a.n)-(b.ok/b.n)).slice(0,5);
+    body=`<div class="card"><div class="codein"><label for="code-in"><b>결과 번호 7자리</b></label><input id="code-in" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="3210945">
+      <button class="itda-btn btn-orange" id="b-addcode" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-check.webp" alt="">더하기</button>
+      <button class="itda-btn itda-btn--light btn-sm" id="b-clearcode" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">모두 지우기</button></div>
+      <table class="score-table" style="margin-top:var(--sp-3)"><thead><tr><th>모둠</th><th>가 짝</th><th>나 짝</th><th>이긴 짝</th></tr></thead><tbody>
+      ${Object.keys(byG).sort().map(g=>{const a=byG[g][1],b=byG[g][2];const w=a&&b?(a.score===b.score?'비김':(a.score>b.score?'가 짝':'나 짝')):'-';
+        return `<tr><td>${g}모둠</td><td class="${w==='가 짝'?'win':''}">${a?a.score+'점':'-'}</td><td class="${w==='나 짝'?'win':''}">${b?b.score+'점':'-'}</td><td>${w!=='-'&&w!=='비김'?'<img src="../../_shared/ui/icon-trophy.webp" alt="" style="height:1.3em;vertical-align:middle"> ':''}${w}</td></tr>`;}).join('')||'<tr><td colspan="4" class="muted">아직 넣은 번호가 없어요.</td></tr>'}
+      </tbody></table></div>
+      ${miss.length?`<h3 style="margin-top:var(--sp-4)">많이 헷갈린 소문</h3><ul class="miss">${miss.map(m=>`<li><span>${esc(m.q)} <span class="muted">(정답: ${m.a})</span></span><b>${m.ok}/${m.n} 맞힘</b></li>`).join('')}</ul>`:''}`;
+  }
+  el.innerHTML=`<h1 class="screen-title"><img src="../../_shared/ui/icon-settings.webp" alt="" style="height:1.1em">선생님 보기</h1>${tabs}${body}`;
+  el.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>{ SFX.click(); tTab=b.dataset.t; rTeacher(); });
+  $('#b-tback').onclick=()=>{ SFX.click(); go('home'); };
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ SFX.click(); openViewer(+b.dataset.n); });
+  const add=$('#b-addcode'); if(add){
+    const doAdd=()=>{ const v=$('#code-in').value; const r=parseCode(v); if(!r){ SFX.bad(); toast('번호 7자리를 다시 확인해 주세요.'); return; }
+      S.codes=S.codes.filter(c=>{const o=parseCode(c);return !(o&&o.grp===r.grp&&o.pair===r.pair);}); S.codes.push(r.code); save(); SFX.good(); rTeacher(); $('#code-in').focus(); };
+    add.onclick=doAdd; $('#code-in').onkeydown=e=>{ if(e.key==='Enter') doAdd(); };
+    $('#b-clearcode').onclick=()=>{ if(confirm('넣은 번호를 모두 지울까요?')){ S.codes=[]; save(); rTeacher(); } };
+  }
+}
+let viewN=null;
+function openViewer(n){
+  const p=PROMPTS.find(x=>x.n===n); viewN=n; S.seen[n]=true; save();
+  $('#v-title').textContent=`${p.n}. ${p.concept} · ${p.fshort}  ${starStr(p.stars)}`;
+  $('#v-body').textContent=p.body; $('#viewer').hidden=false; $('#v-close').focus();
+  const td=document.querySelector(`[data-n="${n}"]`); if(td) td.closest('td').classList.add('seen');
+}
+$('#v-close').onclick=()=>{ SFX.click(); $('#viewer').hidden=true; };
+$('#v-copy').onclick=async()=>{ SFX.click(); const p=PROMPTS.find(x=>x.n===viewN); if(await copyText(p.body,$('#v-body'))) toast('복사했어요!'); };
+$('#viewer').addEventListener('pointerdown',e=>{ if(e.target.id==='viewer') $('#viewer').hidden=true; });
+$('#finale-close').onclick=()=>{ SFX.click(); $('#finale').hidden=true; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('#viewer').hidden=true; $('#finale').hidden=true; } });
+
+/* 위 단계 표시·띠 단추 */
+$('#steps').addEventListener('click',e=>{ const b=e.target.closest('[data-step]'); if(b){ SFX.click(); go(b.dataset.step); } });
+$('#b-home').onclick=()=>{ SFX.click(); D=null; go('home'); };
+$('#b-sound').onclick=()=>{ S.muted=!S.muted; save(); renderChrome(); SFX.click(); };
+$('#b-big').onclick=()=>{ S.big=!S.big; save(); renderChrome(); SFX.click(); };
+$('#b-teacher').onclick=()=>{ SFX.click(); tTab='all'; go('teacher'); };
+window.addEventListener('pointerdown',()=>ac(),{once:true});
+
+go(['home','family','mission','concept','prompt','fix'].includes(S.screen)?S.screen:'home');
+</script>
+</body>
+</html>
