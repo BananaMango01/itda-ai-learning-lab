@@ -26,6 +26,32 @@
 .confetti .plane{inset:auto;top:-32px;left:var(--x);width:clamp(18px,2.4vw,52px);height:auto;animation:fall var(--time) var(--delay) both}
 body{font-family:var(--font-body);font-weight:600}
 h1,h2,h3,header,button,strong,b{font-family:var(--font-play);font-weight:400}
+
+/* 박자 놀이: 아이 화면은 무대 그림 + 큰 놀이 시작, 선생님 칸은 접이 상자 */
+.stage-prep{position:relative;width:min(96%,1700px);height:calc(100dvh - 150px);min-height:420px;margin:auto;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:clamp(6px,1.2vh,28px);padding-bottom:clamp(56px,8vh,140px)}
+.stage-title{margin:0;padding:.08em .9em .12em;border:4px solid var(--line);border-radius:999px;background:#fdf8eeee;box-shadow:5px 6px 0 #78424b55;font-size:clamp(44px,4.6vw,150px)!important;line-height:1.1}
+.stage-title span{font-size:.5em;vertical-align:.25em}
+.prep-hero{position:relative;width:100%;height:100%;min-height:0}
+.prep-hero .asset{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 14px #5c1f2a55);animation:hop 1.6s ease-in-out infinite alternate}
+.large.go{min-height:clamp(96px,10vh,240px);padding:0 1.6em;font-size:clamp(44px,4vw,140px);border-width:4px;border-radius:999px;box-shadow:0 10px 0 #b7791f,0 18px 30px #5c1f2a55;animation:pulse 1.4s ease-in-out infinite}
+.large.go:active{transform:translateY(6px);box-shadow:0 4px 0 #b7791f}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.stage-prep #file-status:empty{display:none}
+.stage-prep #file-status{background:#fdf8eeee;border-radius:14px;padding:.2em .8em}
+.teacher-box{position:absolute;right:0;bottom:0;z-index:4;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;max-width:min(100%,1000px);font-size:clamp(17px,1.15vw,40px);text-align:left}
+.teacher-box summary{list-style:none;cursor:pointer;min-height:56px;display:inline-flex;align-items:center;gap:.4em;padding:0 1em;border:3px solid var(--line);border-radius:999px;background:#fdf8eef2;box-shadow:3px 4px 0 #78424b55;font-size:.95em}
+.teacher-box summary::-webkit-details-marker{display:none}
+.teacher-box summary::before{content:"";width:1.3em;height:1.3em;background:url("../../_shared/ui/icon-settings.webp") center/contain no-repeat}
+.teacher-box[open] summary{background:#ffe7a6}
+.teacher-body{display:grid;gap:12px;padding:16px 18px;border:3px solid var(--line);border-radius:22px;background:#fdf8eef7;box-shadow:4px 5px #78424b55;width:min(46vw,820px)}
+.stage-prep:has(.teacher-box[open])>.actions,.stage-prep:has(.teacher-box[open])>.prep-hero{justify-self:start;width:auto;margin-left:2%}
+.stage-prep:has(.teacher-box[open])>.prep-hero{width:44%}
+.teacher-body .actions{justify-content:flex-start}
+.teacher-body button{min-height:56px;font-size:1em;background:var(--yellow)}
+.teacher-body .pair{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end}
+.teacher-tip{margin:0;font-size:.85em;color:#6b4a46}
+@media(max-height:850px) and (orientation:landscape){.stage-prep{height:calc(100dvh - 120px)}}
+@media(max-width:900px){.teacher-body{width:min(92vw,820px)}.teacher-body .pair{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -222,13 +248,18 @@ async function copyLyrics(){
 function prep(reset=false){
   stop();page='prep';
   if(reset){songBpm=prefs.bpm;offset=0;taps=[]}
-  paint(`<section class="panel prep"><h1>박자 놀이 (8차시)</h1>
+  // 아이들이 보는 화면: 무대 그림 + 큰 [놀이 시작]. 노래 고르기·박 빠르기 같은 칸은 '선생님 설정' 접이 상자 안에.
+  paint(`<section class="prep stage-prep"><h1 class="stage-title">박자 놀이 <span>(8차시)</span></h1>
+    <div class="prep-hero" aria-hidden="true">${asset('beat-porong-drum')}</div>
+    <div class="actions">${btn('start','놀이 시작','large go')}</div>
+    <small id="file-status" role="status"></small>
+    <details class="teacher-box"><summary>선생님 설정</summary><div class="teacher-body">
     <input type="file" id="file" accept=".mp3,audio/mpeg">
-    <div class="actions">${btn('file','노래 파일 고르기','large '+(songReady?'chosen':''))}${btn('preview','노래 듣기','large')}${btn('tap','탭 템포','large')}</div>
+    <div class="actions">${btn('file','노래 파일 고르기',songReady?'chosen':'')}${btn('preview','노래 듣기')}${btn('tap','탭 템포')}</div>
     <output id="tap-count" aria-live="polite">0 / 4</output>
     <div class="pair"><label>박 빠르기 (BPM)<input id="bpm" type="number" min="60" max="120" value="${songBpm}"></label>
     <label>첫 박 맞추기 <output id="offset-val">${offset.toFixed(2)}초</output><input id="offset" type="range" min="0" max="15" step=".05" value="${offset}"></label></div>
-    <small id="file-status" role="status"></small><div class="actions">${btn('start','놀이 시작','large')}</div></section>`,true);
+    <p class="teacher-tip">노래 파일을 고르지 않으면 기본 박(${prefs.bpm} BPM)으로 놀아요.</p></div></details></section>`,true);
   screen.querySelector('[data-action="preview"]').disabled=!songReady;
   screen.querySelector('#file').addEventListener('change',event=>{
     const file=event.target.files[0];

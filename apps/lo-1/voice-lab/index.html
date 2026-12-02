@@ -96,6 +96,35 @@ dialog .sentence{font-size:1.25em}
 @media(min-width:901px) and (max-height:850px){main:has(.voice-sheet){margin-block:14px}.voice-sheet{padding:22px;gap:12px}.voice-sheet .sentence{min-height:2.4em}}
 @media(max-width:580px){.voices,.choices{grid-template-columns:1fr}.cover .art{order:-1}header{gap:.4em}.sentence{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 그림을 크게 — 처음 화면·문제·V 놀이·목소리 실험 */
+.cover{grid-template-columns:.8fr 1.2fr}
+.cover .art{aspect-ratio:1.3;width:100%;max-height:calc(100dvh - 190px)}
+.cover .art img:not(.background){inset:6% 4% 0}
+.quiz-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(12px,2vw,56px);align-items:center}
+.quiz-art{aspect-ratio:1.6;width:100%;max-height:calc(100dvh - 520px);min-height:220px}
+.quiz-art img:not(.background){inset:8% 10% 0}
+.feedback{font-size:1.15em}
+.play-stage{display:grid;grid-template-columns:auto minmax(240px,1fr);gap:clamp(12px,2vw,56px);align-items:center}
+.play-stage .scene-art,.play-stage .scene-art:has(img:not(.background):not([hidden])){width:auto;min-width:0;max-width:100%;height:100%;max-height:100%;aspect-ratio:3/2;justify-self:start}
+.play-stage .scene-art img:not(.background){object-fit:cover}
+.play-side{display:grid;gap:.8em;align-content:center;justify-items:start;font-size:1.12em;min-height:0;height:100%;grid-template-rows:auto auto auto minmax(0,1fr)}
+.side-toto{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom}
+.sheet:has(.play-stage) .sentence{min-height:0;padding:.12em .32em}
+/* V 놀이·목소리 실험: 남은 화면 높이를 그림이 다 쓰게 (스크롤 없이) */
+body:has(.play-stage),body:has(.voice-sheet){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+body:has(.play-stage) main,body:has(.voice-sheet) main{flex:1 1 auto;min-height:0;display:flex}
+.sheet:has(.play-stage),.voice-sheet{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.sheet:has(.play-stage)>*,.voice-sheet>*{flex:0 0 auto}
+.sheet:has(.play-stage)>.play-stage,.voice-sheet>.voices{flex:1 1 auto;min-height:0}
+.play-stage{flex:1 1 auto;min-height:0}
+.voice-sheet .voices{flex:1 1 auto;min-height:0}
+.voice-sheet .sentence{min-height:0;font-size:clamp(26px,2.7vw,96px);padding:.18em .32em}
+.voice-sheet>.row:has([data-action=star]){gap:.45em}
+.voice-sheet .voice{grid-template-rows:auto minmax(0,1fr) auto auto}
+.voice .art{aspect-ratio:auto;width:100%;height:100%;min-height:120px;max-height:none}
+.voice .art img:not(.background){inset:4% 0 0}
+@media(max-width:900px){.quiz-foot{grid-template-columns:1fr}.quiz-art{max-height:none}.play-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.play-stage .scene-art,.play-stage .scene-art:has(img:not(.background):not([hidden])){justify-self:center}.play-side{height:auto;grid-template-rows:none}.side-toto{display:none}}
 </style>
 <header class="itda-band itda-band--lo">
   <div class="itda-band__title"><img class="itda-band__sign" src="assets/title-project.webp" alt="바다 그림책"><img class="itda-band__app" src="assets/title-app.webp" alt="또박또박 목소리 실험실"></div>
@@ -166,7 +195,9 @@ const picks = Array(4).fill(null);
 const counts = [0,0,0,0];
 // Register delivered files here. Unlisted artwork uses the paper placeholders.
 const artworkFiles = new Map([
-  // [assets.mic, 'toto-mic.webp'],
+  ...['home', 'beach', 'mic', 'happy', 'thinking', 'cheer', 'star', 'computer', 'classroom']
+    .map(key => [assets[key], assets[key] + '.webp']),
+  ...assets.scenes.map(name => [name, name + '.webp'])
 ]);
 
 let screen = 'home', scene = 0, quiz = 0, stars = 0, showGuide = false;
@@ -192,7 +223,7 @@ function hydrateArt(root) {
 function art(name, background = '', extra = '') {
   return '<div aria-hidden="true" class="art ' + extra + '">' +
     (background ? image(background, 'class="background"') : '') +
-    '<span class="shell"></span>' + image(name) + '</div>';
+    (artworkFiles.has(name) ? '' : '<span class="shell"></span>') + image(name) + '</div>';
 }
 function tone(kind) {
   if (muted) return;
@@ -256,12 +287,13 @@ function quizMarkup() {
       'class="choice ' + (isPicked ? (index === 0 ? 'victory' : 'try') : '') + '" ' + pressed(isPicked));
   }).join('');
   return '<div class="row between"><h2 tabindex="-1">' + titles[0] + '</h2>' + links(quiz, 4, 'quiz') +
-    '</div><div class="choices">' + options + '</div><div class="row between">' +
+    '</div><div class="choices">' + options + '</div><div class="quiz-foot"><div class="stack"><div class="row between">' +
     action('quiz-read', '읽어 보기', 'class="primary"' + (picked === null ? ' disabled' : '')) +
     (quiz < 3 ? action('next-quiz', '다음 문제') : '') +
     '</div><div class="feedback note" aria-live="polite">' +
-    (picked === 0 ? image(assets.happy) + star() + '자연스럽게 들려요!' :
-      picked === 1 ? image(assets.thinking) + '낱말 가운데에서 끊으면 뜻이 이상해져요.' : '') + '</div>';
+    (picked === 0 ? star() + '자연스럽게 들려요!' :
+      picked === 1 ? '낱말 가운데에서 끊으면 뜻이 이상해져요.' : '') + '</div></div>' +
+    art(picked === 0 ? assets.happy : picked === 1 ? assets.thinking : assets.mic, assets.beach, 'quiz-art') + '</div>';
 }
 function sentenceMarkup(text, marks, guide = [], mode = 'gap') {
   const words = wordsOf(text);
@@ -279,12 +311,13 @@ function playMarkup() {
   const data = config.scenes[scene];
   return '<div class="row between"><h2 tabindex="-1">V 놀이</h2>' + links(scene, 10, 'scene') + '</div>' +
     sentenceMarkup(data.text, sceneMarks[scene], showGuide ? data.pauses : []) +
-    art(assets.scenes[scene], assets.beach, 'scene-art') +
-    '<div class="row between"><div class="row">' + action('read', '같이 읽기', 'class="primary"') +
+    '<div class="play-stage">' + art(assets.scenes[scene], assets.beach, 'scene-art') +
+    '<div class="play-side"><div class="row">' + action('read', '같이 읽기', 'class="primary"') +
     action('slow', '천천히', pressed(slow)) + action('normal', '보통', pressed(!slow)) + '</div>' +
-    action('guide', '선생님이 생각한 V 보기', pressed(showGuide)) + '</div>' +
+    action('guide', '선생님이 생각한 V 보기', pressed(showGuide)) +
     '<div class="feedback note" id="play-note" aria-live="polite">' +
-    (showGuide ? '뜻이 잘 들리면 조금 달라도 괜찮아요.' : '') + '</div>';
+    (showGuide ? '뜻이 잘 들리면 조금 달라도 괜찮아요.' : '') + '</div>' +
+    image(assets.cheer, 'class="side-toto"') + '</div></div>';
 }
 function resultMarkup() {
   const max = Math.max(1, ...counts);
