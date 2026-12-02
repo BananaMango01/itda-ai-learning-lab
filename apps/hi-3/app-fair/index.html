@@ -277,7 +277,9 @@ const ICONS=['주사위','지도 핀','가방','신호등','물방울','하트',
 const STK=[{k:'clap',n:'박수',award:'박수 갈채 상'},{k:'idea',n:'아이디어',award:'반짝 아이디어 상'},{k:'warm',n:'따뜻해요',award:'따뜻한 마음 상'},{k:'fixed',n:'잘 고쳤어요',award:'고쳐 짓기 상'},{k:'forall',n:'모두를 위해',award:'모두를 위한 설계 상'},{k:'again',n:'또 쓰고 싶어요',award:'또 쓰고 싶은 앱 상'}];
 const FIVE=['사용자와 불편','설계도','1.0과 2.0 비교','사용자의 말','다음 버전 계획'];
 const STEPS=['영상','시연','질문'];
-const EXAMPLES=[[3,'놀이 규칙 쏙쏙 카드',2,'놀이 규칙을 그림으로 보고 순서를 공평하게 정하는 앱이에요.',0],[1,'보건실 길 찾기',1,'화살표 카드를 한 장씩 넘기며 보건실까지 가는 앱이에요.',1],[2,'체육복 챙기기 알림',3,'요일마다 다른 색으로 챙길 것을 알려 주는 앱이에요.',2],[4,'손 씻기 30초 친구',2,'급식 전에 손 씻는 순서를 그림과 소리로 알려 주는 앱이에요.',4]];
+const EXAMPLES=[[3,'놀이 규칙 쏙쏙 카드',2,'놀이 규칙을 그림으로 보고 순서를 공평하게 정하는 앱이에요.',0,'rule-cards'],[1,'보건실 길 찾기',1,'화살표 카드를 한 장씩 넘기며 보건실까지 가는 앱이에요.',1,'nurse-way'],[2,'체육복 챙기기 알림',3,'요일마다 다른 색으로 챙길 것을 알려 주는 앱이에요.',2,'gym-bag'],[4,'손 씻기 30초 친구',2,'급식 전에 손 씻는 순서를 그림과 소리로 알려 주는 앱이에요.',4,'handwash-30']];
+// 예시 앱·영상은 이 폴더의 examples/ 안에 있다(사이트 주소로 넣어 https 검사를 통과)
+const EX_BASE='https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/app-fair/examples/';
 const A='../common/assets/', UI='../../_shared/ui/';
 const STKIMG=k=>A+'sticker-'+k+'.webp';
 const DIDI={base:A+'didi-host.webp',joy:A+'didi-happy.webp',oops:A+'didi-surprise.webp'};
@@ -557,8 +559,8 @@ function confetti(){for(let i=0;i<40;i++){const c=document.createElement('i'); c
 
 /* 설정 동작 */
 function addExamples(){
-  EXAMPLES.forEach(([g,app,grade,intro,icon])=>{S.groups[g-1]=Object.assign(blankG(g),{app,grade,intro,icon,ex:true});});
-  if(S.set.n<4) S.set.n=4; save(); toast('예시 모둠 4개를 넣었어요.');
+  EXAMPLES.forEach(([g,app,grade,intro,icon,slug])=>{S.groups[g-1]=Object.assign(blankG(g),{app,grade,intro,icon,ex:true,url:EX_BASE+slug+'/',video:EX_BASE+'video.html?v='+slug});});
+  if(S.set.n<4) S.set.n=4; save(); toast('예시 모둠 4개를 넣었어요. 예시 앱과 영상 주소도 들어 있어요.');
 }
 function exportFile(){const d=new Date(),p=n=>String(n).padStart(2,'0'); const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`app-fair-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast('파일을 내려받았어요.');}
 function normalize(o){

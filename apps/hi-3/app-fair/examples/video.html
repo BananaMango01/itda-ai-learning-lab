@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예시 앱 소개 영상</title>
+<link rel="stylesheet" href="../../../_shared/itda-base.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#13213A;color:#fff;font-family:var(--font-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;word-break:keep-all}
+.ex{background:#F28C28;color:#fff;font-weight:800;border-radius:999px;padding:4px 16px;font-size:18px}
+h1{margin:0;font-size:clamp(26px,3vw,48px);text-align:center}
+video{width:min(1280px,96vw);max-height:76vh;border-radius:16px;background:#000;border:4px solid #2E6CB5}
+p{margin:0;font-size:20px;opacity:.85;text-align:center}
+</style>
+</head>
+<body>
+<span class="ex">예시 영상 · 소리 없는 화면 녹화</span>
+<h1 id="t">예시 앱 소개 영상</h1>
+<video id="v" controls autoplay muted playsinline></video>
+<p>박람회 발표의 '영상' 단계 연습용이에요. 실제 발표에서는 모둠이 만든 영상 주소를 넣어요.</p>
+<script>
+const V={'rule-cards':'놀이 규칙 쏙쏙 카드','nurse-way':'보건실 길 찾기','gym-bag':'체육복 챙기기 알림','handwash-30':'손 씻기 30초 친구'};
+const k=new URLSearchParams(location.search).get('v');
+if(V[k]){document.getElementById('t').textContent=V[k]+' 소개 영상'; document.title=V[k]+' 소개 영상 (예시)'; document.getElementById('v').src='videos/'+k+'.webm';}
+else document.getElementById('t').textContent='영상을 찾을 수 없어요';
+</script>
+</body>
+</html>
