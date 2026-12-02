@@ -46,6 +46,7 @@ button{font:inherit}
 .bar .itda-steps li.is-now{transform:none}
 .bar .itda-steps em{font-style:normal}
 @media (max-width:1700px){.bar .itda-steps li:not(.is-now) em{display:none}}
+@media (max-width:2200px){.bar.many .itda-steps li:not(.is-now) em{display:none}}
 .score .team svg{height:calc(var(--fs-small)*1.6)}
 .bar .itda-steps li.is-now .itda-badge{height:clamp(44px,3.2vw,124px)}
 .bar .itda-steps li.is-done::after{top:-4px;right:auto;left:clamp(18px,1.4vw,54px);width:clamp(30px,2.2vw,84px)}
@@ -100,7 +101,7 @@ button{font:inherit}
 .scroll .hint{font-size:var(--fs-small);color:#5a5246}
 
 /* ---------- 갈매기 안내자 ---------- */
-.guide{position:absolute;left:clamp(6px,1vw,32px);bottom:clamp(4px,.6vw,20px);z-index:20;display:flex;align-items:flex-end;gap:4px;pointer-events:none;max-width:min(46%,760px)}
+.guide{position:absolute;left:clamp(6px,1vw,32px);bottom:clamp(4px,.6vw,20px);z-index:20;display:flex;align-items:flex-end;gap:4px;pointer-events:none;max-width:46%}
 .guide img{width:clamp(96px,8.2vw,300px);height:auto;flex:none;filter:drop-shadow(0 8px 6px rgb(0 0 0/.3));transform-origin:50% 90%;animation:gullIdle 3.2s ease-in-out infinite}
 .guide.talk img{animation:gullTalk .45s ease-in-out 4}
 .guide.fly img{animation:gullFly 1.2s ease-in-out}
@@ -221,11 +222,11 @@ button{font:inherit}
 .mk.found .glow{fill:rgb(224 96 58/.85);stroke:#fff;animation:none}
 .mk.found .halo{display:none}
 .mk.wrong .glow{fill:rgb(60 60 60/.5);stroke:#555}
-.mk text{font-family:var(--font-title);font-weight:800;font-size:44px;fill:#2B2A28;paint-order:stroke;stroke:#F6EEDC;stroke-width:12px;stroke-linejoin:round;pointer-events:none}
+.mk text{font-family:var(--font-title);font-weight:800;font-size:var(--lf,44px);fill:#2B2A28;paint-order:stroke;stroke:#F6EEDC;stroke-width:calc(var(--lf,44px) * .27);stroke-linejoin:round;pointer-events:none}
 @keyframes glow{50%{transform:scale(1.25);opacity:.75}}
 .foam{fill:none;stroke:#fff;stroke-width:7;stroke-dasharray:14 10;opacity:.75;animation:foam 4s linear infinite}
 @keyframes foam{to{stroke-dashoffset:-48}}
-.panel4{position:absolute;right:clamp(10px,1.4vw,48px);top:clamp(10px,1.4vw,48px);width:min(32%,760px);display:flex;flex-direction:column;gap:var(--sp-2);z-index:5;
+.panel4{position:absolute;right:clamp(10px,1.4vw,48px);top:clamp(10px,1.4vw,48px);width:32%;display:flex;flex-direction:column;gap:var(--sp-2);z-index:5;
   max-height:calc(100% - clamp(10px,1.4vw,48px) - clamp(84px,6.4vw,240px))}
 .panel4 > .scroll{min-height:0;overflow:auto;scrollbar-width:thin}
 .panel4 .itda-step-title{font-size:var(--fs-strong)}
@@ -235,8 +236,8 @@ button{font:inherit}
 .progress{height:clamp(22px,1.6vw,56px);border-radius:999px;background:rgb(43 42 40/.15);overflow:hidden;box-shadow:inset 0 2px 4px rgb(0 0 0/.2)}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E0603A,#F2B33D);border-radius:999px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
 .cards{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.board.with-panel .topmap{width:calc(100% - min(32%,760px) - clamp(16px,2vw,64px))}
-.board.with-tray .topmap{width:calc(100% - min(30%,640px) - clamp(16px,2vw,64px))}
+.board.with-panel .topmap{width:calc(100% - 32% - clamp(16px,2vw,64px))}
+.board.with-tray .topmap{width:calc(100% - 30% - clamp(16px,2vw,64px))}
 .zoomtools{position:absolute;left:clamp(10px,1.4vw,48px);top:clamp(10px,1.4vw,48px);display:flex;flex-direction:column;gap:6px;z-index:5}
 .zoomtools .itda-btn{min-width:var(--btn-h);padding:0;font-size:var(--fs-step)}
 .qbanner{position:absolute;left:50%;max-width:94%;top:clamp(6px,.6vw,20px);transform:translateX(-50%);z-index:8;background:#fffaf0;border:4px solid var(--ink);border-radius:999px;padding:.15em 1.2em;
@@ -252,7 +253,7 @@ button{font:inherit}
 
 /* 5단계 모형 */
 .board{position:absolute;inset:0}
-.tray{position:absolute;right:clamp(10px,1.4vw,48px);top:clamp(10px,1.4vw,48px);bottom:clamp(80px,6vw,220px);width:min(30%,640px);display:flex;flex-direction:column;gap:var(--sp-1);z-index:5;
+.tray{position:absolute;right:clamp(10px,1.4vw,48px);top:clamp(10px,1.4vw,48px);bottom:clamp(80px,6vw,220px);width:30%;display:flex;flex-direction:column;gap:var(--sp-1);z-index:5;
   background:rgb(246 238 220/.92);border-radius:var(--r-l);padding:var(--sp-2);box-shadow:var(--shadow-float)}
 .tray-head .itda-step-title{font-size:var(--fs-strong)}
 .tray-head .itda-badge{height:calc(var(--badge-h)*.7)}
@@ -543,7 +544,7 @@ function renderSteps() {
   renderScore();
 }
 function renderScore(popI) {
-  const box = $('#score'); box.hidden = S.mode !== 'group'; if (box.hidden) return;
+  const box = $('#score'); box.hidden = S.mode !== 'group'; $('.bar').classList.toggle('many', S.mode === 'group' && S.n >= 5); if (box.hidden) return;
   box.innerHTML = ''; for (let i = 0; i < S.n; i++) { const d = el('div', { class: 'team' + (popI === i ? ' pop' : '') }, `${pennant(i)}<b aria-label="${teamName(i)} 별 ${S.stars[i]}개">★${S.stars[i]}</b>`); box.append(d); }
 }
 function addStar(i, k = 1) { S.stars[i] += k; renderScore(i); play('pop'); }
@@ -940,7 +941,7 @@ function placeholderArt(cx, cy, w, name) {
 /* 확대·이동 */
 function panZoom(tm, base) {
   let vb = base.slice(); const svg = tm.svg; const pts = new Map(); let start = null, moved = false, anim = null;
-  const apply = () => svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
+  const apply = () => { svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); svg.style.setProperty('--lf', Math.max(16, Math.min(44, vb[2] * .037)) + 'px'); };
   const clamp = () => { const minW = 260, maxW = base[2] * 1.15; const k = Math.min(Math.max(vb[2], minW), maxW) / vb[2]; if (k !== 1) { const cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2; vb[2] *= k; vb[3] *= k; vb[0] = cx - vb[2] / 2; vb[1] = cy - vb[3] / 2; }
     vb[0] = Math.min(Math.max(vb[0], base[0] - vb[2] * .5), base[0] + base[2] - vb[2] * .5); vb[1] = Math.min(Math.max(vb[1], base[1] - vb[3] * .5), base[1] + base[3] - vb[3] * .5); };
   const toWorld = (cx, cy) => { const r = svg.getBoundingClientRect(); const s = Math.max(vb[2] / r.width, vb[3] / r.height); const ox = (r.width - vb[2] / s) / 2, oy = (r.height - vb[3] / s) / 2; return [vb[0] + (cx - r.left - ox) * s, vb[1] + (cy - r.top - oy) * s, s]; };
@@ -1002,7 +1003,7 @@ function s4duel(body) {
     const half = el('div', { class: 'half' }); split.append(half);
     half.append(el('div', { class: 'half-head' }, `${pennant(gi)}<span>${teamName(gi)}</span><span class="grow"></span><span class="result-chip">★${S.stars[gi]}</span>`));
     const mb = el('div', { class: 'mapbox' }); half.append(mb);
-    const tm = makeTopMap(mb, { vb: [-520, -760, 1140, 1210] });
+    const tm = makeTopMap(mb, { vb: [-500, -430, 1080, 860] });
     let isl = null, lock = false;
     const btns = el('div', { class: 'isl-btns' }); half.append(btns);
     ['서도', '동도'].forEach(n => { const b = el('button', { class: 'itda-btn btn-hanji', type: 'button', 'aria-pressed': 'false' }, n); b.onclick = () => { if (won || lock) return; play('click'); isl = n; $$('.itda-btn', btns).forEach(x => x.setAttribute('aria-pressed', String(x === b))); }; btns.append(b); });
