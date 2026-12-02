@@ -44,3 +44,14 @@
 6. `badge-6.webp` — 3.0 도달, 올라가는 세 단계 끝에 빛나는 별, 숫자 없이 표현
 
 설계 도면(청사진) 세계의 깔끔한 2D 일러스트, 둥근 외곽선, 명암 한 단계. 색은 진파랑 #1E4E8C, 파랑 #2E6CB5, 바탕 #EEF3FA, 민트 #2BB5A0, 주황 #F28C28. 사람 얼굴 금지(관람객은 손이나 뒷모습). 상표 로고 금지. 그림 속 글자 없음. 반드시 이미지 한 장에 독립된 스프라이트 여섯 개를 정확히 가로 3칸 세로 2줄로 배치. 칸마다 정중앙, 넉넉한 투명 여백, 칸 구분선 없음, 서로 닿지 않음. 전체 캔버스 가로형 3:2. 첨부한 디디 기준 그림의 둥근 진파랑 외곽선 두께, 색감, 왼쪽 위 광원과 한 단계 그림자를 일치시켜. 캔버스 배경과 칸 사이 완전 투명, 외곽에 흰색 띠 없음. 그림에 글자, 숫자, 로고, 실제 상표, 사람 얼굴, 국기, 기관 또는 유명 캐릭터 없음. 여섯 개 모두 동일 실루엣의 둥근 방패형 휘장, 안쪽 상징을 바꾸고 로봇은 제외. 위 왼쪽 칸은 첫 설계도, 작은 도면 두루마리. 위 가운데 칸은 사용자의 말 세 개, 글자 없는 말풍선 세 개. 위 오른쪽 칸은 두 도구 실험가, 렌치와 드라이버. 아래 왼쪽 칸은 모두를 위한 설계, 둥글게 모이는 손들. 아래 가운데 칸은 저작물 지킴이, 방패 속 열린 책. 아래 오른쪽 칸은 3.0 도달, 올라가는 세 단계 끝에 빛나는 별, 숫자 없이 표현. Output six separate cutouts on an actual transparent alpha canvas, edge-to-edge empty transparency between the three columns and two rows. Subject occupies at most 82% of each cell. No glow, no drop shadow outside the silhouettes, no halo, no backing plate except the shields on badges. Use the specified mint and orange for accents instead of pink, red or bright yellow. Color and shading should closely match the reference.
+
+
+## 불편 아이디어 은행 추가 배지
+
+최종 디디 원본 PNG와 기존 `badge-1.webp`를 참고 이미지로 사용했다. 왼쪽부터 `badge-bank-first.webp`(첫 저금), `badge-bank-three.webp`(세 갈래 모두 저금), `badge-bank-rich.webp`(근거 부자) 순으로 생성했다. 첫 번째와 세 번째 배지는 첫 생성본에서 저장했다.
+
+설계 도면(청사진) 세계의 깔끔한 2D 일러스트, 둥근 외곽선, 명암 한 단계. 색은 진파랑 #1E4E8C, 파랑 #2E6CB5, 바탕 #EEF3FA, 민트 #2BB5A0, 주황 #F28C28. 사람 얼굴 금지. 상표 로고 금지. 그림 속 글자 없음. 반드시 이미지 한 장에 독립된 스프라이트 세 개를 가로 3칸 1줄로 배치. 칸마다 정중앙, 넉넉한 투명 여백, 칸 구분선 없음, 서로 닿지 않음. 전체 캔버스 가로형 3:1. 첨부한 badge-1과 똑같은 둥근 방패형 휘장 실루엣, 외곽선 두께, 색감, 왼쪽 위 광원과 한 단계 그림자를 일치시켜. 안쪽 상징만 바꾸고 로봇은 제외. 캔버스 배경과 칸 사이 완전 투명, 외곽에 흰색 띠 없음. 그림에 글자, 숫자, 로고, 실제 상표, 사람 얼굴, 국기, 기관 또는 유명 캐릭터 없음. 왼쪽 칸은 첫 저금, 둥근 금고 투입구로 들어가는 앱 창 모양 카드 한 장. 가운데 칸은 세 갈래 모두 저금, 나란히 선 앱 창 모양 카드 세 장. 오른쪽 칸은 근거 부자, 높이 쌓인 쪽지 더미 위에 작은 별 하나. Output three separate cutouts on an actual transparent alpha canvas, edge-to-edge empty transparency between the three columns. Subject occupies at most 82% of each cell. No glow, no drop shadow outside the silhouettes, no halo, no backing plate except the shield itself. Use the specified mint and orange for accents instead of pink, red or bright yellow. Color and shading should closely match the reference.
+
+가운데 배지는 첫 생성본을 참고 이미지로 첨부해 아래 프롬프트로 카드 윗줄 색을 수정했다.
+
+첨부한 배지 3개 이미지에서 가운데 배지 안의 카드 세 장의 위쪽 가로 머리띠 색만 수정해. 왼쪽 카드 머리띠는 진파랑 #1E4E8C, 가운데 카드 머리띠는 민트 #2BB5A0 그대로, 오른쪽 카드 머리띠는 연파랑 #86C8F1. 이 세 머리띠가 확연히 다른 색이어야 해. 나머지 그림, 모양, 위치, 외곽선 및 세 배지 사이의 투명 배경은 그대로. 텍스트 없음. 배지 3개를 3:1 한 줄로 유지.
