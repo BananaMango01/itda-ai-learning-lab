@@ -220,6 +220,8 @@ input[type="checkbox"]{min-height:0;width:1.25em;height:1.25em;vertical-align:mi
 @media(max-width:900px){.solo-beach{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.solo-beach .sand-items{grid-column:1/-1}.solo-beach .bin{grid-row:3;min-height:0}.solo-beach .bin[data-kind="trash"]{grid-column:2}.solo-beach .bin .art{width:clamp(80px,16vw,160px);height:clamp(74px,15vw,150px)}.solo-beach .sand-items .item .art{width:clamp(96px,22vw,200px);height:clamp(90px,20vw,190px)}}
 #listen{display:inline-flex;align-items:center;justify-content:center;gap:.28em;background:#e4f5ec;border-color:#479596}
 #listen img{width:1.25em;height:1.25em}
+.guide-copy{display:grid;gap:.65em;margin-block:.7em 1em}
+.guide-copy p{line-height:1.65}
 .audio-notice{position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:.45em .8em;border:2px solid #6ca49e;border-radius:16px;background:#fff9ef;box-shadow:var(--shadow);text-align:center}
 @media print{.audio-notice{display:none}}
 </style>
@@ -233,6 +235,16 @@ input[type="checkbox"]{min-height:0;width:1.25em;height:1.25em;vertical-align:mi
 <main id="game"></main>
 <div id="announce" class="visually-hidden" aria-live="polite"></div>
 <p id="audio-notice" class="audio-notice" role="status" hidden></p>
+<dialog id="guide" aria-labelledby="guide-title">
+  <form method="dialog">
+    <h2 id="guide-title">활동 안내</h2>
+    <div id="guide-copy" class="guide-copy"></div>
+    <div class="actions">
+      <button id="guide-play" type="button" class="primary">읽어 주기</button>
+      <button autofocus>닫기</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="news" aria-labelledby="news-title">
   <form method="dialog">
     <h2 id="news-title">부산항 소식</h2>
@@ -281,10 +293,6 @@ const voiceLines = {
   home: "파도가 두고 간 것. 모두 선물일까? 함께 나누기, 두 사람 대결, 우리 반 약속 중 하나를 골라요.",
   solo: "함께 나누기. 파도야, 와라 단추를 눌러요.",
   sort: "그림을 누르면 물건 이름을 들을 수 있어요. 물건을 누른 뒤 알맞은 바구니를 눌러요. 바구니까지 끌어도 돼요.",
-  wrong: "다시 볼까? 누가 만들었을까? 바다일까, 사람일까?",
-  gift: "바다의 선물이에요.",
-  trash: "사람이 버린 것이에요.",
-  plastic: "사람이 버린 플라스틱이에요.",
   news: "부산항 바닷속에서도 버려진 타이어를 건져 냈어요.",
   result: "다 나누었어요! 바다에는 바다의 선물과 사람이 버린 것이 함께 밀려와요. 바다 친구의 부탁을 들어 볼까요?",
   friends: "바다 친구를 누르면 부탁을 들을 수 있어요. 짝과 함께 따라 말해요.",
@@ -372,6 +380,7 @@ let lanes;
 let votes;
 let selectedFriend = 0;
 let muted = false;
+let duelVoice = false;
 let audio;
 const narration = new Audio();
 let reading = 0;
@@ -426,13 +435,17 @@ function read(...lines) {
   };
   next();
 }
-function readScreen() {
-  if (view === "friends") read(friends[selectedFriend].request);
-  else if (view === "solo" && solo.order.some(id => !solo.sorted.has(id))) read(voiceLines.sort);
-  else if (view === "postcard") {
+function guideLines() {
+  if (view === "friends") return [voiceLines.friends];
+  if (view === "solo") {
+    const sorting = solo.order.some(id => !solo.sorted.has(id));
+    return sorting ? [voiceLines.sort] : [voiceLines.solo, voiceLines.sort];
+  }
+  if (view === "postcard") {
     const top = Math.max(...votes);
-    read(voiceLines.postcard, ...config.promises.filter((_, index) => votes[index] === top), voiceLines.activity);
-  } else read(voiceLines[view === "duelResult" ? "duel-result" : view]);
+    return [voiceLines.postcard, ...config.promises.filter((_, index) => votes[index] === top), voiceLines.activity];
+  }
+  return [voiceLines[view === "duelResult" ? "duel-result" : view]];
 }
 async function play(name) {
   if (muted) return;
@@ -499,6 +512,7 @@ function clearPointers() {
   pointers.clear();
 }
 function show(next) {
+  stopReading();
   clearTimeout(waveTimer);
   clearTimeout(holdTimer);
   clearPointers();
@@ -516,8 +530,6 @@ function show(next) {
   view = next;
   render();
   document.getElementById(focusAfter[next])?.focus({ preventScroll: true });
-  if (next === "friends") read(voiceLines.friends);
-  else readScreen();
 }
 function home() {
   return '<section class="home"' + scene("bg-home") + '><div class="home-copy"><h1>파도가 두고 간 것</h1><p>모두 선물일까?</p><div class="actions">' +
@@ -602,7 +614,7 @@ function friendsScreen() {
     '<div class="actions"><button data-go="result">결과로</button><button data-go="solo">다시 하기</button></div></section>';
 }
 function duelScreen() {
-  return '<div class="heading"><h1 id="duel-heading" tabindex="-1">두 사람 대결</h1><p>각자 자기 쪽 물건을 옮겨요.</p></div><section class="duel">' +
+  return '<div class="heading"><h1 id="duel-heading" tabindex="-1">두 사람 대결</h1><div class="actions"><p>각자 자기 쪽 물건을 옮겨요.</p><button id="duel-voice" type="button" aria-pressed="' + duelVoice + '">물건 이름 읽기: ' + (duelVoice ? '켜짐' : '꺼짐') + '</button></div></div><section class="duel">' +
     lanes.map(duelLane).join("") + '</section>';
 }
 function duelLane(lane, index) {
@@ -666,7 +678,6 @@ function callWave() {
     render();
     $(".sand-items .item")?.focus({ preventScroll: true });
     announce("모래사장에 물건 " + solo.order.length + "개가 나타났어요.");
-    if (!solo.sorted.size) read(voiceLines.sort);
   }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 30 : 1180);
 }
 function stateFor(lane) {
@@ -683,8 +694,8 @@ function completeSoloDrop() {
   const batchDone = solo.order.every(id => solo.sorted.has(id));
   if (solo.pendingNews) {
     solo.pendingNews = false;
+    stopReading();
     news.showModal();
-    read(voiceLines.news);
     news.addEventListener("close", () => {
       if (view !== "solo") return;
       stopReading();
@@ -713,7 +724,6 @@ function drop(lane, id, kind, keyboard = false) {
       solo.feedback = '토토: 다시 볼까? 누가 만들었을까? 바다일까, 사람일까?';
     }
     play("wrong");
-    if (lane === "solo") read(voiceLines.wrong);
     announce(lane === "solo" ? solo.feedback : state.message);
   } else {
     state.sorted.add(id);
@@ -724,7 +734,6 @@ function drop(lane, id, kind, keyboard = false) {
     if (lane === "solo") {
       solo.collected = item;
       solo.feedback = "별을 얻었어요!";
-      if (state.sorted.size !== config.items.length && !(id === "11" && config.showNews && !solo.newsSeen)) read(voiceLines[item.plastic ? "plastic" : kind]);
       if (id === "11" && kind === "trash" && config.showNews && !solo.newsSeen) {
         solo.newsSeen = true;
         solo.pendingNews = true;
@@ -745,7 +754,7 @@ function select(lane, id) {
   const state = stateFor(lane);
   if (!state || state.sorted.has(id)) return;
   state.selected = state.selected === id ? null : id;
-  read(getItem(id).name);
+  if (lane === "solo" || duelVoice) read(getItem(id).name);
   renderLane(lane);
   $('.item[data-lane="' + lane + '"][data-id="' + id + '"]')?.focus({ preventScroll: true });
 }
@@ -818,7 +827,12 @@ game.addEventListener("click", event => {
     $("#promise-" + vote).focus({ preventScroll: true });
     announce(config.promises[Number(vote)] + ", 조개 " + votes[Number(vote)] + "개");
   } else if (button.id === "wave") callWave();
-  else if (button.id === "reset-votes") {
+  else if (button.id === "duel-voice") {
+    duelVoice = !duelVoice;
+    if (!duelVoice) stopReading();
+    button.setAttribute("aria-pressed", String(duelVoice));
+    button.textContent = "물건 이름 읽기: " + (duelVoice ? "켜짐" : "꺼짐");
+  } else if (button.id === "reset-votes") {
     votes.fill(0);
     play("click");
     render();
@@ -913,14 +927,23 @@ function setMuted(value) {
   stopReading();
   if (audio?.state === "running") audio.suspend().catch(() => {});
 }
-$("#sound").addEventListener("click", () => {
-  setMuted(!muted);
-  if (!muted) readScreen();
-});
+$("#sound").addEventListener("click", () => setMuted(!muted));
+const guide = $("#guide");
 $("#listen").addEventListener("click", () => {
-  setMuted(false);
-  readScreen();
+  const lines = guideLines();
+  $("#guide-copy").replaceChildren(...lines.map(words => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = words;
+    return paragraph;
+  }));
+  guide.showModal();
+  read(...lines);
 });
+$("#guide-play").addEventListener("click", () => {
+  setMuted(false);
+  read(...guideLines());
+});
+guide.addEventListener("close", stopReading);
 $("#listen-news").addEventListener("click", () => {
   setMuted(false);
   read(voiceLines.news);
