@@ -190,7 +190,7 @@ body:has(.levels)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-e
 .ghost{flex-direction:column;text-align:center;--scene-height:clamp(43px,5.8dvh,155px)}
 .match .team-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:auto}
 .match .team-actions .check{margin:0}
-.listen{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding-block:4px;background:#e1f4eb;border-color:#84bdb0}
+.listen{--btn-ink:var(--ink);--btn-h:56px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:4px 14px;background:#e1f4eb;border-color:#84bdb0;font-size:calc(19 * var(--u));text-shadow:none}
 .listen img{width:24px;height:24px}
 .story .listen{min-height:56px}
 #speech-status{position:fixed;z-index:15;pointer-events:none;inset:auto 12px 12px;margin:auto;width:fit-content;max-width:calc(100% - 24px);padding:12px 18px;border:2px solid #2f7e82;border-radius:14px;background:#fffdf5;color:#175961;text-align:center}
