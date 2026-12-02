@@ -673,10 +673,11 @@ function properUnit(g){
   return ok ?? g.units.find(u => !unitInfo(g, u).tooMany) ?? g.units[g.units.length-1];
 }
 const answerCells = g => g.items.map(it => cellsOf(it.km, g.unit));
-// 확인 번호: 모둠번호-그래프번호-칸 수(두 자리씩)-확인 숫자(앞의 모든 숫자 합 % 10)
+// 확인 번호(짧게): 모둠번호-그래프번호-두 자리(10~99). 두 자리 = 모둠·그래프 번호와 막대마다 칸 수로 계산(식단이 바뀌면 번호도 바뀜)
 function confirmCode(team, g){
-  const body = answerCells(g).map(c => pad(c,2)).join('');
-  return team + '-' + g.k + '-' + body + '-' + (digitSum(String(team) + g.k + body) % 10);
+  let v = (team*31 + g.k*17) % 97;
+  for (const c of answerCells(g)) v = (v*13 + c + 1) % 97;
+  return team + '-' + g.k + '-' + (10 + v % 90);   // 두 자리는 언제나 10~99
 }
 
 /* =====================================================================
@@ -1317,7 +1318,7 @@ function viewMap(list){
 const BD = {};   // 모둠번호 → {1:true, 2:true} (화면에만, 저장 안 함)
 let lastTeam = 1;
 function readConfirm(t){
-  const m = String(t).match(/^([1-6])-([12])-(\d+)-(\d)$/); if (!m) return null;
+  const m = String(t).match(/^([1-6])-([12])-(\d{2})$/); if (!m) return null;
   const team = +m[1], k = +m[2];
   const g = graphs(team).list.find(x => x.k===k); if (!g) return null;
   return confirmCode(team, g)===t ? {team, k, g} : null;
@@ -1360,7 +1361,7 @@ function bigGraph(g, t, q){
       h('button', {type:'button', class:'itda-btn small', onclick: closeModal}, '닫기'));
   });
 }
-$('bdAdd').onclick = () => keypad({title:'확인 번호 넣기', dash:true, max:24, ok(d){
+$('bdAdd').onclick = () => keypad({title:'확인 번호 넣기', dash:true, max:6, ok(d){
   const r = readConfirm(d); if (!r) return '번호를 다시 확인해요';
   (BD[r.team] ||= {})[r.k] = true; lastTeam = r.team; SND.ok(); renderBoard(); toast(TEAM(r.team) + ' 그래프를 더했어요'); return true;
 }});

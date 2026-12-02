@@ -8,7 +8,7 @@ AI를 쓰지 않고, 인터넷에서 아무것도 불러오지 않아요. 학생
 
 ## 쓰는 차시
 - **5차시(수학 5. 막대그래프, 40분)**
-- 활동지 연결: 모둠이 받은 확인 번호를 **활동지 ③-5 막대그래프 탐구지의 '웹앱 확인 번호' 칸**에 적어요.
+- 활동지 연결: 모둠이 받은 짧은 확인 번호(예: 4-1-16)를 **활동지 ③-5 막대그래프 탐구지의 '웹앱 확인 번호' 칸**에 적어요.
 
 ## 수업 흐름
 | 누가·어디서 | 하는 일 |
@@ -37,15 +37,16 @@ AI를 쓰지 않고, 인터넷에서 아무것도 불러오지 않아요. 학생
 ## 모둠별 정답 (교사용)
 | 모둠 | 그래프 ① 눈금 · 칸 수 · 확인 번호 | 그래프 ② 눈금 · 칸 수(첫 막대 = 비교용 국내 재료) · 확인 번호 |
 |---|---|---|
-| 1 | 10km · 2·11·2 · `1-1-021102-8` | 1,000km · 시금치 0·소고기 8·명태 1 · `1-2-000801-2` |
-| 2 | 10km · 2·1·6·17 · `2-1-02010617-0` | 1,000km · 김 0·키위 10 · `2-2-0010-5` |
-| 3 | 10km · 26·31·1 · `3-1-263101-7` | 1,000km · 오징어 0·새우 3·파인애플 14 · `3-2-000314-3` |
-| 4 | 10km · 21·24·2·29 · `4-1-21240229-7` | **100km** · 감귤 3·팥 12 · `4-2-0312-2` |
-| 5 | 10km · 1·23·11 · `5-1-012311-4` | 1,000km · 배추 0·콩 10·바나나 2 · `5-2-001002-0` |
-| 6 | 10km · 30·1·21 · `6-1-300121-4` | 1,000km · 옥수수 0·닭고기 19·연어 8 · `6-2-001908-6` |
+| 1 | 10km · 2·11·2 · `1-1-14` | 1,000km · 시금치 0·소고기 8·명태 1 · `1-2-28` |
+| 2 | 10km · 2·1·6·17 · `2-1-66` | 1,000km · 김 0·키위 10 · `2-2-59` |
+| 3 | 10km · 26·31·1 · `3-1-87` | 1,000km · 오징어 0·새우 3·파인애플 14 · `3-2-99` |
+| 4 | 10km · 21·24·2·29 · `4-1-16` | **100km** · 감귤 3·팥 12 · `4-2-12` |
+| 5 | 10km · 1·23·11 · `5-1-62` | 1,000km · 배추 0·콩 10·바나나 2 · `5-2-10` |
+| 6 | 10km · 30·1·21 · `6-1-44` | 1,000km · 옥수수 0·닭고기 19·연어 8 · `6-2-49` |
 
 - 4모둠만 그래프 ②의 알맞은 눈금이 100km예요(외국 재료가 가까운 중국 하나뿐이라서). 모아 보기에서 "왜 눈금이 다를까?" 이야깃거리로 써요.
-- 확인 번호 규칙: 모둠번호 - 그래프번호 - 막대마다 칸 수(두 자리씩) - 확인 숫자(앞의 모든 숫자를 한 자리씩 더한 합 ÷ 10의 나머지). 칸 수 = 거리 ÷ 눈금 한 칸을 반올림.
+- 확인 번호 규칙(짧은 번호): **모둠번호 - 그래프번호 - 두 자리(10~99)**. 두 자리는 모둠·그래프 번호와 막대마다 칸 수로 계산해요(v = (모둠×31 + 그래프×17) ÷ 97의 나머지에서 시작해, 막대마다 v = (v×13 + 칸 수 + 1) ÷ 97의 나머지, 끝에 10 + v ÷ 90의 나머지). 칸 수 = 거리 ÷ 눈금 한 칸을 반올림.
+- 앱은 막대가 모두 맞아야 번호를 주고, 모아 보기는 지금 식단으로 번호를 다시 계산해 견줘요. 식단이 바뀌면 번호도 바뀌어요.
 
 ## 그림으로 보기 3가지
 - **거리 과녁**: 가운데가 우리 학교, 고리 4개가 10km·100km·1,000km·10,000km예요. 고리 하나를 지날 때마다 거리가 10배씩 멀어져요(로그 눈금). 방향은 태평양이 가운데인 세계 지도에서 보이는 방향(위 = 북쪽)이에요. 국내는 초록 화살표와 트럭, 외국은 파랑 화살표와 배.
@@ -68,7 +69,7 @@ AI를 쓰지 않고, 인터넷에서 아무것도 불러오지 않아요. 학생
 FG03-WzAsW1siMTLsm5QgN-ydvCjsm5QpIiwi7IOd7J28IOy2le2VmOydmCDrgqAiLDAsW1si7Z2R66-467ClIl0sWyLshozqs6DquLDrr7jsl63qta0iLDIsMl0sWyLshozrtojqs6DquLAiLDEwLDE4XSxbIuuPme2DnOyghCIsMTcsMjRdLFsi7Iuc6riI7LmY64KY66y8IiwxOCwyNV0sWyLrsLDstpTquYDsuZgiXSxbIuuLqOqwkCIsMTksM10sWyLsg53snbwg7LaV7ZWYIOuWoey8gOydtO2BrCJdXV0sWyIxMuyblCA47J28KO2ZlCkiLCLrtoDsgrAg7J2M7Iud7J2YIOuCoCIsMSxbWyLrj7zsp4Dqta3rsKUiLDExLDNdLFsi6rOg65Ox7Ja06rWs7J20Iiw5LDMzXSxbIuuvuOuCmOumrOustOy5qCIsMjAsMzRdLFsi6rmA6rWs7J20IiwyMSw4XSxbIuu2gOy2lOqyieygiOydtCJdLFsi6rOo65Oc7YKk7JyEIiwyMiwxOV1dXSxbIjEy7JuUIDnsnbwo7IiYKSIsIuyImOuLpOuCoCjsiJjsmpTsnbzsnYAg64ukIOuoueuKlCDrgqApIiwyLFtbIuyekOyepeuwpSIsMywxMV0sWyLtlbTrrLzsp6zrvZXqta0iLDIzLDI2XSxbIuq5kOyHvOyDiOyasCIsMjQsMjJdLFsi64yA7YyM7KCEIiwyNSwxXSxbIuq5jeuRkOq4sCJdLFsi7YyM7J247JWg7ZSMIiwyNiwyN11dXSxbIjEy7JuUIDIy7J28KO2ZlCkiLCLrj5nsp4AiLDMsW1si7LCw67O066as67ClIiwyNyw5XSxbIuuPmeyngCDtjKXso70iLDI4LDI4XSxbIu2biOygnOyYpOumrOq1rOydtCIsMjksMjldLFsi7IOB7LaU7IyIIiwzMCwyXSxbIuuPmey5mOuvuCJdLFsi6rekIiw0LDEzXV1dLFsiMTLsm5QgMjPsnbwo7IiYKSIsIuyxhOyLneydmCDrgqAiLDQsW1si7ZiE66-467ClIiwxLDFdLFsi67Cw7Lan6rWtIiw4LDddLFsi65GQ67aA6rCV7KCVIiwzMSwzMF0sWyLtjIzrnpjrrLTsuagiLDMyLDI1XSxbIuq5jeuRkOq4sCJdLFsi67CU64KY64KYIiw1LDE1XV1dLFsiMTLsm5QgMjTsnbwo66qpKSIsIuyEse2DhOygiCDstpXtlZgg6riJ7IudIiw1LFtbIu2BrOumrOyKpOuniOyKpCDrs7bsnYzrsKUiXSxbIuyYpeyImOyImO2BrOumvOyImO2UhCIsMzMsMzFdLFsi7ZeI67iM64ut64uk66as6rWs7J20IiwxMiwzMl0sWyLsl7DslrTsg5Drn6zrk5wiLDM0LDIwXSxbIuuwqeyauO2GoOuniO2GoCIsMzUsMV0sWyLrsLDstpTquYDsuZgiXSxbIuyCsO2DgCDrlLjquLDsvIDsnbTtgawiLDM2LDEwXV1dXV0-8
 ```
 
-- **옛 FM 코드(웹앱 ① 자료 코드)**도 받아요. 넣으면 6모둠 모두 같은 재료가 되고, 식단표 대신 "재료 목록"만 보여요(메뉴 이름 칸은 빈칸). 예: `FM03-010102020311041305150616-6` → 3모둠 확인 번호 `3-1-01022629-6`, `3-2-000218-6`.
+- **옛 FM 코드(웹앱 ① 자료 코드)**도 받아요. 넣으면 6모둠 모두 같은 재료가 되고, 식단표 대신 "재료 목록"만 보여요(메뉴 이름 칸은 빈칸). 예: `FM03-010102020311041305150616-6` → 3모둠 확인 번호 `3-1-31`, `3-2-90`.
 
 ## 번호 목록
 - 재료 그림: 01~17(웹앱 ①과 같음) + 18 시금치 · 19 단감 · 20 미나리 · 21 김 · 22 키위 · 23 오징어 · 24 새우 · 25 대파 · 26 파인애플 · 27 보리 · 28 팥 · 29 오리고기 · 30 상추 · 31 콩 · 32 파래 · 33 옥수수 · 34 연어 · 35 토마토 · 36 딸기
