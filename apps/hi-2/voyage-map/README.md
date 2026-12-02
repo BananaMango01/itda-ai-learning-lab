@@ -68,7 +68,7 @@
   - 프로젝트 간판: Paperlogy ExtraBold, 흰 글자, 남색(#13213A) 테두리 7, 입체 6, 흐림 4, 높이 160
   - 앱 이름 간판: Paperlogy ExtraBold, 한지 미색(#F6EEDC) 글자, 먹색(#2B2A28) 테두리 11, 주홍(#E0603A) 입체 8, 흐림 6, 높이 160
 - 서도·동도·둘레 바위섬 그림과 동해 지도, 도장 글자, 모둠 깃발은 코드(SVG)로 그립니다.
-- 추가 주문: `piece-spindle-tree.webp`(사철나무). 올라오기 전까지 4단계에 임시 그림이 보입니다. 올라오면 index.html의 `ART_READY`를 `true`로 바꿉니다.
+- 추가 주문: `piece-spindle-tree.webp`(사철나무) — 코덱스가 올려 4단계 섬 근처에 연결함(`ART_READY`=true).
 
 ## 6. 소리
 
