@@ -401,7 +401,7 @@ function show(next) {
 function home() {
   return '<section class="home"' + scene("bg-home") + '><div class="home-copy"><h1>파도가 두고 간 것</h1><p>모두 선물일까?</p><div class="actions">' +
     '<button id="start-solo" class="primary" data-go="solo">함께 나누기</button><button class="coral" data-go="duel">두 사람 대결</button><button class="cool" data-go="promises">우리 반 약속</button></div></div>' +
-    '<div class="home-art">' + art("toto-happy", "🐢") + '</div><button class="teacher" type="button" aria-label="선생님 설정, 2초 길게 누르기" title="선생님 설정 · 2초 길게 누르기">⚙</button></section>';
+    '<div class="home-art">' + art("toto-happy", "🐢") + '</div><button class="teacher" type="button" aria-label="선생님 설정, 2초 길게 누르기" title="선생님 설정 · 2초 길게 누르기"><img src="../../_shared/ui/icon-settings.webp" alt="" style="width:1.35em;height:1.35em;display:block;margin:auto"></button></section>';
 }
 function star(count) {
   return '<span class="star" aria-label="별 ' + count + '개">' + art("reward-star", "★") + '<span aria-hidden="true">' + count + '</span></span>';
