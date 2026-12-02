@@ -364,8 +364,9 @@ const SND={
 
 /* ================= 읽어 주기 ================= */
 let koVoice=null;
-function findVoice(){try{const v=(window.speechSynthesis&&speechSynthesis.getVoices())||[]; koVoice=v.find(x=>/^ko/i.test(x.lang))||null;}catch(e){koVoice=null;} document.body.classList.toggle('no-voice',!koVoice); document.querySelectorAll('[data-say]').forEach(b=>b.hidden=!koVoice);}
-if(window.speechSynthesis){findVoice(); try{speechSynthesis.addEventListener('voiceschanged',findVoice);}catch(e){}}
+function findVoice(){try{const v=((window.speechSynthesis&&speechSynthesis.getVoices())||[]).filter(x=>/^ko/i.test(x.lang)); koVoice=v.find(x=>x.localService)||v[0]||null;}catch(e){koVoice=null;} /* 기기 안 목소리를 먼저, 없으면 인터넷 목소리 */ document.body.classList.toggle('no-voice',!koVoice); document.querySelectorAll('[data-say]').forEach(b=>b.hidden=!koVoice);}
+if(window.speechSynthesis){findVoice(); try{speechSynthesis.addEventListener('voiceschanged',findVoice);}catch(e){} [500,1500,3000].forEach(t=>setTimeout(()=>{if(!koVoice) findVoice();},t)); /* 목소리 목록이 늦게 오는 기기(아이패드 등) */
+  document.addEventListener('pointerdown',()=>{if(!koVoice) findVoice();},{capture:true});}
 function speak(t){if(!koVoice) return; try{speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; try{u.voice=koVoice;}catch(_){} u.rate=.9; speechSynthesis.speak(u);}catch(e){}}
 const sayBtn=(text,label='읽어 주기')=>`<button class="itda-btn sm say" data-say="${esc(text)}" ${koVoice?'':'hidden'}><svg aria-hidden="true"><use href="#ic-say"/></svg>${label}</button>`;
 
@@ -385,6 +386,7 @@ function closeModal(){$('#layer').innerHTML='';}
 /* ================= 화면 ================= */
 function go(s){T.screen=s; render(); $('#main').scrollTop=0;}
 function render(){
+  if(window.speechSynthesis&&!koVoice) findVoice();
   const kid=['set','mission','q','thanks','end'].includes(T.screen);
   document.body.classList.toggle('kid',kid);
   const m=$('#muteBtn'); m.querySelector('img').src=UI+(soundOn()?'icon-sound-on.webp':'icon-sound-off.webp');
