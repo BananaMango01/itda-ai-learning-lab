@@ -249,7 +249,7 @@ input[type="checkbox"]{min-height:0;width:1.25em;height:1.25em;vertical-align:mi
   <form method="dialog">
     <h2 id="news-title">부산항 소식</h2>
     <p>부산항 바닷속에서도 버려진 타이어를 건져 냈어요.</p>
-    <button id="listen-news" type="button">소식 듣기</button>
+    <button id="listen-news" type="button">안내 듣기</button>
     <button class="primary" value="ok">계속하기</button>
   </form>
 </dialog>
@@ -292,10 +292,10 @@ const duelIds = ["01", "02", "03", "04", "07", "08", "11", "09"];
 const voiceLines = {
   home: "파도가 두고 간 것. 모두 선물일까? 함께 나누기, 두 사람 대결, 우리 반 약속 중 하나를 골라요.",
   solo: "함께 나누기. 파도야, 와라 단추를 눌러요.",
-  sort: "그림을 누르면 물건 이름을 들을 수 있어요. 물건을 누른 뒤 알맞은 바구니를 눌러요. 바구니까지 끌어도 돼요.",
+  sort: "물건을 누른 뒤 알맞은 바구니를 눌러요. 물건을 바구니까지 끌어도 돼요.",
   news: "부산항 바닷속에서도 버려진 타이어를 건져 냈어요.",
   result: "다 나누었어요! 바다에는 바다의 선물과 사람이 버린 것이 함께 밀려와요. 바다 친구의 부탁을 들어 볼까요?",
-  friends: "바다 친구를 누르면 부탁을 들을 수 있어요. 짝과 함께 따라 말해요.",
+  friends: "바다 친구를 골라요. 안내 듣기를 누르면 고른 친구의 부탁을 들을 수 있어요.",
   duel: "두 사람 대결. 두 친구가 왼쪽과 오른쪽에 서요. 각자 자기 쪽 물건만 알맞은 바구니에 넣어요.",
   "duel-result": "두 사람 모두 바다 지킴이! 우리 반이 함께 지킬 약속을 골라 볼까요?",
   promises: "우리 반 약속. 지키고 싶은 약속 그림을 눌러요. 그림을 누르면 조개가 하나씩 쌓여요. 다 골랐으면 약속 정하기를 눌러요.",
@@ -380,7 +380,6 @@ let lanes;
 let votes;
 let selectedFriend = 0;
 let muted = false;
-let duelVoice = false;
 let audio;
 const narration = new Audio();
 let reading = 0;
@@ -436,10 +435,11 @@ function read(...lines) {
   next();
 }
 function guideLines() {
-  if (view === "friends") return [voiceLines.friends];
+  if (view === "friends") return [voiceLines.friends, friends[selectedFriend].request];
   if (view === "solo") {
     const sorting = solo.order.some(id => !solo.sorted.has(id));
-    return sorting ? [voiceLines.sort] : [voiceLines.solo, voiceLines.sort];
+    if (!sorting) return [voiceLines.solo, voiceLines.sort];
+    return solo.selected ? [getItem(solo.selected).name, voiceLines.sort] : [voiceLines.sort];
   }
   if (view === "postcard") {
     const top = Math.max(...votes);
@@ -614,7 +614,7 @@ function friendsScreen() {
     '<div class="actions"><button data-go="result">결과로</button><button data-go="solo">다시 하기</button></div></section>';
 }
 function duelScreen() {
-  return '<div class="heading"><h1 id="duel-heading" tabindex="-1">두 사람 대결</h1><div class="actions"><p>각자 자기 쪽 물건을 옮겨요.</p><button id="duel-voice" type="button" aria-pressed="' + duelVoice + '">물건 이름 읽기: ' + (duelVoice ? '켜짐' : '꺼짐') + '</button></div></div><section class="duel">' +
+  return '<div class="heading"><h1 id="duel-heading" tabindex="-1">두 사람 대결</h1><p>각자 자기 쪽 물건을 옮겨요.</p></div><section class="duel">' +
     lanes.map(duelLane).join("") + '</section>';
 }
 function duelLane(lane, index) {
@@ -754,7 +754,6 @@ function select(lane, id) {
   const state = stateFor(lane);
   if (!state || state.sorted.has(id)) return;
   state.selected = state.selected === id ? null : id;
-  if (lane === "solo" || duelVoice) read(getItem(id).name);
   renderLane(lane);
   $('.item[data-lane="' + lane + '"][data-id="' + id + '"]')?.focus({ preventScroll: true });
 }
@@ -817,22 +816,15 @@ game.addEventListener("click", event => {
     if (state?.selected) drop(lane, state.selected, kind, event.detail === 0);
   } else if (friend !== undefined) {
     selectedFriend = Number(friend);
-    read(friends[selectedFriend].request);
     render();
     $("#friend-" + friend).focus({ preventScroll: true });
   } else if (vote !== undefined) {
     votes[Number(vote)]++;
-    read(config.promises[Number(vote)]);
     render();
     $("#promise-" + vote).focus({ preventScroll: true });
     announce(config.promises[Number(vote)] + ", 조개 " + votes[Number(vote)] + "개");
   } else if (button.id === "wave") callWave();
-  else if (button.id === "duel-voice") {
-    duelVoice = !duelVoice;
-    if (!duelVoice) stopReading();
-    button.setAttribute("aria-pressed", String(duelVoice));
-    button.textContent = "물건 이름 읽기: " + (duelVoice ? "켜짐" : "꺼짐");
-  } else if (button.id === "reset-votes") {
+  else if (button.id === "reset-votes") {
     votes.fill(0);
     play("click");
     render();
@@ -930,8 +922,8 @@ function setMuted(value) {
 $("#sound").addEventListener("click", () => setMuted(!muted));
 const guide = $("#guide");
 let openedGuideLines = [];
-$("#listen").addEventListener("click", () => {
-  openedGuideLines = guideLines();
+function openGuide(lines) {
+  openedGuideLines = lines;
   $("#guide-copy").replaceChildren(...openedGuideLines.map(words => {
     const paragraph = document.createElement("p");
     paragraph.textContent = words;
@@ -939,16 +931,15 @@ $("#listen").addEventListener("click", () => {
   }));
   guide.showModal();
   read(...openedGuideLines);
-});
+}
+$("#listen").addEventListener("click", () => openGuide(guideLines()));
 $("#guide-play").addEventListener("click", () => {
   setMuted(false);
   read(...openedGuideLines);
 });
 guide.addEventListener("close", stopReading);
-$("#listen-news").addEventListener("click", () => {
-  setMuted(false);
-  read(voiceLines.news);
-});
+$("#listen-news").addEventListener("click", () => openGuide([voiceLines.news]));
+window.addEventListener("pagehide", stopReading);
 $("#fullscreen").addEventListener("click", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
