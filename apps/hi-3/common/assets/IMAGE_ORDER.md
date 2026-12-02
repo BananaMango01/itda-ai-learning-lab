@@ -37,3 +37,33 @@
 3. `badge-bank-rich.webp` — 근거 부자, 높이 쌓인 쪽지 더미 위에 작은 별 하나
 
 설계 도면(청사진) 세계의 깔끔한 2D 일러스트, 둥근 외곽선, 명암 한 단계. 색은 진파랑 #1E4E8C, 파랑 #2E6CB5, 바탕 #EEF3FA, 민트 #2BB5A0, 주황 #F28C28. 사람 얼굴 금지. 상표 로고 금지. 그림 속 글자 없음. 반드시 이미지 한 장에 독립된 스프라이트 세 개를 가로 3칸 1줄로 배치. 칸마다 정중앙, 넉넉한 투명 여백, 칸 구분선 없음, 서로 닿지 않음. 전체 캔버스 가로형 3:1. 첨부한 badge-1과 똑같은 둥근 방패형 휘장 실루엣, 외곽선 두께, 색감, 왼쪽 위 광원과 한 단계 그림자를 일치시켜. 안쪽 상징만 바꾸고 로봇은 제외. 캔버스 배경과 칸 사이 완전 투명, 외곽에 흰색 띠 없음. 그림에 글자, 숫자, 로고, 실제 상표, 사람 얼굴, 국기, 기관 또는 유명 캐릭터 없음. 왼쪽 칸은 첫 저금, 둥근 금고 투입구로 들어가는 앱 창 모양 카드 한 장. 가운데 칸은 세 갈래 모두 저금, 나란히 선 앱 창 모양 카드 세 장. 오른쪽 칸은 근거 부자, 높이 쌓인 쪽지 더미 위에 작은 별 하나. Output three separate cutouts on an actual transparent alpha canvas, edge-to-edge empty transparency between the three columns. Subject occupies at most 82% of each cell. No glow, no drop shadow outside the silhouettes, no halo, no backing plate except the shield itself. Use the specified mint and orange for accents instead of pink, red or bright yellow. Color and shading should closely match the reference.
+
+## 추가 주문 (2026-12-02, 사용자 테스트 피드백 보드 feedback-board)
+| 파일 이름 | 무엇 | 크기 | 배경 | 쓰는 화면 | 상태 |
+|---|---|---|---|---|---|
+| tester-tap.webp | 손가락 하나가 태블릿 화면을 누르는 모습(손과 태블릿만, 얼굴 없음), 누른 곳에 동그란 물결 | 512×512 | 투명 | feedback-board 처음 화면 [써 본 친구 모드] | 주문 |
+| fb-rabbit.webp | 빨리 달리는 토끼(옆모습, 움직임 선) | 320×320 | 투명 | 질문 ㉢ '빨리', 결과 계기판 | 주문 |
+| fb-steps.webp | 걷는 아이의 발자국 두 개(사람은 그리지 않음) | 320×320 | 투명 | 질문 ㉢ '보통' | 주문 |
+| fb-turtle.webp | 천천히 걷는 거북이(옆모습, 민트 등껍질) | 320×320 | 투명 | 질문 ㉢ '오래', 결과 계기판 | 주문 |
+| fb-thumb.webp | 엄지를 세운 손(손만) | 320×320 | 투명 | 질문 ㉡ '안 멈췄어요' | 주문 |
+| talk-1.webp | 펼친 책 위에 물음표 말풍선(글자 없음) — 글을 못 읽겠어요 | 256×256 | 투명 | 질문 ㉣ 말 카드 1, 결과 말풍선 | 주문 |
+| talk-2.webp | 아주 작은 단추를 돋보기로 보는 모습 — 버튼이 작아요 | 256×256 | 투명 | 말 카드 2 | 주문 |
+| talk-3.webp | 앱 창이 바람처럼 흩어져 사라지는 모습 — 결과가 너무 빨리 사라져요 | 256×256 | 투명 | 말 카드 3 | 주문 |
+| talk-4.webp | 손가락 하나와 물음표 두 개 — 어디를 눌러야 할지 몰랐어요 | 256×256 | 투명 | 말 카드 4 | 주문 |
+| talk-5.webp | 가는 줄글(선으로만)을 돋보기로 보는 종이 — 글씨가 작아요 | 256×256 | 투명 | 말 카드 5 | 주문 |
+| talk-6.webp | 소리 물결이 나오는 스피커와 작은 별 — 소리가 있으면 좋겠어요 | 256×256 | 투명 | 말 카드 6 | 주문 |
+| talk-7.webp | 겹친 색 동그라미 세 개(민트·주황·파랑)와 물음표 — 색이 헷갈려요 | 256×256 | 투명 | 말 카드 7 | 주문 |
+| talk-8.webp | 둥글게 돌아오는 화살표 안의 별 — 또 쓰고 싶어요 | 256×256 | 투명 | 말 카드 8 | 주문 |
+| talk-9.webp | 동그라미 안의 커다란 체크 표시 — 하나도 안 어려웠어요 | 256×256 | 투명 | 말 카드 9 | 주문 |
+| badge-rebuild.webp | 배지 '고쳐 짓기 성공': badge-1과 같은 방패 휘장 안에 올라가는 계단과 공구, 별 | 384×384 | 투명 | 연구원 모드 비교 보기 | 주문 |
+
+그동안 앱은 같은 자리에 앱 안에서 그린 임시 그림(SVG)을 보여 준다. 파일을 이 폴더에 올리면 코드 수정 없이 바로 바뀐다.
+
+### 추가 주문 프롬프트 (코덱스가 그대로 쓰기)
+공통 문장(모든 장 앞에 붙임): 설계 도면(청사진) 세계의 깔끔한 2D 일러스트, 둥근 외곽선, 명암 한 단계. 색은 진파랑 #1E4E8C, 파랑 #2E6CB5, 바탕 #EEF3FA, 민트 #2BB5A0, 주황 #F28C28. 첨부한 디디 기준 그림의 둥근 진파랑 외곽선 두께, 색감, 왼쪽 위 광원과 한 단계 그림자를 일치시켜. 사람 얼굴 금지(손이나 발자국만). 상표 로고 금지. 그림에 글자, 숫자, 로고, 국기, 기관 또는 유명 캐릭터 없음. 캔버스 배경과 칸 사이 완전 투명, 칸 구분선 없음, 서로 닿지 않음, 외곽에 흰색 띠 없음. Output separate cutouts on an actual transparent alpha canvas. Subject occupies at most 82% of each cell. No glow, no drop shadow outside the silhouettes, no halo. Use the specified mint and orange for accents instead of pink, red or bright yellow. Color and shading should closely match the reference. 어린 학년이 64px로 작게 보아도 알아볼 수 있게 굵고 단순한 실루엣.
+
+1장(가로 3칸 2줄, 3:2): 위 왼쪽 `fb-rabbit.webp` 옆모습으로 빨리 달리는 토끼와 짧은 움직임 선. 위 가운데 `fb-steps.webp` 걷는 아이의 발자국 두 개, 사람 없음. 위 오른쪽 `fb-turtle.webp` 옆모습으로 천천히 걷는 거북이, 민트 등껍질. 아래 왼쪽 `fb-thumb.webp` 엄지를 세운 손. 아래 가운데 `tester-tap.webp` 손가락 하나가 태블릿 화면을 누르고 누른 곳에 동그란 물결, 손과 태블릿만. 아래 오른쪽 `badge-rebuild.webp` 기존 badge-1과 똑같은 둥근 방패형 휘장 실루엣 안에 올라가는 계단, 작은 렌치, 끝에 빛나는 별(이 칸만 badge-1을 참고 이미지로 함께 첨부).
+
+2장(가로 3칸 3줄, 1:1): 위 줄 왼쪽부터 `talk-1` 펼친 책 위 물음표 말풍선, `talk-2` 아주 작은 단추를 돋보기로 보는 모습, `talk-3` 앱 창(위쪽 파란 바가 있는 둥근 창)이 바람처럼 조각나 흩어지는 모습. 가운데 줄 `talk-4` 손가락 하나와 물음표 두 개, `talk-5` 가는 줄글을 선으로만 그린 종이를 돋보기로 보는 모습, `talk-6` 소리 물결이 나오는 스피커와 작은 별. 아래 줄 `talk-7` 겹친 색 동그라미 세 개(민트·주황·파랑)와 작은 물음표, `talk-8` 둥글게 돌아오는 화살표 안의 별, `talk-9` 동그라미 안의 커다란 체크 표시. 물음표는 글자가 아니라 모양으로 그린다.
+
+칸별로 잘라 표의 크기(px)로 WebP 저장, 한 장 300KB 이하. 상태를 '완료'로 바꾸고 PROMPTS.md에 위 프롬프트를 적는다.
