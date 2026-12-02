@@ -132,7 +132,10 @@ dialog .sentence{font-size:1.25em}
 .voice-sheet .sentence{min-height:0;font-size:clamp(26px,2.7vw,96px);padding:.18em .32em}
 .voice-sheet>.row:has([data-action=star]){gap:.45em}
 .voice-sheet .voice{grid-template-rows:auto auto auto auto}
-.voice strong{font-family:var(--font-play);font-weight:400;font-size:1.25em}
+.voice-sheet button,.voice-sheet .sentence,.voice-sheet .voice>strong{font-family:var(--font-play);font-weight:400}
+.voice-sheet .voice>strong{font-size:1.25em}
+.voice-sheet .voice button{font-size:1.15em}
+.voice-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));gap:.6em}
 .voice .art{aspect-ratio:2.8;width:100%;height:auto;min-height:110px;max-height:clamp(125px,26vh,580px)}
 .voice .art img:not(.background){inset:3% 0 0;height:94%}
 .voice .note{min-height:1.4em}
@@ -220,7 +223,9 @@ const artworkFiles = new Map([
 
 let screen = 'home', scene = 0, quiz = 0, stars = 0, showGuide = false;
 let slow = false, muted = false, reading = 0, speech = 0;
-let audio, currentUtterance, currentClip, speechTimer, turnTimer, hold, draft, editScene, editQuiz;
+let audio, currentUtterance, currentClip, speechTimer, hold, draft, editScene, editQuiz;
+let aiPlaying = false;
+let recording, recordedUrl, recordingPlayer;
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
 const button = (label, attrs = '') => '<button type="button" ' + attrs + '>' + label + '</button>';
@@ -270,7 +275,13 @@ function stopReading() {
   reading++;
   app.querySelectorAll('.lit').forEach(node => node.classList.remove('lit'));
 }
+function setAIPlaying(active) {
+  aiPlaying = active;
+  const control = $('[data-action="listen"]', app);
+  if (control) control.textContent = active ? '멈추기' : '들어 보기';
+}
 function stopSpeech() {
+  setAIPlaying(false);
   speech++;
   clearTimeout(speechTimer);
   currentUtterance = null;
@@ -281,7 +292,7 @@ function stopSpeech() {
 function stopActivity() {
   stopReading();
   stopSpeech();
-  clearTimeout(turnTimer);
+  resetRecording();
 }
 function links(selected, count, name) {
   return '<div class="progress" role="group" aria-label="' +
@@ -357,7 +368,8 @@ function voiceMarkup() {
     '<section class="voice"><strong>AI 읽어 주기 목소리</strong>' + art(assets.computer) +
     action('listen', '들어 보기', 'class="primary"') + '<p class="note" id="voice-note" aria-live="polite"></p></section>' +
     '<section class="voice class" id="class-card"><strong>우리 반 목소리</strong>' + art(assets.classroom) +
-    action('turn', '우리 차례!', 'class="warm"') + '<p class="note" id="turn-note" aria-live="polite"></p></section></div>' +
+    '<div class="voice-controls">' + action('turn', '우리 차례!', 'class="warm"') +
+    action('play-recording', '우리 목소리 듣기', 'hidden') + '</div><p class="note" id="turn-note" aria-live="polite"></p></section></div>' +
     '<div class="row">' + action('star', '별 붙이기', 'class="warm"') +
     '<span id="star-count" aria-live="polite">' + star(stars) + '<span class="foot"> 별 ' + stars + '개</span></span>' +
     reasons.map((reason, i) => action('reason:' + i, reason + ' <strong>' + counts[i] + '</strong>')).join('') +
@@ -409,8 +421,18 @@ async function readScene() {
   }
 }
 function listen() {
+  if (recording) return;
+  const wasPlaying = aiPlaying;
   stopSpeech();
-  endTurn();
+  if (recordingPlayer) {
+    stopRecordingPlayback();
+    updateRecordingControls('');
+  }
+  if (wasPlaying) {
+    $('#voice-note').textContent = '';
+    return;
+  }
+  setAIPlaying(true);
   const run = speech;
   const note = $('#voice-note');
   const text = config.scenes[scene].text;
@@ -425,6 +447,7 @@ function listen() {
     if (run !== speech) return;
     clearTimeout(speechTimer);
     if (bundledIndex < 0) {
+      setAIPlaying(false);
       note.textContent = message;
       return;
     }
@@ -437,6 +460,7 @@ function listen() {
       clearTimeout(speechTimer);
       clip.pause();
       currentClip = null;
+      setAIPlaying(false);
       note.textContent = message;
     };
     clip.addEventListener('playing', () => {
@@ -473,6 +497,7 @@ function listen() {
       if (run !== speech || currentUtterance !== utterance) return;
       clearTimeout(speechTimer);
       currentUtterance = null;
+      setAIPlaying(false);
       note.textContent = message;
     };
     const recover = () => {
@@ -480,6 +505,7 @@ function listen() {
       finish(failed);
       if (!started) {
         synth.cancel();
+        setAIPlaying(true);
         note.textContent = preparing;
         playBundled(failed);
       }
@@ -502,21 +528,128 @@ function listen() {
   }
   speakWhenReady();
 }
-function endTurn() {
-  clearTimeout(turnTimer);
-  $('#class-card')?.classList.remove('turn');
-  if ($('#turn-note')) $('#turn-note').textContent = '';
+function updateRecordingControls(message) {
+  const turnButton = $('[data-action="turn"]', app);
+  if (!turnButton) return;
+  const playbackButton = $('[data-action="play-recording"]', app);
+  $('[data-action="listen"]', app).disabled = Boolean(recording);
+  turnButton.textContent = recording
+    ? (recording.stopping ? '녹음 마무리 중' : recording.recorder ? '녹음 끝내기' : '요청 취소')
+    : recordedUrl ? '다시 녹음하기' : '우리 차례!';
+  turnButton.disabled = Boolean(recording?.stopping);
+  playbackButton.hidden = !recordedUrl || Boolean(recording);
+  playbackButton.textContent = recordingPlayer ? '우리 목소리 멈추기' : '우리 목소리 듣기';
+  $('#class-card').classList.toggle('turn', Boolean(recording?.recorder && !recording.stopping));
+  if (message !== undefined) $('#turn-note').textContent = message;
 }
-function turn() {
+function stopRecordingPlayback() {
+  const player = recordingPlayer;
+  recordingPlayer = null;
+  player?.pause();
+  updateRecordingControls();
+}
+function releaseRecording(session) {
+  if (!session) return;
+  clearTimeout(session.timer);
+  session.stream?.getTracks().forEach(track => track.stop());
+}
+function resetRecording() {
+  const session = recording;
+  recording = null;
+  if (session?.recorder && session.recorder.state !== 'inactive') session.recorder.stop();
+  releaseRecording(session);
+  stopRecordingPlayback();
+  if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+  recordedUrl = null;
+  updateRecordingControls('');
+}
+function finishRecording(session) {
+  if (recording !== session || session.stopping) return;
+  if (!session.recorder) {
+    recording = null;
+    updateRecordingControls('');
+    return;
+  }
+  session.stopping = true;
+  if (session.recorder.state !== 'inactive') session.recorder.stop();
+  releaseRecording(session);
+  updateRecordingControls('녹음을 마무리하고 있어요.');
+}
+async function turn() {
+  if (recording) {
+    finishRecording(recording);
+    return;
+  }
   stopSpeech();
   $('#voice-note').textContent = '';
-  endTurn();
-  const card = $('#class-card');
-  // Restart the animation even on rapid repeat presses.
-  void card.offsetWidth;
-  card.classList.add('turn');
-  $('#turn-note').textContent = '지금 읽어요!';
-  turnTimer = setTimeout(endTurn, 12000);
+  stopRecordingPlayback();
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    updateRecordingControls('이 브라우저에서는 녹음할 수 없어요. Chrome이나 Edge에서 열어 주세요.');
+    return;
+  }
+  const session = {chunks:[]};
+  recording = session;
+  updateRecordingControls('마이크 사용을 허용해 주세요.');
+  try {
+    session.stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    if (recording !== session) {
+      releaseRecording(session);
+      return;
+    }
+    const recorder = new MediaRecorder(session.stream);
+    session.recorder = recorder;
+    recorder.addEventListener('dataavailable', event => {
+      if (recording === session && event.data.size) session.chunks.push(event.data);
+    });
+    recorder.addEventListener('error', () => recordingFailed(session, '녹음 중 문제가 생겼어요. 다시 눌러 주세요.'), {once:true});
+    recorder.addEventListener('stop', () => {
+      releaseRecording(session);
+      if (recording !== session) return;
+      recording = null;
+      const clip = new Blob(session.chunks, {type:recorder.mimeType || session.chunks[0]?.type});
+      if (!clip.size) {
+        updateRecordingControls('녹음된 소리가 없어요. 다시 눌러 주세요.');
+        return;
+      }
+      if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+      recordedUrl = URL.createObjectURL(clip);
+      updateRecordingControls('녹음했어요. 두 목소리를 들어 보세요.');
+    }, {once:true});
+    recorder.start();
+    session.timer = setTimeout(() => finishRecording(session), 20000);
+    updateRecordingControls('녹음 중이에요. 지금 읽어요!');
+  } catch (error) {
+    recordingFailed(session, error.name === 'NotAllowedError'
+      ? '마이크가 차단됐어요. 주소창에서 마이크를 허용해 주세요.'
+      : '마이크를 사용할 수 없어요. 연결을 확인해 주세요.');
+  }
+}
+function recordingFailed(session, message) {
+  releaseRecording(session);
+  if (recording !== session) return;
+  recording = null;
+  updateRecordingControls(message);
+}
+function playRecording() {
+  if (recordingPlayer) {
+    stopRecordingPlayback();
+    updateRecordingControls('');
+    return;
+  }
+  if (!recordedUrl || recording) return;
+  stopSpeech();
+  $('#voice-note').textContent = '';
+  const player = new Audio(recordedUrl);
+  recordingPlayer = player;
+  updateRecordingControls('우리 반 목소리를 듣고 있어요!');
+  const finish = message => {
+    if (recordingPlayer !== player) return;
+    stopRecordingPlayback();
+    updateRecordingControls(message);
+  };
+  player.addEventListener('ended', () => finish(''), {once:true});
+  player.addEventListener('error', () => finish('녹음한 소리를 재생할 수 없어요.'), {once:true});
+  player.play().catch(() => finish('녹음한 소리를 재생할 수 없어요.'));
 }
 synth?.getVoices();
 app.addEventListener('click', event => {
@@ -565,6 +698,7 @@ app.addEventListener('click', event => {
     case 'slow': case 'normal': stopReading(); slow = name === 'slow'; redraw(); break;
     case 'listen': listen(); break;
     case 'turn': turn(); break;
+    case 'play-recording': playRecording(); break;
     case 'star': {
       stars++;
       tone('star');
@@ -627,7 +761,6 @@ function drawPauses(focus) {
 function openTeacher() {
   if (dialog.open) return;
   stopActivity();
-  endTurn();
   draft = structuredClone(config);
   editScene = scene;
   editQuiz = quiz;
