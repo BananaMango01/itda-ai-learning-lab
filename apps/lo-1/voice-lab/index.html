@@ -11,7 +11,7 @@
 body{margin:0;min-height:100dvh;background:var(--paper);color:var(--deep);font-family:var(--font-body);user-select:none;overflow-wrap:anywhere}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 20%,#fffdf7 12%,transparent 65%),repeating-linear-gradient(113deg,#966a2710 0 1px,transparent 1px 5px),linear-gradient(164deg,#fff9ef 54%,#fff 54.4% 55.5%,#8fd3d6 56% 75%,#2fa4a9 75.5%);opacity:.65}
 button,input,textarea,select{font:inherit}
-button{min-width:56px;min-height:56px;padding:.5em .9em;border:2px solid #89bab4;border-radius:1em;background:#fffdf6;color:var(--deep);font-weight:800;box-shadow:0 4px 0 #8cbab1;cursor:pointer;touch-action:manipulation}
+button{font-family:var(--font-body);min-width:56px;min-height:56px;padding:.5em .9em;border:2px solid #89bab4;border-radius:1em;background:#fffdf6;color:var(--deep);font-weight:800;box-shadow:0 4px 0 #8cbab1;cursor:pointer;touch-action:manipulation}
 button:active{transform:translateY(3px);box-shadow:none}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a64125;outline-offset:3px}
 button:disabled{opacity:.52;cursor:default}
@@ -225,20 +225,22 @@ function art(name, background = '', extra = '') {
     (background ? image(background, 'class="background"') : '') +
     (artworkFiles.has(name) ? '' : '<span class="shell"></span>') + image(name) + '</div>';
 }
-function tone(kind) {
+async function tone(kind) {
   if (muted) return;
   try {
     audio ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === 'suspended') audio.resume().catch(() => {});
-    const patterns = {click:[750], star:[620,830,1100], clap:[130,175,140]};
+    if (audio.state !== 'running') await audio.resume();
+    if (muted || audio.state !== 'running') return;
+    const patterns = {click:[820,590], star:[620,830,1100], clap:[350,490,410]};
+    const firstBeat = audio.currentTime + .01;
     patterns[kind].forEach((hz, index) => {
-      const start = audio.currentTime + index * .075;
+      const start = firstBeat + index * (kind === 'click' ? .034 : .09);
       const oscillator = audio.createOscillator();
       const envelope = audio.createGain();
       oscillator.type = kind === 'clap' ? 'triangle' : 'sine';
       oscillator.frequency.setValueAtTime(hz, start);
       oscillator.frequency.exponentialRampToValueAtTime(hz * .7, start + .09);
-      envelope.gain.setValueAtTime(.09, start);
+      envelope.gain.setValueAtTime(.18, start);
       envelope.gain.exponentialRampToValueAtTime(.001, start + .12);
       oscillator.connect(envelope).connect(audio.destination);
       oscillator.start(start);
