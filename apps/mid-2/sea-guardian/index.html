@@ -225,18 +225,21 @@ textarea:focus,input:focus{outline:4px solid var(--sc);outline-offset:2px}
 .gbtn img{height:clamp(48px,3.4vw,130px)}
 .gbtn[aria-pressed="true"]{border-color:var(--s3);background:#fff0ec;transform:translateY(-3px)}
 .relay .sp{flex:1}
-.cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:clamp(8px,1vw,36px);perspective:1600px}
-.rcard{position:relative;border:0;padding:0;background:none;cursor:pointer;min-height:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr;gap:clamp(8px,1vw,36px)}
+/* 카드 칸: 카드 그림(600×840, 5:7) 모양을 그대로 지키도록 칸 크기에 맞춰 카드 크기를 정함 */
+.slot{min-height:0;min-width:0;container-type:size;display:flex;align-items:center;justify-content:center;perspective:1600px}
+.rcard{position:relative;border:0;padding:0;background:none;cursor:pointer;width:min(100cqw,71.43cqh);height:min(100cqh,140cqw);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .rcard.flip{transform:rotateY(180deg)}
-.rcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-card);display:flex;align-items:center;justify-content:center;flex-direction:column}
-.rcard .back{border:6px solid #fff}
-.rcard .back.has-img{background:url(assets/card-back.webp) center/cover}
+.rcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8%/5.7%;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.rcard .back{border:6px solid #fff;box-shadow:var(--shadow-card)}
+.rcard .back.has-img{background:url(assets/card-back.webp) center/100% 100% no-repeat;border:0;box-shadow:none;filter:drop-shadow(0 8px 10px rgb(15 76 92/.35))}
 .rcard .back.ph{background:repeating-radial-gradient(circle at 50% 120%,#FF6F59 0 18px,#ff8873 18px 36px)}
-.rcard .back .no{font-family:var(--font-play);font-size:clamp(40px,4.4vw,170px);color:var(--ink);line-height:1;width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:50%;background:#DFF5F3;border:5px solid #fff;box-shadow:0 6px 12px -6px rgb(15 76 92/.5)}
-.rcard .back .qm{font-weight:800;color:#fff;font-size:var(--fs-small);background:rgb(15 76 92/.6);border-radius:999px;padding:0 .7em;margin-top:.3em}
-.rcard .front{transform:rotateY(180deg);background:#fffbf0;border:6px solid var(--s3);gap:.2em;padding:.3em}
-.rcard .front img{height:55%;width:auto}
-.rcard .front b{font-size:var(--fs-small);text-align:center;line-height:1.2}
+.rcard .back .no{font-family:var(--font-play);font-size:calc(min(100cqw,71.43cqh)*.24);color:var(--ink);line-height:1;width:1.85em;height:1.85em;display:grid;place-items:center;border-radius:50%;background:#DFF5F3;border:5px solid #fff}
+.rcard .back.has-img .no{background:none;border:0}
+.rcard .back .qm{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);white-space:nowrap;font-weight:800;color:#fff;font-size:clamp(14px,calc(min(100cqw,71.43cqh)*.085),40px);background:rgb(15 76 92/.6);border-radius:999px;padding:0 .7em}
+.rcard .front{transform:rotateY(180deg);background:#fffbf0;border:6px solid var(--s3);gap:.3em;padding:.3em;box-shadow:var(--shadow-card)}
+.rcard .front img{width:80%;height:auto;max-height:60%;object-fit:contain}
+.rcard .front b{font-size:clamp(16px,calc(min(100cqw,71.43cqh)*.1),44px);text-align:center;line-height:1.2}
 .rcard:disabled{cursor:default}
 .rcard.used .front{opacity:.75}
 .note{flex:none;text-align:center;font-size:var(--fs-small);font-weight:700;background:rgb(255 255 255/.8);border-radius:999px;padding:.15em .8em;align-self:center}
@@ -287,7 +290,7 @@ textarea:focus,input:focus{outline:4px solid var(--sc);outline-offset:2px}
   .s3{grid-template-columns:1fr;flex:none}.letter{overflow:visible}.fbtn.wide{grid-column:auto}.friends{grid-template-columns:repeat(5,1fr)}.fbtn{flex-direction:column;text-align:center}.s3-side h3{display:none}
   .s5-wrap{grid-template-columns:1fr;grid-template-rows:1fr auto}
   .pond{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);padding-right:0}
-  .cards{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
   .allgrid{grid-template-columns:repeat(2,1fr)}
   .guide .say{display:none}
   .thead small{display:none}
@@ -808,7 +811,7 @@ function renderCards() {
   S4.deck.forEach((D, i) => {
     const b = el('button', 'rcard' + (S4.open[i] ? ' flip used' : '')); b.type = 'button';
     b.setAttribute('aria-label', S4.open[i] ? `${D.n} ${D.friend}` : `카드 ${i + 1}`);
-    b.innerHTML = `<span class="face back"><span class="no">${i + 1}</span><span class="qm">어떤 장면일까?</span></span><span class="face front"><img src="${A}${D.img}" alt=""><b>${D.n} ${esc(D.friend)}</b></span>`;
+    b.innerHTML = `<span class="face back"><span class="no">${i + 1}</span><span class="qm">어떤 장면?</span></span><span class="face front"><img src="${A}${D.img}" alt=""><b>${D.n} ${esc(D.friend)}</b></span>`;
     useImage(b.querySelector('.back'), 'card-back.webp');
     tap(b, () => {
       if (S4.open[i]) { sfx.click(); showCard(D, null); return; }
@@ -818,7 +821,7 @@ function renderCards() {
       const hit = D.friend === S4.guess; if (hit) addScore(S4.turn, 1);
       setTimeout(() => { showCard(D, hit); b.classList.add('used'); renderRelay(); if (hit) { sfx.right(); g4(`짐작 성공! ${S4.turn}모둠 +1`, true); } else g4('카드를 보고 마음과 동작을 상상해 봐요.'); }, 650);
     });
-    c.appendChild(b);
+    const slot = el('div', 'slot'); slot.appendChild(b); c.appendChild(slot);
   });
 }
 function showCard(D, hit) {
