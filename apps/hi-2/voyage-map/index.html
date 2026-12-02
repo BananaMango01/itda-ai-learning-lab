@@ -348,7 +348,7 @@ button{font:inherit}
     <img class="itda-band__app" src="assets/title-app.webp" alt="안용복의 뱃길 지도">
   </div>
   <div class="itda-band__tools">
-    <a id="more" class="itda-btn" hidden target="_blank" rel="noopener">더 알아보기: 독도365</a>
+    <a id="more" class="itda-btn" hidden target="_blank" rel="noopener" style="text-decoration:none"><img class="itda-btn__icon" src="../../_shared/ui/icon-star.webp" alt="">더 알아보기: 독도365</a>
     <button id="btnHome" class="itda-btn" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-home.webp" alt="">처음으로</button>
     <button id="btnFull" class="itda-btn" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-fullscreen.webp" alt=""><span>크게 보기</span></button>
     <button id="btnSound" class="itda-btn" type="button" aria-pressed="false"><img class="itda-btn__icon" src="../../_shared/ui/icon-sound-on.webp" alt=""><span>소리 끄기</span></button>
@@ -429,7 +429,7 @@ button{font:inherit}
 
 <script>
 /* 독도365 주소 — 비어 있으면 '더 알아보기: 독도365' 단추를 숨긴다. [교사 확인] */
-const DOKDO365_URL = "";
+const DOKDO365_URL = "https://dokdo-365.pinego.workers.dev";
 
 /* 아직 코덱스에게 '추가 주문'한 그림. 그림이 assets/에 올라오면 true로 바꾼다.
    false인 동안은 같은 크기의 임시 그림(둥근 실루엣 + 이름)이 보인다. */
