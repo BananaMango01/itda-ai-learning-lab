@@ -201,7 +201,7 @@ textarea:focus,input:focus{outline:4px solid var(--sc);outline-offset:2px}
 .fbtn[aria-pressed="true"]{border-color:var(--s3);background:#fff0ec;transform:translateY(-3px)}
 .fbtn.wide{grid-column:1/-1}
 .letter{position:relative;min-height:0;border-radius:var(--r-l);padding:clamp(10px,3vh,100px) clamp(22px,4vw,150px);display:flex;flex-direction:column;justify-content:center;gap:clamp(1px,.3vh,14px);overflow:hidden}
-.letter.has-img{background:url(assets/letter-paper.webp) center/100% 100% no-repeat}
+.letter.has-img{background:url(assets/letter-paper.webp) center/100% 100% no-repeat;padding:clamp(14px,8%,120px) 10%}
 .letter.ph{background:#fffbf0;border:6px solid #fff;box-shadow:var(--shadow-float);background-image:repeating-linear-gradient(transparent 0 46px,rgb(32 163 158/.0) 46px),radial-gradient(circle at 96% 92%,#ffd9cf 0 40px,transparent 41px),radial-gradient(circle at 4% 8%,#d2f0ec 0 34px,transparent 35px)}
 .lrow{display:flex;align-items:center;gap:.6em;flex:0 0 auto;min-height:clamp(32px,4.1vh,150px);border-bottom:3px dashed rgb(32 163 158/.35);animation:unfold .45s cubic-bezier(.3,1.4,.5,1) both}
 .lrow.sub{margin-left:clamp(24px,3vw,110px);border-bottom-color:rgb(255 111 89/.35)}
@@ -231,8 +231,8 @@ textarea:focus,input:focus{outline:4px solid var(--sc);outline-offset:2px}
 .rcard .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-card);display:flex;align-items:center;justify-content:center;flex-direction:column}
 .rcard .back{border:6px solid #fff}
 .rcard .back.has-img{background:url(assets/card-back.webp) center/cover}
-.rcard .back.ph{background:radial-gradient(circle at 50% 50%,#DFF5F3 0 22%,transparent 23%),repeating-radial-gradient(circle at 50% 120%,#FF6F59 0 18px,#ff8873 18px 36px)}
-.rcard .back .no{font-family:var(--font-play);font-size:clamp(52px,5vw,190px);color:var(--ink);line-height:1}
+.rcard .back.ph{background:repeating-radial-gradient(circle at 50% 120%,#FF6F59 0 18px,#ff8873 18px 36px)}
+.rcard .back .no{font-family:var(--font-play);font-size:clamp(40px,4.4vw,170px);color:var(--ink);line-height:1;width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:50%;background:#DFF5F3;border:5px solid #fff;box-shadow:0 6px 12px -6px rgb(15 76 92/.5)}
 .rcard .back .qm{font-weight:800;color:#fff;font-size:var(--fs-small);background:rgb(15 76 92/.6);border-radius:999px;padding:0 .7em;margin-top:.3em}
 .rcard .front{transform:rotateY(180deg);background:#fffbf0;border:6px solid var(--s3);gap:.2em;padding:.3em}
 .rcard .front img{height:55%;width:auto}
@@ -377,6 +377,7 @@ textarea:focus,input:focus{outline:4px solid var(--sc);outline-offset:2px}
       <div class="s5-left">
         <div class="head" style="background:rgb(255 255 255/.85);border-radius:var(--r-l);padding:4px 14px">
           <h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-A.webp" alt="A 잇다"><span class="itda-chip">10차시</span>오늘의 약속</h2>
+          <button class="itda-btn light small" id="btnSize" type="button" style="margin:4px 0">우리 반 25명</button>
         </div>
         <div class="count"><small>우리 반 약속</small><b id="cnt">0</b><small style="display:inline">개</small></div>
         <div class="bubbles" id="bubbles"></div>
@@ -411,10 +412,10 @@ const A = 'assets/', UI = '../../_shared/ui/';
 const GC = ['', 'var(--g1)', 'var(--g2)', 'var(--g3)', 'var(--g4)', 'var(--g5)', 'var(--g6)'];
 
 /* 저장: 이 기기에만 (실패해도 앱은 계속) */
-const KEY = { q: 'itda-mid2-sea-questions', p: 'itda-mid2-sea-promises', s: 'itda-mid2-sea-scores' };
+const KEY = { q: 'itda-mid2-sea-questions', p: 'itda-mid2-sea-promises', s: 'itda-mid2-sea-scores', n: 'itda-mid2-sea-classsize' };
 function load(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-function wipe() { try { Object.values(KEY).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+function wipe() { try { [KEY.q, KEY.p, KEY.s].forEach(k => localStorage.removeItem(k)); } catch (e) {} }  // 우리 반 인원(설정)은 남김
 
 /* 누르기: 손가락 여러 개가 동시에 눌러도 각각 동작 (pointerdown) + 키보드(click) */
 function tap(node, fn) {
@@ -574,10 +575,10 @@ onEnter[1] = renderPond;
 
 /* ================= 2단계 착각과 진실 ================= */
 const QUIZ = [
-  { friend: 'friend-seahorse.webp', q: '해마는 꼬리에 감은 것을 무엇처럼 썼을까요?', obj: 'trash-cottonswab.webp', right: '면봉', wrong: ['해초', '나뭇가지'], ans: '사실은 사람이 쓰고 버린 면봉이에요.' },
-  { friend: 'friend-turtle.webp', q: '거북이 입에 문 것은 사실 무엇이었을까요?', obj: 'trash-plasticbag.webp', right: '비닐봉지', wrong: ['해파리', '해초'], ans: '먹이인 줄 알았지만 비닐봉지였어요.' },
-  { friend: 'friend-octopus.webp', q: '문어의 다리는 왜 엉켰을까요?', obj: 'trash-net.webp', right: '버려진 그물', wrong: ['해초', '바위 틈'], ans: '버려진 그물에 엉켰어요.' },
-  { friend: 'friend-fish.webp', q: '꼬마 물고기가 따라간 이상한 물고기의 정체는?', obj: 'trash-petbottle.webp', right: '페트병', wrong: ['큰 물고기', '해파리'], ans: '바다에 버려진 페트병이에요.' }
+  { friend: 'friend-seahorse.webp', q: '해마는 꼬리에 감은 것을 무엇처럼 썼을까요?', obj: 'trash-cottonswab.webp', right: '면봉', wrong: ['해초', '나뭇가지'], ask: '꼬리에 감은 것의 진짜 정체는?', ans: '사실은 사람이 쓰고 버린 면봉이에요.' },
+  { friend: 'friend-turtle.webp', q: '거북이 입에 문 것은 사실 무엇이었을까요?', obj: 'trash-plasticbag.webp', right: '비닐봉지', wrong: ['해파리', '해초'], ask: '입에 문 것의 진짜 정체는?', ans: '먹이인 줄 알았지만 비닐봉지였어요.' },
+  { friend: 'friend-octopus.webp', q: '문어의 다리는 왜 엉켰을까요?', obj: 'trash-net.webp', right: '버려진 그물', wrong: ['해초', '바위 틈'], ask: '다리가 무엇에 엉켰을까?', ans: '버려진 그물에 엉켰어요.' },
+  { friend: 'friend-fish.webp', q: '꼬마 물고기가 따라간 이상한 물고기의 정체는?', obj: 'trash-petbottle.webp', right: '페트병', wrong: ['큰 물고기', '해파리'], ask: '이상한 물고기의 진짜 정체는?', ans: '바다에 버려진 페트병이에요.' }
 ];
 const TEAMDEF = {
   2: [{ name: '파랑 팀', icon: 'icon-team-blue.webp', c: '#3D8BFD', g: [1, 2, 3] }, { name: '빨강 팀', icon: 'icon-team-red.webp', c: '#E8566A', g: [4, 5, 6] }],
@@ -645,7 +646,7 @@ function teamPanel(T, ti, Q) {
       body.innerHTML = `<div class="seal">짐작 완료!<small>공개 전까지 비밀이에요</small></div>`;
       const ch = el('button', 'itda-btn light small', '다시 고르기'); ch.type = 'button'; tap(ch, () => { sfx.click(); clearTimeout(S2.autoT); T.guess = null; renderS2(); }); body.appendChild(ch);
     } else {
-      body.appendChild(el('div', 'msg', '이건 무엇일까?'));
+      body.appendChild(el('div', 'msg', esc(Q.ask)));
       T.choices.forEach(c => { const b = el('button', 'choice', esc(c)); b.type = 'button'; tap(b, () => { if (T.guess) return; T.guess = c; sfx.drop(); checkAllGuessed(); renderS2(); }); body.appendChild(b); });
     }
   } else if (S2.phase === 'find') {
@@ -771,12 +772,12 @@ onEnter[3] = () => { renderFriends(); renderLetter(); };
 
 /* ================= 4단계 역할극 카드 릴레이 ================= */
 const SCENES = [
-  { n: '①', friend: '해마', img: 'friend-seahorse.webp', scene: '해마가 면봉을 꼬리에 감고 있을 때', q: '면봉이 사람이 버린 것인 줄 알게 된 해마는 어떤 마음일까?', act: '꼬리를 감았다 풀었다 하는 모습을 손으로 해 봐요.' },
-  { n: '②', friend: '거북', img: 'friend-turtle.webp', scene: '거북이 비닐봉지를 입에 물었을 때', q: '먹이인 줄 알았던 것이 비닐봉지였을 때 거북은 어떤 마음일까?', act: '천천히 헤엄치다 깜짝 놀라 멈추는 몸짓을 해 봐요.' },
+  { n: '①', friend: '해마', img: 'friend-seahorse.webp', scene: '해마가 면봉을 꼬리에 감고 있을 때', q: '면봉을 꼬리에 감고 있는 해마는 어떤 마음일까?', act: '꼬리를 감았다 풀었다 하는 모습을 손으로 해 봐요.' },
+  { n: '②', friend: '거북', img: 'friend-turtle.webp', scene: '거북이 비닐봉지를 입에 물었을 때', q: '비닐봉지를 먹이인 줄 알고 입에 문 거북은 어떤 마음일까?', act: '두 손을 모아 무언가를 꼭 무는 모양을 해 봐요.' },
   { n: '③', friend: '문어', img: 'friend-octopus.webp', scene: '문어 다리가 그물에 엉켰을 때', q: '다리가 그물에 엉킨 문어는 어떤 마음일까?', act: '두 팔이 엉킨 것처럼 꼬았다가 천천히 풀어 봐요.' },
   { n: '④', friend: '꼬마 물고기', img: 'friend-fish.webp', scene: '꼬마 물고기가 이상한 물고기를 따라갈 때', q: '페트병을 물고기인 줄 알고 따라가는 꼬마 물고기는 어떤 마음일까?', act: '손바닥을 물고기처럼 흔들며 따라가 봐요.' },
-  { n: '⑤', friend: '부캉이', img: 'bukangi-basic.webp', scene: '부캉이가 북항 수로에 찾아왔을 때', q: '처음 보는 북항 수로에 찾아온 부캉이는 어떤 마음일까?', act: '두 손을 모아 지느러미처럼 두리번거려 봐요.' },
-  { n: '⑥', friend: '부캉이', img: 'bukangi-swim.webp', scene: '부캉이가 먼 바다로 떠날 때', q: '한 달 넘게 머문 수로를 떠나는 부캉이는 어떤 마음일까?', act: '손을 흔들며 멀리 헤엄쳐 가는 몸짓을 해 봐요.' }
+  { n: '⑤', friend: '부캉이', img: 'bukangi-basic.webp', scene: '부캉이가 북항 수로에 찾아왔을 때', q: '북항 수로에 찾아온 부캉이는 어떤 마음일까?', act: '두 손을 지느러미처럼 펴고 수로를 한 바퀴 헤엄쳐 봐요.' },
+  { n: '⑥', friend: '부캉이', img: 'bukangi-swim.webp', scene: '부캉이가 수로를 떠나 먼 바다로 갈 때', q: '한 달 넘게 머문 수로를 떠나는 부캉이는 어떤 마음일까?', act: '손을 흔들며 멀리 헤엄쳐 가는 몸짓을 해 봐요.' }
 ];
 const GUESS4 = [{ n: '해마', img: 'friend-seahorse.webp' }, { n: '거북', img: 'friend-turtle.webp' }, { n: '문어', img: 'friend-octopus.webp' }, { n: '꼬마 물고기', img: 'friend-fish.webp' }, { n: '부캉이', img: 'bukangi-basic.webp' }];
 const S4 = { deck: [], open: [], turn: 1, guess: null, picked: false };
@@ -835,12 +836,16 @@ onEnter[4] = () => { renderRelay(); renderCards(); };
 
 /* ================= 5단계 오늘의 약속 ================= */
 const PRESET = ['급식 시간에 빨대 쓰지 않기', '개인 컵 쓰기', '분리배출하기', '바닷가 쓰레기 되가져가기'];
-const GOAL = 24; // 이만큼 모이면 바다가 다 맑아짐 [교사 확인]
+// 우리 반 인원 = 번호판 끝 번호 = 바다가 다 맑아지는 약속 수 (선생님이 10~30 사이로 정함)
+let classSize = +load(KEY.n, 25); if (!(classSize >= 10 && classSize <= 30)) classSize = 25;
 let promises = load(KEY.p, []); if (!Array.isArray(promises)) promises = [];
+// 같은 번호가 두 번 들어가 있으면 나중 것만 남김
+promises = promises.filter((P, i, a) => P && P.no && a.map(Q => Q && Q.no).lastIndexOf(P.no) === i);
 const S5 = { no: 0, pick: null };
 function renderS5(newIdx) {
   const n = promises.length; $('#cnt').textContent = n;
-  $('#clear5').style.opacity = Math.min(1, n / GOAL);
+  $('#clear5').style.opacity = Math.min(1, n / classSize);
+  $('#btnSize').textContent = `우리 반 ${classSize}명`;
   const box = $('#bubbles'); box.innerHTML = '';
   promises.forEach((P, i) => {
     const b = el('button', 'pb' + (i === newIdx ? ' new' : '')); b.type = 'button';
@@ -868,19 +873,36 @@ tap($('#numbtn'), () => {
     s.style.width = 'min(760px,94vw)';
     s.innerHTML = `<h3 class="itda-strong">내 번호를 골라요</h3><div class="numpad"></div>`;
     const pad = s.querySelector('.numpad'); const used = new Set(promises.map(p => p.no));
-    for (let i = 1; i <= 30; i++) { const b = el('button', used.has(i) ? 'used' : '', i); b.type = 'button'; tap(b, () => { sfx.drop(); S5.no = i; close(); renderS5(); }); pad.appendChild(b); }
+    s.querySelector('h3').insertAdjacentHTML('afterend', used.size ? '<p class="itda-small" style="margin:.2em 0">연한 보라색 번호는 이미 약속한 번호예요. 다시 고르면 새 약속으로 바뀌어요.</p>' : '');
+    for (let i = 1; i <= classSize; i++) { const b = el('button', used.has(i) ? 'used' : '', i); b.type = 'button'; tap(b, () => { sfx.drop(); S5.no = i; close(); renderS5(); if (used.has(i)) $('#g5say').textContent = `${i}번은 이미 약속했어요. 띄우면 새 약속으로 바뀌어요.`; }); pad.appendChild(b); }
   });
 });
 tap($('#btnSend'), () => {
   const text = ($('#mine').value.trim() || S5.pick || '').slice(0, 40);
   if (!S5.no) { $('#g5say').textContent = '먼저 ① 내 번호를 골라요.'; sfx.soft(); return; }
   if (!text) { $('#g5say').textContent = '② 약속 카드를 고르거나 직접 써요.'; sfx.soft(); return; }
-  promises.push({ no: S5.no, text }); save(KEY.p, promises);
+  const old = promises.findIndex(P => P.no === S5.no); const changed = old >= 0;
+  if (changed) promises[old].text = text; else promises.push({ no: S5.no, text });
+  save(KEY.p, promises);
   S5.no = 0; S5.pick = null; $('#mine').value = '';
-  renderS5(promises.length - 1); sfx.drop(); setTimeout(sfx.right, 300);
+  renderS5(changed ? old : promises.length - 1); sfx.drop(); setTimeout(sfx.right, 300);
   const c = $('#cnt'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-  if (promises.length === GOAL) { confetti(); sfx.done(); $('#g5say').textContent = '바다가 아주 맑아졌어요! 고마워!'; cheer($('#g5img')); }
+  if (changed) { $('#g5say').textContent = '약속을 새로 바꿨어요!'; cheer($('#g5img')); }
+  else if (promises.length === classSize) { confetti(); sfx.done(); $('#g5say').textContent = '바다가 아주 맑아졌어요! 고마워!'; cheer($('#g5img')); }
   else { $('#g5say').textContent = `약속 물방울이 ${promises.length}개! 바다가 조금 더 맑아졌어요.`; cheer($('#g5img')); }
+});
+tap($('#btnSize'), () => {
+  sfx.click();
+  openSheet((s, close) => {
+    s.style.width = 'min(760px,94vw)'; s.style.textAlign = 'center';
+    let v = classSize;
+    s.innerHTML = `<h3 class="itda-strong">우리 반은 몇 명인가요?</h3><p class="itda-small" style="margin:.2em 0">번호판이 1번부터 이 번호까지 나오고, 약속이 이만큼 모이면 바다가 다 맑아져요.</p><div class="row" style="justify-content:center"></div>`;
+    const r = s.querySelector('.row'); const out = el('b', 'itda-h1', v + '명'); out.style.minWidth = '4em';
+    const mk = (t, d) => { const b = el('button', 'itda-btn light', t); b.type = 'button'; tap(b, () => { v = Math.max(10, Math.min(30, v + d)); out.textContent = v + '명'; sfx.click(); }); return b; };
+    const ok = el('button', 'itda-btn', `<img class="itda-btn__icon" src="${UI}icon-check.webp" alt="">정하기`); ok.type = 'button';
+    tap(ok, () => { classSize = v; save(KEY.n, v); if (S5.no > v) S5.no = 0; close(); renderS5(); sfx.right(); });
+    r.append(mk('−', -1), out, mk('+', 1), ok);
+  });
 });
 onEnter[5] = () => renderS5();
 
