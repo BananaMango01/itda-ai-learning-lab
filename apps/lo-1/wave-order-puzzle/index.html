@@ -296,6 +296,9 @@ const narration = window.speechSynthesis;
 // Load the device voice list before the first classroom tap.
 narration?.getVoices();
 const speechStatus = document.querySelector('#speech-status');
+const recordedReading = new Audio();
+recordedReading.preload = 'none';
+let readingRequest = 0;
 let currentReading;
 let speechNotice;
 function showSpeechNotice(text) {
@@ -305,18 +308,31 @@ function showSpeechNotice(text) {
   if (text) speechNotice = setTimeout(() => showSpeechNotice(''), 4500);
 }
 function stopReading() {
+  readingRequest += 1;
+  recordedReading.pause();
   if (currentReading) {
     currentReading = null;
     narration.cancel();
   }
   showSpeechNotice('');
 }
-function readAloud(text) {
+function readAloud(text, clip) {
   stopReading();
   if (muted) {
     showSpeechNotice('위에서 소리를 켜 주세요.');
     return;
   }
+  if (clip) {
+    const request = readingRequest;
+    recordedReading.src = `./assets/voice/${clip}.mp3`;
+    recordedReading.play().catch(() => {
+      if (request === readingRequest) speakWithDevice(text);
+    });
+  } else {
+    speakWithDevice(text);
+  }
+}
+function speakWithDevice(text) {
   const voices = narration?.getVoices().filter(voice => voice.localService && /^ko(?:[-_]|$)/i.test(voice.lang)) || [];
   const voice = voices.find(item => /natural|premium|enhanced|neural|고품질/i.test(item.name)) ||
     voices.find(item => item.default) || voices[0];
@@ -339,10 +355,17 @@ function readAloud(text) {
   currentReading = reading;
   narration.speak(reading);
 }
-function readCard(team) {
-  const id = team.selected ?? team.lastCard ?? team.order[0];
-  readAloud(content.scenes[id]);
+function readScene(id, pos) {
+  const text = content.scenes[id];
+  const size = game.sequence.length;
+  const type = pos === undefined ? 'scene' : pos === 0 ? 'first' : pos === size - 1 ? 'last' : 'next';
+  const clip = text === defaults.scenes[id] ? `${type}-${String(id + 1).padStart(2,'0')}` : null;
+  readAloud(pos === undefined ? text : `${lead(pos,size)}, ${text}`, clip);
 }
+function readCard(team) {
+  readScene(team.selected ?? team.lastCard ?? team.order[0]);
+}
+window.addEventListener('pagehide', stopReading);
 
 let audio;
 let muted = false;
@@ -784,7 +807,7 @@ app.addEventListener('click',event => {
     return;
   }
   if (action === 'read-story') {
-    readAloud(`${lead(game.story,game.sequence.length)}, ${content.scenes[game.sequence[game.story]]}`);
+    readScene(game.sequence[game.story], game.story);
     return;
   }
   play('tap');
