@@ -28,5 +28,4 @@
 - `index.html`: 앱 전체
 - `assets/title-app.webp`, `assets/title-project.webp`: make-title 도구로 만든 간판
 - 그림은 `../common/assets/`의 주문서 파일을 씁니다.
-  - 꼬마 시장 가게 그림 `shop-1~6.webp`는 추가 주문 중입니다.
-  - 주문서에서 상태가 '완료'가 되면 저절로 쓰입니다.
+  - 꼬마 시장 가게 그림 `shop-1~6.webp`도 연결되어 있습니다(주문서 상태 '완료').
