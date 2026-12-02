@@ -8,7 +8,7 @@
 <style>
 :root{--ink:#1B6E7D;--deep:#154854;--paper:#FFF9EF;--sea:#2FA4A9;--sky:#8FD3D6;--coral:#F28C6B;--gold:#ffc658;--line:#b8dad4}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;background:var(--paper);color:var(--deep);font-family:var(--font-body);user-select:none;overflow-wrap:anywhere}
+body{margin:0;min-height:100dvh;background:var(--paper);color:var(--deep);font-family:var(--font-body);user-select:none;word-break:keep-all;overflow-wrap:anywhere}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 20%,#fffdf7 12%,transparent 65%),repeating-linear-gradient(113deg,#966a2710 0 1px,transparent 1px 5px),linear-gradient(164deg,#fff9ef 54%,#fff 54.4% 55.5%,#8fd3d6 56% 75%,#2fa4a9 75.5%);opacity:.65}
 button,input,textarea,select{font:inherit}
 button{font-family:var(--font-body);min-width:56px;min-height:56px;padding:.5em .9em;border:2px solid #89bab4;border-radius:1em;background:#fffdf6;color:var(--deep);font-weight:800;box-shadow:0 4px 0 #8cbab1;cursor:pointer;touch-action:manipulation}
@@ -18,9 +18,17 @@ button:disabled{opacity:.52;cursor:default}
 button.primary,button[aria-pressed=true]{background:#c8ece5;border-color:#53a29d;box-shadow:0 4px 0 #5daca4}
 button.warm{background:#ffdbc9;border-color:#dc896c;box-shadow:0 4px 0 #c8785e}
 header{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding:.55rem clamp(12px,3vw,65px);background:#155d69;color:white;border-bottom:5px solid var(--sky);font-weight:800;font-size:clamp(16px,1.14vw,36px)}
-header .brand{margin-left:auto}
-header button{font-size:.87em;padding:.36em .65em}
-header button:last-child{padding:0}
+.itda-band button{font-size:.9em;padding:.38em .85em;border-radius:16px;box-shadow:0 3px 0 #635e5730;white-space:nowrap}
+.itda-band #settings{padding:0}
+@media (min-width:850px) and (max-width:900px){
+  .itda-band.itda-band{flex-wrap:nowrap}
+  .itda-band__title{flex:1 1 0}
+}
+@media(max-width:849px){
+  .itda-band .itda-band__tools{margin-left:0}
+  .itda-band__lockup{margin-left:auto}
+  .itda-band button{padding-inline:.55em}
+}
 main{width:min(94%,2900px);margin:clamp(12px,2vw,60px) auto;font-size:clamp(18px,1.28vw,43px)}
 h1,h2,p{margin:0}
 h1,h2{font-family:var(--font-play);font-weight:400}
@@ -31,16 +39,19 @@ h2{font-size:clamp(25px,2.2vw,68px);line-height:1.18;color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:.65em;align-items:center}
 .between{justify-content:space-between}
 .center{text-align:center;justify-content:center}
-.cover{display:grid;align-items:center;grid-template-columns:1.05fr .95fr;gap:clamp(12px,3vw,94px);min-height:76vh}
-.cover nav{display:grid;gap:.75em;max-width:24em}
-.cover nav button{text-align:left;display:flex;align-items:center;gap:.8em;font-size:1.13em}
-.cover nav span{display:grid;place-items:center;background:#fffaf1;border-radius:50%;width:1.85em;height:1.85em;color:var(--ink);flex:none}
+.cover{display:grid;align-items:center;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(18px,3vw,92px);min-height:min(76vh,1450px);padding:clamp(0px,1.5vw,55px)}
+.cover-copy{padding:clamp(12px,1.5vw,48px)}
+.cover h1{font-size:clamp(40px,5vw,152px);color:#145962;text-shadow:0 .07em #f4d99e;letter-spacing:-.025em}
+.cover nav{display:grid;gap:.65em}
+.cover nav button{min-height:clamp(60px,6vw,148px);font-family:var(--font-play);font-weight:400;text-align:center;font-size:clamp(22px,2.35vw,74px);line-height:1.14;padding:.45em .45em}
+.cover nav button:first-child{background:#ffc8af;border-color:#dd8d70;color:#713e30}
+.cover nav button:last-child{background:#ffe4a7;border-color:#dcb267}
+body:has(.cover)::before{background:linear-gradient(#fff9efc9,#fff9efbd),url("assets/bg-home.webp") center / cover;opacity:1}
 .art{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;min-width:0;aspect-ratio:2.25;border-radius:1.2em;background:radial-gradient(ellipse at 57% 14%,#fff6cd,transparent 35%),linear-gradient(#cff2ec,#fdf1d4);border:2px solid #b6ddd1;box-shadow:inset 0 3px 8px #497e741e}
 .art::before,.art::after{content:"";position:absolute;z-index:-1;width:145%;height:61%;bottom:-31%;border-radius:50%;transform:rotate(-9deg);background:var(--sea);box-shadow:0 -7px 0 #fff8e6,0 -19px 0 var(--sky),0 -24px 0 #fff9ef}
 .art::after{transform:rotate(12deg);left:17%;bottom:-29%;background:#79c6c7}
 .art img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
 .art img.background{object-fit:cover;opacity:.82}
-.cover .art{aspect-ratio:1.12}
 .shell{width:33%;aspect-ratio:1.18;border-radius:49% 49% 37% 37% / 72% 72% 24% 24%;background:repeating-conic-gradient(from 260deg at 50% 90%,#ffc7a8 0deg 12deg,#f0a283 13deg 16deg,#ffd3a9 17deg 22deg);box-shadow:0 7px 0 #c97158,0 14px 28px #29686b40;transform:rotate(-12deg)}
 .art:has(img:not(.background):not([hidden])) .shell{display:none}
 [hidden]{display:none!important}
@@ -92,39 +103,46 @@ dialog::backdrop{background:#114955a8}
 dialog label{display:grid;gap:.25em;font-weight:750}
 input,textarea,select{width:100%;min-height:56px;padding:.4em .6em;border:2px solid #8ab8ae;border-radius:.55em;background:#fffdf8;color:var(--deep);user-select:text}
 dialog .sentence{font-size:1.25em}
-@media(max-width:900px){.cover{grid-template-columns:1fr;min-height:0}.cover .art{aspect-ratio:2.5}.cover nav{max-width:none}header .brand{margin-left:0}.voice .art{aspect-ratio:3}.scene-art{width:46%}}
+@media(max-width:900px){.voice .art{aspect-ratio:3}.scene-art{width:46%}}
 @media(min-width:901px) and (max-height:850px){main:has(.voice-sheet){margin-block:14px}.voice-sheet{padding:22px;gap:12px}.voice-sheet .sentence{min-height:2.4em}}
 @media(max-width:580px){.voices,.choices{grid-template-columns:1fr}.cover .art{order:-1}header{gap:.4em}.sentence{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* 그림을 크게 — 처음 화면·문제·V 놀이·목소리 실험 */
-.cover{grid-template-columns:.8fr 1.2fr}
-.cover .art{aspect-ratio:1.3;width:100%;max-height:calc(100dvh - 190px)}
-.cover .art img:not(.background){inset:6% 4% 0}
+.cover .art{aspect-ratio:1.7;width:100%;border:5px solid #fffaf0;box-shadow:0 6px 0 #d9c198,0 12px 24px #74511926}
+.cover .art img:not(.background){inset:5% 0 0;height:95%}
+@media(max-width:740px){
+  .cover{grid-template-columns:1fr;min-height:0}
+  .cover-copy{padding:8px}
+  .cover h1 br{display:none}
+}
+@media(max-width:580px){.cover h1{font-size:clamp(32px,8vw,48px)}}
 .quiz-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(12px,2vw,56px);align-items:center}
-.quiz-art{aspect-ratio:1.6;width:100%;max-height:calc(100dvh - 520px);min-height:220px}
+.quiz-art{aspect-ratio:1.6;width:100%;max-height:clamp(185px,40vh,660px);min-height:185px}
 .quiz-art img:not(.background){inset:8% 10% 0}
 .feedback{font-size:1.15em}
-.play-stage{display:grid;grid-template-columns:auto minmax(240px,1fr);gap:clamp(12px,2vw,56px);align-items:center}
-.play-stage .scene-art,.play-stage .scene-art:has(img:not(.background):not([hidden])){width:auto;min-width:0;max-width:100%;height:100%;max-height:100%;aspect-ratio:3/2;justify-self:start}
+.play-stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(12px,2vw,56px);align-items:start}
+.play-stage .scene-art,.play-stage .scene-art:has(img:not(.background):not([hidden])){width:100%;min-width:0;height:auto;max-height:clamp(185px,38vh,720px);aspect-ratio:3/2;justify-self:center}
 .play-stage .scene-art img:not(.background){object-fit:cover}
-.play-side{display:grid;gap:.8em;align-content:center;justify-items:start;font-size:1.12em;min-height:0;height:100%;grid-template-rows:auto auto auto minmax(0,1fr)}
-.side-toto{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom}
+.play-side{display:grid;gap:.7em;align-content:start;justify-items:start;font-size:1.12em;min-width:0;background:#f2f6e7;border:2px solid #c7ddd1;border-radius:1.15em;padding:.75em}
+.side-toto{width:100%;height:clamp(72px,11vh,250px);object-fit:contain;object-position:center bottom}
 .sheet:has(.play-stage) .sentence{min-height:0;padding:.12em .32em}
-/* V 놀이·목소리 실험: 남은 화면 높이를 그림이 다 쓰게 (스크롤 없이) */
-body:has(.play-stage),body:has(.voice-sheet){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
-body:has(.play-stage) main,body:has(.voice-sheet) main{flex:1 1 auto;min-height:0;display:flex}
-.sheet:has(.play-stage),.voice-sheet{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-.sheet:has(.play-stage)>*,.voice-sheet>*{flex:0 0 auto}
-.sheet:has(.play-stage)>.play-stage,.voice-sheet>.voices{flex:1 1 auto;min-height:0}
-.play-stage{flex:1 1 auto;min-height:0}
-.voice-sheet .voices{flex:1 1 auto;min-height:0}
+/* 활동은 그림과 조작 영역을 나란히 놓고, 높이가 부족하면 아래로 이어진다. */
+.sheet:has(.play-stage),.voice-sheet{padding:clamp(14px,1.75vw,65px)}
 .voice-sheet .sentence{min-height:0;font-size:clamp(26px,2.7vw,96px);padding:.18em .32em}
 .voice-sheet>.row:has([data-action=star]){gap:.45em}
-.voice-sheet .voice{grid-template-rows:auto minmax(0,1fr) auto auto}
-.voice .art{aspect-ratio:auto;width:100%;height:100%;min-height:120px;max-height:none}
-.voice .art img:not(.background){inset:4% 0 0}
-@media(max-width:900px){.quiz-foot{grid-template-columns:1fr}.quiz-art{max-height:none}.play-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.play-stage .scene-art,.play-stage .scene-art:has(img:not(.background):not([hidden])){justify-self:center}.play-side{height:auto;grid-template-rows:none}.side-toto{display:none}}
+.voice-sheet .voice{grid-template-rows:auto auto auto auto}
+.voice strong{font-family:var(--font-play);font-weight:400;font-size:1.25em}
+.voice .art{aspect-ratio:2.8;width:100%;height:auto;min-height:110px;max-height:clamp(125px,26vh,580px)}
+.voice .art img:not(.background){inset:3% 0 0;height:94%}
+.voice .note{min-height:1.4em}
+.voice .note:empty{display:block}
+@media(max-width:740px){
+  .quiz-foot{grid-template-columns:1fr}
+  .play-stage{grid-template-columns:1fr}
+  .play-stage .scene-art,.play-stage .scene-art:has(img:not(.background):not([hidden])){max-height:32vh}
+  .side-toto{display:none}
+}
 </style>
 <header class="itda-band itda-band--lo">
   <div class="itda-band__title"><img class="itda-band__sign" src="assets/title-project.webp" alt="바다 그림책"><img class="itda-band__app" src="assets/title-app.webp" alt="또박또박 목소리 실험실"></div>
@@ -274,10 +292,9 @@ function star(label = '') {
   return '<span class="star" aria-hidden="true">' + image(assets.star) + label + '</span>';
 }
 function homeMarkup() {
-  return '<section class="sheet cover"><div class="stack"><h1 tabindex="-1">또박또박<br>목소리 실험실</h1><nav aria-label="읽기 활동">' +
-    titles.map((title,i) => action('go:' + i, '<span aria-hidden="true">' + (i + 1) + '</span>' + title,
-      'class="' + (i === 1 ? 'warm' : 'primary') + '"')).join('') + '</nav></div>' +
-    art(assets.mic, assets.home) + '</section>';
+  return '<section class="cover">' + art(assets.mic, assets.home) +
+    '<div class="cover-copy stack"><h1 tabindex="-1">또박또박 <br>목소리 실험실</h1><nav aria-label="읽기 활동">' +
+    titles.map((title,i) => action('go:' + i, title, 'class="primary"')).join('') + '</nav></div></section>';
 }
 function quizMarkup() {
   const picked = picks[quiz];
