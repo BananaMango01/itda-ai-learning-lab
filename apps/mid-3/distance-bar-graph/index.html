@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>거리 막대 직접 그리기 | 푸드 마일리지 탐사대</title>
+<link rel="icon" href="../../_shared/brand/itda-mark.webp">
+<link rel="stylesheet" href="../../_shared/itda-base.css">
+<style>
+/* ===== 색 (작업 카드 색 번호) ===== */
+:root{
+  --bg:#F4F9EC; --green:#4F8A3C; --green-d:#33602a; --orange:#F29E38; --orange-d:#b8701d;
+  --sea:#9CCBE8; --ink:#1F3D17; --cream:#FFFDF5; --red:#D8413F;
+  --btn-bg:var(--green); --btn-edge:var(--green-d); --btn-ink:#fff; --btn-focus:var(--ink);
+  --t1:#E8566A; --t2:#3D7BD9; --t3:#E0A21E; --t4:#8E5CC8; --t5:#4F8A3C; --t6:#F29E38;
+  --gap:clamp(10px,1.1vw,40px);
+}
+html,body{height:100%}
+body{margin:0;color:var(--ink);background:var(--bg) url("../common/assets/home-bg.webp") center bottom/cover no-repeat fixed;
+  display:flex;flex-direction:column;min-height:100dvh;overflow-x:hidden}
+body.itda-app{color:var(--ink)}
+main{flex:1 1 auto;position:relative;min-height:0;display:flex;flex-direction:column}
+img{-webkit-user-drag:none;user-select:none}
+button{font:inherit}
+[hidden]{display:none!important}
+.orange{--btn-bg:var(--orange);--btn-edge:var(--orange-d)}
+.itda-btn.small{--btn-h:clamp(56px,3.4vw,130px);font-size:var(--fs-body);padding:.15em .7em .2em}
+.itda-btn.is-on{outline:5px solid var(--ink);outline-offset:3px}
+.itda-band .itda-btn__icon{height:1.6em}
+.screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column;padding:var(--gap) clamp(12px,1.6vw,64px) clamp(12px,1.2vw,48px);gap:var(--gap);box-sizing:border-box}
+.screen.on{display:flex}
+.panel{background:rgb(255 253 245/.94);border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:clamp(12px,1.2vw,44px);box-sizing:border-box;min-width:0}
+.itda-chip{--chip-bg:var(--green)}
+.hint{margin:0;font-size:var(--fs-body)}
+.small-note{font-size:var(--fs-small);opacity:.85;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.col{display:flex;flex-direction:column;gap:var(--sp-2);min-height:0;min-width:0}
+.ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#cfe6b0,#9cc77f);border-radius:40%;color:var(--ink);font-weight:800;aspect-ratio:1;white-space:nowrap;overflow:hidden;font-size:clamp(13px,.8vw,30px)}
+
+/* ===== 대문 ===== */
+.home-wrap{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:var(--gap);align-items:center;min-height:0}
+.home-left{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,56px);align-items:flex-start}
+.home-sign{height:auto;width:min(100%,52vw);max-height:var(--sign-h);object-fit:contain;object-position:left}
+.home-lead{margin:0;font-size:var(--fs-strong);font-weight:800;line-height:1.35}
+.home-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,40px) clamp(12px,1.2vw,48px);width:100%}
+.home-btns .itda-btn{width:100%;justify-content:flex-start;margin:0;white-space:nowrap}
+@media (max-width:1300px){.home-btns .itda-btn{font-size:var(--fs-body)}}
+.home-right{position:relative;display:grid;place-items:center;min-height:0;height:100%}
+.home-graph{width:min(92%,calc(60vh * 1.4));filter:drop-shadow(0 14px 18px rgb(31 61 23/.2))}
+.home-nurimi{position:absolute;left:-4%;bottom:0;width:40%;max-height:58vh;object-fit:contain;animation:wave 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wave{50%{transform:rotate(-3deg) translateY(-6px)}}
+
+/* ===== 모둠 고르기 ===== */
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);flex:1;align-content:center;max-width:1500px;width:100%;margin:0 auto}
+.gbtn{min-height:clamp(120px,22vh,600px);border:0;border-radius:var(--r-l);background:var(--tc);color:#fff;font-family:var(--font-title);font-weight:800;font-size:var(--fs-screen);
+  box-shadow:inset 0 4px 0 rgb(255 255 255/.35),0 10px 0 rgb(0 0 0/.2),var(--shadow-card);cursor:pointer;transition:transform .2s}
+.gbtn:active{transform:translateY(6px)}
+
+/* ===== 단계 길(진행 표시) ===== */
+.work-top{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.tchip{display:inline-flex;align-items:center;min-height:48px;padding:0 .7em;border-radius:999px;background:var(--tc);color:#fff;font-weight:800;font-size:var(--fs-body)}
+.road{position:relative;flex:1 1 520px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;min-width:0;padding-top:clamp(34px,3vw,110px)}
+.road::before{content:"";position:absolute;left:6%;right:6%;bottom:calc(clamp(28px,1.8vw,64px)/2 + 18px);height:10px;border-radius:9px;background:repeating-linear-gradient(90deg,#c9a97a 0 18px,#e7d3ad 18px 30px)}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:var(--fs-small);text-align:center;line-height:1.15}
+.stop i{display:grid;place-items:center;width:clamp(28px,1.8vw,64px);height:clamp(28px,1.8vw,64px);border-radius:50%;background:#fff;border:4px solid #c9a97a;font-style:normal;font-size:var(--fs-small);z-index:1}
+.stop.now i{border-color:var(--green);background:#e9f5dc}
+.stop.done i{border-color:var(--green);background:var(--green);color:#fff}
+.stop .leaf{position:absolute;top:calc(-1 * clamp(30px,2.6vw,100px));width:clamp(34px,2.6vw,100px);height:auto;animation:stampIn .5s cubic-bezier(.3,1.6,.5,1)}
+.walker{position:absolute;top:0;height:clamp(36px,3vw,116px);width:auto;transition:left .8s cubic-bezier(.4,1.4,.5,1);z-index:2;pointer-events:none}
+@keyframes stampIn{from{transform:scale(2) rotate(-20deg);opacity:0}}
+.stage{flex:1 1 auto;min-height:0;display:flex;gap:var(--gap)}
+.stage>.panel{flex:1 1 auto;display:flex;flex-direction:column;gap:var(--sp-2);min-height:0;overflow:auto}
+.nav{display:flex;justify-content:flex-end;gap:var(--sp-2);flex-wrap:wrap}
+
+/* 1단계 표 */
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.tbox h3{margin:0 0 .2em}
+.dtable{width:100%;border-collapse:collapse;font-size:var(--fs-body)}
+.dtable th{font-size:var(--fs-small);text-align:left;padding:.1em .3em;border-bottom:3px solid var(--green)}
+.dtable td{padding:.12em .3em;border-bottom:2px dashed #d7e5c4;vertical-align:middle}
+.dtable td:last-child,.dtable th:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.dtable img,.dtable .ph{height:1.8em;width:1.8em;object-fit:contain;display:block}
+.dtable .org{font-size:var(--fs-small);opacity:.85;white-space:nowrap}
+.dtable b{white-space:nowrap}
+.dtable tr.cmp td{background:#fff4dd}
+
+/* 2단계 눈금 */
+.scale-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.unit-btns{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.need{font-size:var(--fs-strong);font-weight:800;margin:0}
+.need b{color:var(--green)}
+.msg{margin:0;font-weight:800;font-size:var(--fs-body);border-radius:var(--r-m);padding:.3em .7em;background:#fff;min-height:1.5em}
+.msg.bad{background:#fff0e6;color:#a3401c}
+.msg.good{background:#e9f5dc;color:var(--green-d)}
+.msg.think{background:#e6f2fb;color:#1d4f73}
+.mini{width:100%;height:clamp(120px,22vh,520px);display:block;background:#fff;border-radius:var(--r-m)}
+
+/* 3단계 그래프 */
+.draw{flex:1 1 auto;display:flex;gap:var(--gap);min-height:0}
+.gwrap{flex:1 1 auto;position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:6px}
+.gwrap svg{flex:1 1 auto;width:100%;height:100%;min-height:0;display:block;touch-action:none;user-select:none}
+.gtip{margin:0;font-size:var(--fs-small);font-weight:700;text-align:center;opacity:.9}
+.side{flex:0 0 clamp(280px,30%,1100px);display:flex;flex-direction:column;gap:var(--sp-1);min-height:0;overflow:auto}
+.side>*{flex-shrink:0}
+.side h3{margin:0;font-size:var(--fs-body);white-space:nowrap}
+.side-nav{justify-content:space-between;flex-wrap:nowrap}
+.side-nav .itda-btn{--btn-h:clamp(56px,3.4vw,130px);font-size:var(--fs-body);padding:.15em .6em .2em;white-space:nowrap}
+.lab-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.side .opt button{font-size:var(--fs-small);min-height:56px}
+.side .itda-step-title .itda-chip{font-size:var(--fs-small)}
+.opt{display:flex;flex-wrap:wrap;gap:6px}
+.opt button{min-height:56px;border:3px solid #b6cfa0;border-radius:var(--r-s);background:#fff;font-weight:800;font-size:var(--fs-body);color:var(--ink);padding:0 .55em;cursor:pointer}
+.opt button.on{border-color:var(--ink);background:#fff4dd}
+.opt button.ok{border-color:var(--green);background:#e9f5dc}
+.title-in{font-size:var(--fs-body);min-height:56px;border-radius:var(--r-s);border:3px solid #b6cfa0;padding:0 .4em;width:100%;box-sizing:border-box;color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:56px;border:0;border-radius:var(--r-m) var(--r-m) 0 0;background:#e3eed6;font-weight:800;font-size:var(--fs-body);padding:0 1em;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:#fff;box-shadow:0 -3px 0 var(--green) inset}
+.tabs button.done::after{content:"";display:inline-block;width:1.1em;height:1.1em;margin-left:.3em;vertical-align:-.15em;background:url("../common/assets/leaf-badge.webp") center/contain no-repeat}
+.bubble{position:relative;display:flex;align-items:flex-end;gap:6px}
+.bubble img{height:clamp(60px,5vw,200px);width:auto;flex:none}
+.side .bubble p{font-size:var(--fs-small)}
+.bubble p{margin:0;background:#fff;border:3px solid var(--green);border-radius:var(--r-m);padding:.3em .6em;font-weight:800;font-size:var(--fs-body);min-height:1.4em}
+.bubble p.bad{border-color:var(--red);color:#a3401c}
+.bubble p.good{border-color:var(--green);color:var(--green-d)}
+g.bar.shake{animation:shake .5s ease-in-out 2;transform-box:fill-box}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.g-axis-lab{font-weight:800}
+
+/* 5단계 확인 번호 */
+.codes{display:flex;flex-wrap:wrap;gap:var(--gap);justify-content:center}
+.code-card{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:var(--sp-3)}
+.code-big{font-family:var(--font-title);font-weight:800;font-size:clamp(46px,4.6vw,200px);letter-spacing:.04em;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.done-head{display:flex;align-items:center;gap:var(--sp-2);justify-content:center;text-align:center}
+.done-head img{height:clamp(100px,14vh,420px);width:auto}
+.quiz{display:flex;flex-direction:column;gap:var(--sp-2)}
+.quiz .q{font-weight:800;font-size:var(--fs-strong);margin:0}
+.quiz .opt button{min-height:64px;font-size:var(--fs-body)}
+.quiz .opt button.right{border-color:var(--green);background:#e9f5dc}
+.quiz .opt button.wrong{border-color:var(--red);background:#fff0e6}
+.quiz .opt img,.quiz .opt .ph{height:1.6em;width:1.6em;vertical-align:middle;object-fit:contain;display:inline-grid}
+
+/* ===== 전자칠판 모아 보기 ===== */
+.board-top{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;justify-content:space-between}
+.slots{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.slot{background:rgb(255 255 255/.92);border-radius:var(--r-l);box-shadow:var(--shadow-card);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;border-top:12px solid var(--tc)}
+.slot h3{margin:0;padding:.15em .5em;font-size:var(--fs-body);display:flex;justify-content:space-between}
+.slot .minis{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;min-height:0}
+.slot .minis button{border:0;background:#f6faef;border-radius:var(--r-m);padding:4px;cursor:pointer;min-height:0;display:flex;flex-direction:column;align-items:center}
+.slot .minis button svg{width:100%;height:100%;min-height:0;flex:1}
+.slot .minis small{font-weight:800;font-size:var(--fs-small)}
+.slot .empty{margin:auto;opacity:.55;font-size:var(--fs-small);font-weight:700}
+
+/* ===== 두 사람 막대 대결 ===== */
+.bt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.duel{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.side-g,.side-o{position:relative;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-l);padding:clamp(6px,.6vw,24px);border:6px solid var(--green);background:rgb(79 138 60/.12);min-height:0;min-width:0}
+.side-o{border-color:var(--orange);background:rgb(242 158 56/.14)}
+.side-g .gwrap,.side-o .gwrap{flex:1 1 auto}
+.duel-h{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:var(--fs-strong)}
+.rest{position:absolute;inset:0;display:grid;place-items:center;background:rgb(255 255 255/.75);border-radius:var(--r-l);font-family:var(--font-title);font-weight:800;font-size:clamp(40px,4vw,160px);color:var(--orange-d);z-index:3;text-align:center}
+.wait{position:absolute;inset:0;display:grid;place-items:center;background:rgb(255 255 255/.55);border-radius:var(--r-l);font-weight:800;font-size:var(--fs-strong);z-index:3}
+
+/* ===== 선생님 설정 ===== */
+#teacher{overflow:auto}
+.t-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:var(--gap);align-items:start}
+.t-sec{display:flex;flex-direction:column;gap:var(--sp-2)}
+.t-sec h3{margin:0}
+select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(--r-s);border:3px solid #b6cfa0;padding:0 .5em;background:#fff;color:var(--ink);max-width:100%;box-sizing:border-box}
+.items{display:flex;flex-direction:column;gap:var(--sp-1)}
+.item-row{display:grid;grid-template-columns:auto 1fr auto;gap:var(--sp-1);align-items:center;background:#fff;border-radius:var(--r-m);padding:6px;box-shadow:0 3px 0 #d9e6c8}
+.pic-btn{display:flex;align-items:center;gap:.3em;min-height:64px;border:3px solid #b6cfa0;border-radius:var(--r-s);background:#fff;font-weight:800;font-size:var(--fs-body);cursor:pointer;padding:0 .4em;color:var(--ink)}
+.pic-btn img,.pic-btn .ph{width:52px;height:52px;object-fit:contain}
+.item-row select{width:100%}
+.del{min-height:64px;min-width:64px;border-radius:var(--r-s);border:0;background:#ffe3d6;color:#a3401c;font-weight:800;font-size:var(--fs-body);cursor:pointer}
+.ll{display:flex;gap:var(--sp-1);flex-wrap:wrap;align-items:center}
+.ll input{width:7em}
+
+/* ===== 덮개 창 ===== */
+.modal{position:fixed;inset:0;z-index:40;background:rgb(31 61 23/.45);display:grid;place-items:center;padding:16px;box-sizing:border-box}
+.modal .box{background:var(--cream);border-radius:var(--r-l);box-shadow:var(--shadow-float);padding:clamp(16px,1.6vw,60px);display:flex;flex-direction:column;gap:var(--sp-2);max-width:min(96vw,1700px);max-height:94vh;overflow:auto;box-sizing:border-box;align-items:center;text-align:center}
+.modal h3{margin:0}
+.kp-show{font-family:var(--font-title);font-weight:800;font-size:clamp(40px,3.6vw,140px);min-width:6em;min-height:1.3em;background:#fff;border-radius:var(--r-m);padding:.05em .4em;border:4px solid var(--green);letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kp-keys{display:grid;grid-template-columns:repeat(3,clamp(72px,5.6vw,210px));gap:clamp(8px,.6vw,24px)}
+.kp-keys button{min-height:clamp(64px,5vw,190px);border:0;border-radius:var(--r-m);background:#fff;box-shadow:0 6px 0 #c9dcb3;font-size:var(--fs-strong);font-weight:800;color:var(--ink);cursor:pointer}
+.kp-keys button:active{transform:translateY(4px);box-shadow:0 2px 0 #c9dcb3}
+.kp-keys button.fn{background:#eaf3df;font-size:var(--fs-body)}
+.kp-err{color:#b3401c;font-weight:800;margin:0;min-height:1.4em;font-size:var(--fs-body)}
+.pic-grid{display:grid;grid-template-columns:repeat(5,clamp(100px,8vw,300px));gap:var(--sp-1)}
+.pic-grid button{background:#fff;border:0;border-radius:var(--r-m);box-shadow:0 4px 0 #d9e6c8;padding:6px;cursor:pointer;font-weight:800;font-size:var(--fs-body);color:var(--ink)}
+.pic-grid button img,.pic-grid button .ph{width:100%;aspect-ratio:1;object-fit:contain}
+.pic-grid button:disabled{opacity:.3;cursor:not-allowed}
+.big-graph{width:min(90vw,1500px);height:min(70vh,900px);display:flex}
+.big-graph svg{width:100%;height:100%}
+.party{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgb(244 249 236/.8)}
+.party .box{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center;background:var(--cream);border-radius:var(--r-l);padding:clamp(16px,2vw,80px);box-shadow:var(--shadow-float);max-width:94vw;box-sizing:border-box}
+.party img.cheer{height:clamp(140px,26vh,800px);width:auto;animation:wave 1.6s ease-in-out infinite}
+.party .done{font-family:var(--font-title);font-weight:800;font-size:clamp(54px,5vw,200px);color:var(--green);margin:0}
+.party.slim{place-items:start center;background:rgb(244 249 236/.12);pointer-events:none;padding-top:clamp(70px,6vw,240px)}
+.party.slim .box{flex-direction:row;flex-wrap:wrap;justify-content:center;pointer-events:auto;padding:clamp(8px,.8vw,30px) clamp(16px,1.6vw,60px)}
+.party.slim img.cheer{height:clamp(80px,10vh,300px)}
+.party.slim .done{font-size:clamp(40px,3.4vw,140px)}
+#confetti{position:fixed;inset:0;z-index:46;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;font-weight:800;font-size:var(--fs-body);padding:.4em 1em;border-radius:999px;box-shadow:var(--shadow-float);animation:pop .3s}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.check-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:var(--sp-2)}
+.check-grid figure{margin:0;background:#fff;border-radius:var(--r-m);padding:8px;text-align:center;font-weight:800}
+.check-grid img,.check-grid .ph{width:100%;aspect-ratio:1;object-fit:contain}
+#check{overflow:auto}
+
+/* ===== 좁은 화면·세로 화면 ===== */
+@media (orientation:portrait){
+  main{overflow-y:auto}
+  .home-wrap{grid-template-columns:1fr;grid-template-rows:auto minmax(260px,1fr)}
+  .home-nurimi{max-height:30vh;width:34%}
+  .home-graph{width:min(80%,calc(30vh * 1.4))}
+  .tables,.scale-grid,.t-grid{grid-template-columns:1fr}
+  .draw{flex-direction:column}
+  .side{flex:0 0 auto;overflow:visible}
+  .gwrap{flex:0 0 auto;height:56vh}
+  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slots{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:30vh}
+  .duel{grid-template-columns:1fr;grid-auto-rows:minmax(42vh,1fr)}
+  .screen.on{min-height:min-content}
+}
+@media (prefers-reduced-motion:reduce){
+  .home-nurimi,.party img.cheer{animation:none}
+  .walker{transition:none}
+}
+</style>
+</head>
+<body class="itda-app">
+<header class="itda-band itda-band--mid">
+  <div class="itda-band__title">
+    <img class="itda-band__sign" src="assets/title-project.webp" alt="푸드 마일리지 탐사대">
+    <img class="itda-band__app" src="assets/title-app.webp" alt="거리 막대 직접 그리기">
+  </div>
+  <nav class="itda-band__tools" aria-label="공통 단추">
+    <button class="itda-btn itda-btn--light" type="button" id="bHome"><img class="itda-btn__icon" src="../../_shared/ui/icon-home.webp" alt="">처음으로</button>
+    <button class="itda-btn itda-btn--light" type="button" id="bSound" aria-pressed="true"><img class="itda-btn__icon" src="../../_shared/ui/icon-sound-on.webp" alt=""><span>소리 끄기</span></button>
+    <button class="itda-btn itda-btn--light" type="button" id="bFull"><img class="itda-btn__icon" src="../../_shared/ui/icon-fullscreen.webp" alt="">전체 화면</button>
+  </nav>
+  <img class="itda-band__lockup" src="../../_shared/brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
+</header>
+
+<main id="app">
+  <!-- 1 대문 -->
+  <section class="screen on" id="home" aria-label="대문">
+    <div class="home-wrap">
+      <div class="home-left">
+        <img class="home-sign" src="assets/title-app.webp" alt="거리 막대 직접 그리기">
+        <p class="home-lead">급식 재료가 우리 학교까지 온 거리를<br>모둠이 막대그래프로 직접 그려 봐요.</p>
+        <div class="home-btns">
+          <button class="itda-btn" type="button" data-go="group"><img class="itda-btn__icon" src="../../_shared/ui/icon-hand.webp" alt="">모둠 태블릿으로 시작</button>
+          <button class="itda-btn" type="button" data-go="board"><img class="itda-btn__icon" src="../../_shared/ui/icon-check.webp" alt="">전자칠판 모아 보기</button>
+          <button class="itda-btn orange" type="button" data-go="battle"><img class="itda-btn__icon" src="../../_shared/ui/icon-trophy.webp" alt="">두 사람 막대 대결</button>
+          <button class="itda-btn itda-btn--light" type="button" data-go="teacher"><img class="itda-btn__icon" src="../../_shared/ui/icon-settings.webp" alt="">선생님 설정</button>
+        </div>
+        <p class="small-note">5차시 수학 「막대그래프」 · 활동지 ③-5 막대그래프 탐구지</p>
+      </div>
+      <div class="home-right" aria-hidden="true">
+        <div class="home-graph" id="homeGraph"></div>
+        <img class="home-nurimi" src="../common/assets/nurimi-basic.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 모둠 고르기 -->
+  <section class="screen" id="group" aria-label="모둠 고르기">
+    <h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-I.webp" alt=""><span class="itda-chip">5차시</span> 우리 모둠을 골라요</h2>
+    <div class="groups" id="groupBtns"></div>
+  </section>
+
+  <!-- 3 단계 진행 -->
+  <section class="screen" id="work" aria-label="막대그래프 그리기">
+    <div class="work-top">
+      <span class="tchip" id="wTeam"></span>
+      <div class="road" id="road" aria-label="단계"></div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <!-- 4 전자칠판 모아 보기 -->
+  <section class="screen" id="board" aria-label="전자칠판 모아 보기">
+    <div class="board-top">
+      <h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-T.webp" alt=""><span class="itda-chip">5차시</span> 모둠 그래프 모아 보기</h2>
+      <div class="row">
+        <button class="itda-btn small" type="button" id="bdAdd"><img class="itda-btn__icon" src="../../_shared/ui/icon-hand.webp" alt="">확인 번호 더하기</button>
+        <button class="itda-btn orange small" type="button" id="bdAll">한 그래프에 모두 그리면?</button>
+        <button class="itda-btn itda-btn--light small" type="button" id="bdClear"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">모두 지우기</button>
+      </div>
+    </div>
+    <p class="hint">모둠의 확인 번호를 넣으면 그 모둠 자리에 그래프가 생겨요. 그래프를 누르면 크게 보여요.</p>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <!-- 5 두 사람 막대 대결 -->
+  <section class="screen" id="battle" aria-label="두 사람 막대 대결">
+    <div class="bt-head">
+      <h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-D.webp" alt=""><span class="itda-chip">5차시</span> 두 사람 막대 대결</h2>
+      <p class="hint" id="btInfo"></p>
+      <button class="itda-btn orange small" type="button" id="btStart"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">시작</button>
+    </div>
+    <div class="duel">
+      <div class="side-g" id="sideG"><div class="duel-h"><span>초록</span><button class="itda-btn small" type="button" data-done="g" disabled>다 했어요</button></div></div>
+      <div class="side-o" id="sideO"><div class="duel-h"><span>주황</span><button class="itda-btn orange small" type="button" data-done="o" disabled>다 했어요</button></div></div>
+    </div>
+  </section>
+
+  <!-- 6 선생님 설정 -->
+  <section class="screen" id="teacher" aria-label="선생님 설정">
+    <h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-mark.webp" alt=""> 선생님 설정</h2>
+    <div class="t-grid">
+      <div class="panel t-sec">
+        <h3>우리 학교 위치</h3>
+        <select class="big" id="tSchool" aria-label="학교 위치"></select>
+        <div class="ll" id="tLL" hidden>
+          <label>위도 <input class="big" id="tLat" inputmode="decimal" aria-label="위도"></label>
+          <label>경도 <input class="big" id="tLon" inputmode="decimal" aria-label="경도"></label>
+          <button class="itda-btn small" type="button" id="tLLok">적용</button>
+        </div>
+        <p class="small-note">구청 근처 어림 좌표예요. 직접 입력은 소수 둘째 자리까지 넣어요.</p>
+        <h3>자료 코드</h3>
+        <p class="small-note">웹앱 ① 「느리미의 식판 이동 거리 지도」에서 만든 코드를 넣으면 같은 재료·거리가 돼요.</p>
+        <div class="row">
+          <button class="itda-btn small" type="button" id="tMake">자료 코드 만들기</button>
+          <button class="itda-btn orange small" type="button" id="tLoad">자료 코드 넣기</button>
+        </div>
+        <button class="itda-btn itda-btn--light small" type="button" id="tDefault"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">기본 예시로 되돌리기</button>
+        <button class="itda-btn itda-btn--light small" type="button" id="tDec"><img class="itda-btn__icon" src="../../_shared/ui/icon-star.webp" alt="">12월 급식 예시로 바꾸기</button>
+        <p class="small-note">재료를 바꾸면 거리와 확인 번호도 바뀌어요. 활동지 정답도 함께 바꿔 주세요.</p>
+        <p class="small-note" id="tSaveNote"></p>
+      </div>
+      <div class="panel t-sec">
+        <h3>재료 목록 <small>(2~8개, 같은 그림은 한 번만)</small></h3>
+        <div class="items" id="tItems"></div>
+        <button class="itda-btn small" type="button" id="tAdd">재료 더하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 그림 점검 화면 (배포본에서 숨김: 주소 끝에 ?check=1) -->
+  <section class="screen" id="check" aria-label="그림 점검">
+    <h2>그림 점검 화면</h2>
+    <div class="check-grid" id="checkGrid"></div>
+  </section>
+</main>
+<canvas id="confetti" hidden></canvas>
+
+<script>
+'use strict';
+/* =====================================================================
+   기본 자료 — 웹앱 ① 「느리미의 식판 이동 거리 지도」와 같은 번호·숫자
+   (원산지 24 러시아(극동)·그림 17 명태는 두 앱이 함께 더한 번호)
+   ===================================================================== */
+const A = '../common/assets/';
+const UI = '../../_shared/ui/';
+const PICS = [null,
+  ['쌀','food-rice'],['미역','food-seaweed'],['감자','food-potato'],['감귤','food-tangerine'],
+  ['바나나','food-banana'],['포도','food-grape'],['사과','food-apple'],['배추','food-cabbage'],
+  ['고등어','food-mackerel'],['소고기','food-beef'],['돼지고기','food-pork'],['닭고기','food-chicken'],
+  ['양파','food-onion'],['당근','food-carrot'],['두부','food-tofu'],['버섯','food-mushroom'],
+  ['명태','food-pollock']];
+const ORIG = [null,
+  ['부산 강서구',35.21,128.97,'국내'],['부산 기장군',35.24,129.22,'국내'],['경남 김해',35.23,128.89,'국내'],
+  ['경남 밀양',35.50,128.75,'국내'],['경남 창녕',35.54,128.49,'국내'],['경북 의성',36.35,128.70,'국내'],
+  ['전남 해남',34.57,126.60,'국내'],['전남 고흥',34.61,127.28,'국내'],['전북 김제',35.80,126.88,'국내'],
+  ['충남 논산',36.19,127.10,'국내'],['강원 평창',37.37,128.39,'국내'],['강원 춘천',37.88,127.73,'국내'],
+  ['제주',33.50,126.53,'국내'],['국내(지역 모름)',null,null,'국내'],
+  ['필리핀',14.60,121.00,'외국'],['칠레',-33.45,-70.67,'외국'],['미국(캘리포니아)',36.78,-119.42,'외국'],
+  ['호주',-35.28,149.13,'외국'],['뉴질랜드',-41.29,174.78,'외국'],['노르웨이',59.91,10.75,'외국'],
+  ['중국(산둥)',36.65,117.12,'외국'],['베트남',21.03,105.85,'외국'],['태국',13.76,100.50,'외국'],
+  ['러시아(극동)',43.12,131.89,'외국']];
+const SCHOOLS = [['직접 입력',null,null],
+  ['중구',35.106,129.032],['서구',35.098,129.024],['동구',35.13,129.04],['영도구',35.091,129.068],
+  ['부산진구',35.163,129.053],['동래구',35.205,129.084],['남구',35.137,129.084],['북구',35.197,128.990],
+  ['해운대구',35.163,129.164],['사하구',35.104,128.975],['금정구',35.243,129.092],['강서구',35.212,128.981],
+  ['연제구',35.176,129.080],['수영구',35.146,129.113],['사상구',35.153,128.991],['기장군',35.245,129.222]];
+const DEFAULT = {school:3, lat:35.13, lon:129.04, items:[[1,1],[2,2],[3,11],[4,13],[5,15],[6,16]]};
+// 12월 급식 예시(웹앱 ①과 같음). 국내 지역은 많이 나는 곳으로 어림, 명태는 안내문 '러시아산'
+const DECEMBER = {school:3, lat:35.13, lon:129.04, items:[[1,1],[2,2],[8,7],[3,11],[4,13],[7,6],[5,15],[17,24]]};
+const KEY = 'itda-mid3-distance-bar-graph-v1';
+const KEY1 = 'itda-mid3-food-distance-map-v1';   // 웹앱 ① 설정(같은 기기면 처음에 이어받음)
+const UNITS1 = [1, 10, 50, 100], UNITS2 = [100, 1000, 5000];
+const MAXCELLS = 40;
+const TEAM = n => n + '모둠';
+
+/* ===== 작은 도구 ===== */
+const $ = id => document.getElementById(id);
+const SVGNS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function h(tag, attrs={}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)){
+    if (v==null || v===false) continue;
+    if (k==='class') e.className = v; else if (k==='html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v===true?'':v);
+  }
+  for (const k of kids.flat()) if (k!=null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+function s(tag, attrs={}){ const e = document.createElementNS(SVGNS, tag); for (const [k,v] of Object.entries(attrs)) if (v!=null) e.setAttribute(k, v); return e; }
+function stext(attrs, t){ const e = s('text', attrs); e.textContent = t; return e; }
+function pic(file, name, cls){
+  const im = h('img', {src: A + file + '.webp', alt: name||'', class: cls, draggable:'false'});
+  im.addEventListener('error', () => im.replaceWith(h('div', {class:'ph ' + (cls||''), role:'img', 'aria-label':name||''}, name||'')), {once:true});
+  return im;
+}
+const foodPic = (p, cls) => pic(PICS[p][1], PICS[p][0], cls);
+const pad = (n, w) => String(n).padStart(w, '0');
+const comma = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const digitSum = t => [...String(t)].filter(c => c>='0' && c<='9').reduce((a,c) => a + +c, 0);
+const josa = (w, a, b) => { const c = w.charCodeAt(w.length-1) - 0xAC00; return c>=0 && c<11172 && c%28 ? a : b; };
+function toast(t){ const d = h('div', {class:'toast', role:'status'}, t); document.body.append(d); setTimeout(() => d.remove(), 2200); }
+
+/* ===== 거리: 하버사인 공식, 지구 반지름 6371km, 10km 단위 반올림 ===== */
+function haversine(la1, lo1, la2, lo2){
+  const r = Math.PI/180, R = 6371;
+  const dLa = (la2-la1)*r, dLo = (lo2-lo1)*r;
+  const q = Math.sin(dLa/2)**2 + Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLo/2)**2;
+  return 2*R*Math.asin(Math.sqrt(q));
+}
+const roundKm = d => Math.round(d/10)*10;
+
+/* ===== 설정 (선생님 설정만 이 기기에 저장) ===== */
+let S = structuredClone(DEFAULT);
+function validS(o){
+  if (!o || !Array.isArray(o.items) || o.items.length<2 || o.items.length>8) return false;
+  const seen = new Set();
+  for (const it of o.items){ if (!Array.isArray(it) || !PICS[it[0]] || !ORIG[it[1]] || seen.has(it[0])) return false; seen.add(it[0]); }
+  if (!(o.school>=0 && o.school<=16)) return false;
+  if (o.school===0 && !(isFinite(o.lat) && isFinite(o.lon))) return false;
+  return true;
+}
+function loadS(){
+  for (const k of [KEY, KEY1]){
+    try { const t = localStorage.getItem(k); if (t){ const o = JSON.parse(t); if (validS(o)){ S = {school:o.school, lat:o.lat, lon:o.lon, items:o.items}; return; } } } catch(e){}
+  }
+}
+function saveS(){ try { localStorage.setItem(KEY, JSON.stringify(S)); $('tSaveNote').textContent = '이 기기에 저장했어요.'; } catch(e){ $('tSaveNote').textContent = '이 기기에 저장할 수 없어요. 이번 수업 동안만 쓰여요.'; } }
+function schoolLL(){ return S.school===0 ? [S.lat, S.lon] : [SCHOOLS[S.school][1], SCHOOLS[S.school][2]]; }
+function items(){
+  const [sl, so] = schoolLL();
+  return S.items.map(([p,o], i) => {
+    const O = ORIG[o], known = O[1]!=null;
+    return {i, p, o, name: PICS[p][0], file: PICS[p][1], origin: O[0], abroad: O[3]==='외국', known,
+      km: known ? roundKm(haversine(sl, so, O[1], O[2])) : null};
+  });
+}
+
+/* ===== 자료 코드 (웹앱 ①과 같은 규칙) ===== */
+function makeCode(o=S){
+  let head = pad(o.school, 2);
+  if (o.school===0) head += pad(Math.round(o.lat*100), 4) + pad(Math.round(o.lon*100), 5);
+  const body = o.items.map(([p,q]) => pad(p,2) + pad(q,2)).join('');
+  return 'FM' + head + '-' + body + '-' + (digitSum(head+body) % 10);
+}
+function parseCode(t){
+  t = String(t).toUpperCase().replace(/\s+/g, '');
+  const m = t.match(/^FM(\d{2})(\d{9})?-((?:\d{4}){2,8})-(\d)$/);
+  if (!m) return null;
+  const school = +m[1];
+  if (school>16 || (school===0) !== !!m[2]) return null;
+  if (digitSum(m[1] + (m[2]||'') + m[3]) % 10 !== +m[4]) return null;
+  const o = {school, lat:DEFAULT.lat, lon:DEFAULT.lon, items:[]};
+  if (school===0){ o.lat = +m[2].slice(0,4)/100; o.lon = +m[2].slice(4)/100; if (o.lat>90 || o.lon>360) return null; }
+  for (let k=0; k<m[3].length; k+=4) o.items.push([+m[3].slice(k,k+2), +m[3].slice(k+2,k+4)]);
+  return validS(o) ? o : null;
+}
+
+/* =====================================================================
+   그래프 자료: 그래프 ① 국내(앞 5개), 그래프 ② 외국 + 가장 먼 국내 재료 1개
+   ===================================================================== */
+function graphs(){
+  const all = items(), known = all.filter(it => it.known);
+  const dom = known.filter(it => !it.abroad), abr = known.filter(it => it.abroad);
+  const out = {unknown: all.filter(it => !it.known), domMore: dom.length>5, list: []};
+  if (dom.length) out.list.push({k:1, items: dom.slice(0,5), units: UNITS1});
+  if (abr.length){
+    const far = dom.slice().sort((a,b) => b.km - a.km || a.i - b.i)[0];
+    const g2 = abr.slice(); if (far) g2.unshift({...far, cmp:true});
+    out.list.push({k:2, items: g2, units: UNITS2});
+  }
+  for (const g of out.list) g.unit = properUnit(g);
+  return out;
+}
+const cellsOf = (km, u) => Math.round(km/u);
+function unitInfo(g, u){
+  const c = g.items.map(it => cellsOf(it.km, u)), max = Math.max(...c), min = Math.min(...c);
+  return {cells:c, max, min, tooMany: max>MAXCELLS, zero: g.k===1 && min<1, zero2: g.k===2 && min<1};
+}
+function properUnit(g){
+  const ok = g.units.find(u => { const f = unitInfo(g, u); return !f.tooMany && !f.zero; });
+  return ok ?? g.units.find(u => !unitInfo(g, u).tooMany) ?? g.units[g.units.length-1];
+}
+const answerCells = g => g.items.map(it => cellsOf(it.km, g.unit));
+// 확인 번호: 모둠번호-그래프번호-칸 수(두 자리씩)-확인 숫자(앞의 모든 숫자 합 % 10)
+function confirmCode(team, g){
+  const body = answerCells(g).map(c => pad(c,2)).join('');
+  return team + '-' + g.k + '-' + body + '-' + (digitSum(String(team) + g.k + body) % 10);
+}
+
+/* =====================================================================
+   소리 (Web Audio 합성)
+   ===================================================================== */
+let AC = null, soundOn = true;
+function ac(){ if (!AC){ try { AC = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ AC = null; } } if (AC && AC.state==='suspended') AC.resume(); return AC; }
+function tone(f, d, type='sine', v=.18, at=0, f2){
+  if (!soundOn) return; const c = ac(); if (!c) return;
+  const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t+d);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t+.015); g.gain.exponentialRampToValueAtTime(0.0001, t+d);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+d+.05);
+}
+const SND = {
+  click(){ tone(1200, .05, 'triangle', .12, 0, 700); },
+  tick(){ tone(1800, .035, 'square', .04); },
+  ok(){ tone(660, .12, 'sine', .2); tone(880, .12, 'sine', .2, .1); tone(1320, .22, 'sine', .18, .2); },
+  no(){ tone(300, .22, 'square', .07, 0, 200); tone(220, .3, 'square', .07, .16, 150); },
+  badge(){ [784,988,1175,1568].forEach((f,i) => tone(f, .18, 'triangle', .16, i*.09)); },
+  party(){ [523,659,784,1047,784,1047,1319].forEach((f,i) => tone(f, .22, 'triangle', .16, i*.12)); tone(130, .6, 'sine', .2, .84); }
+};
+
+/* =====================================================================
+   막대그래프 (SVG) — 손잡이를 끌면 눈금 한 칸 단위로 딱 붙는다.
+   손가락마다 setPointerCapture 로 따로 잡아서 두 사람이 동시에 끌어도 방해하지 않는다.
+   ===================================================================== */
+function axisMax(g){ const m = Math.max(...answerCells(g)); return Math.min(45, Math.max(10, Math.ceil((m + 4)/5)*5)); }
+function makeGraph(g, opt={}){
+  const W = 1000, H = 660, L = 118, R = 150, T = opt.mini ? 64 : 76, B = 150;
+  const N = opt.N || axisMax(g), n = g.items.length;
+  const pw = W-L-R, ph = H-T-B, ch = ph/N, slot = pw/n, bw = Math.min(120, slot*.56);
+  const svg = s('svg', {viewBox:`0 0 ${W} ${H}`, preserveAspectRatio:'xMidYMid meet', role:'img', 'aria-label':'막대그래프'});
+  const vals = (opt.values || g.items.map(() => 0)).slice();
+  const st = {vals, marks: g.items.map(() => null), guide: g.items.map(() => false), enabled: opt.editable!==false && !opt.mini};
+  // 제목·축 이름
+  const title = stext({x: (L+W-R)/2, y: T-30, 'text-anchor':'middle', 'font-size': opt.mini ? 34 : 34, 'font-weight':800, fill:'#1F3D17'}, '');
+  const yl = stext({x: 8, y: T-30, 'font-size':26, 'font-weight':800, fill:'#1F3D17', class:'g-axis-lab'}, '');
+  const xl = stext({x: W-R+14, y: T+ph+10, 'text-anchor':'start', 'font-size':26, 'font-weight':800, fill:'#1F3D17', class:'g-axis-lab'}, '');
+  // 눈금
+  const grid = s('g');
+  for (let c=0; c<=N; c++){
+    const y = T + ph - c*ch, major = c%5===0;
+    grid.append(s('line', {x1:L, x2:W-R, y1:y, y2:y, stroke: major ? '#b9cfa3' : '#e4eedb', 'stroke-width': major ? 2 : 1}));
+    if (major || N<=12) grid.append(stext({x:L-10, y:y+8, 'text-anchor':'end', 'font-size': N>30 ? 20 : 22, 'font-weight': major ? 800 : 500, fill:'#1F3D17'}, comma(c*g.unit)));
+  }
+  grid.append(s('line', {x1:L, x2:L, y1:T-6, y2:T+ph, stroke:'#1F3D17', 'stroke-width':3}), s('line', {x1:L, x2:W-R, y1:T+ph, y2:T+ph, stroke:'#1F3D17', 'stroke-width':3}));
+  svg.append(grid, title, yl, xl);
+  const bars = g.items.map((it, k) => {
+    const cx = L + slot*(k+.5);
+    const bg = s('g', {class:'bar'});
+    const hit = s('rect', {x: cx-slot/2, y: T-10, width: slot, height: ph+10, fill:'transparent'});
+    const guide = s('line', {x1: cx-bw/2-10, x2: cx+bw/2+10, stroke:'#4F8A3C', 'stroke-width':4, 'stroke-dasharray':'10 8', opacity:.55, visibility:'hidden'});
+    const rect = s('rect', {x: cx-bw/2, width: bw, rx: 8, fill: it.cmp ? '#F29E38' : '#7DB55E', stroke:'#33602a', 'stroke-width':3});
+    const shine = s('rect', {x: cx-bw/2+8, width: 10, rx: 5, fill:'#fff', opacity:.35});
+    const lab = stext({x: cx, 'text-anchor':'middle', 'font-size': opt.mini ? 30 : 24, 'font-weight':800, fill:'#1F3D17'}, '');
+    const leaf = s('image', {href: A + 'leaf-badge.webp', width:40, height:40, x: cx+bw/2-14, visibility:'hidden'});
+    const handle = s('g', {style: st.enabled ? 'cursor:ns-resize' : ''});
+    handle.append(s('circle', {r:46, fill:'transparent'}), s('circle', {r:24, fill:'#fff', stroke:'#F29E38', 'stroke-width':7}), s('path', {d:'M-9 -4 L0 -13 L9 -4 M-9 4 L0 13 L9 4', fill:'none', stroke:'#b8701d', 'stroke-width':4, 'stroke-linecap':'round', 'stroke-linejoin':'round'}));
+    const img = s('image', {href: A + it.file + '.webp', x: cx-40, y: T+ph+32, width:80, height:80});
+    const name = stext({x: cx, y: H-10, 'text-anchor':'middle', 'font-size': n>6 ? 24 : 28, 'font-weight':800, fill:'#1F3D17'}, it.name);
+    bg.append(hit, guide, rect, shine, lab, leaf);
+    if (!opt.mini) bg.append(handle);
+    svg.append(bg, img, name);
+    const set = (c, sound) => {
+      c = Math.max(0, Math.min(N, c));
+      if (c!==st.vals[k] && sound) SND.tick();
+      st.vals[k] = c;
+      const top = T + ph - c*ch;
+      rect.setAttribute('y', top); rect.setAttribute('height', Math.max(0, c*ch)); rect.setAttribute('visibility', c ? 'visible' : 'hidden');
+      shine.setAttribute('y', top+8); shine.setAttribute('height', Math.max(0, c*ch-16)); shine.setAttribute('visibility', c*ch>20 ? 'visible' : 'hidden');
+      lab.setAttribute('y', top-14 - (opt.mini ? 0 : 34)); lab.textContent = opt.mini || !c ? '' : comma(c*g.unit) + 'km';
+      if (opt.mini) lab.textContent = '';
+      handle.setAttribute('transform', `translate(${cx} ${top})`);
+      leaf.setAttribute('y', top-20);
+      opt.onChange?.(k, c);
+    };
+    // 끌기: 손가락마다 따로
+    const startDrag = e => {
+      if (!st.enabled) return;
+      e.preventDefault(); e.stopPropagation();
+      const id = e.pointerId, target = e.currentTarget;
+      try { target.setPointerCapture(id); } catch(_){}
+      const toCell = ev => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return Math.round((T+ph - q.y)/ch); };
+      st.marks[k] = null; paint(k);
+      set(toCell(e), true);
+      const mv = ev => { if (ev.pointerId===id) set(toCell(ev), true); };
+      const up = ev => { if (ev.pointerId!==id) return; target.removeEventListener('pointermove', mv); target.removeEventListener('pointerup', up); target.removeEventListener('pointercancel', up); };
+      target.addEventListener('pointermove', mv); target.addEventListener('pointerup', up); target.addEventListener('pointercancel', up);
+    };
+    if (!opt.mini){ handle.addEventListener('pointerdown', startDrag); hit.addEventListener('pointerdown', startDrag); }
+    const paint = kk => {
+      const m = st.marks[kk];
+      rect.setAttribute('stroke', m==='ok' ? '#2f7d1f' : m==='bad' ? '#D8413F' : '#33602a');
+      rect.setAttribute('stroke-width', m ? 7 : 3);
+      leaf.setAttribute('visibility', m==='ok' ? 'visible' : 'hidden');
+      const gy = T + ph - answerCells(g)[kk]*ch;
+      guide.setAttribute('y1', gy); guide.setAttribute('y2', gy); guide.setAttribute('visibility', st.guide[kk] ? 'visible' : 'hidden');
+      if (m==='bad' && !opt.mini){ bg.classList.remove('shake'); void bg.getBBox(); if (!RM) bg.classList.add('shake'); }
+      if (m!=='bad') bg.classList.remove('shake');
+    };
+    return {set, paint};
+  });
+  bars.forEach((b,k) => b.set(vals[k], false));
+  const toScr = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(svg.getScreenCTM()); return {x:q.x, y:q.y}; };
+  return svg.__gr = {
+    svg, st,
+    scr(k, c){ return toScr(L + slot*(k+.5), T + ph - c*ch); },   // 시험 도구용: k번째 막대 c칸 높이의 화면 위치
+    labels(xt, yt, tt){ xl.textContent = xt ? '가로: ' + xt : '가로: (     )'; yl.textContent = yt ? '세로: ' + yt : '세로: (     )'; title.textContent = tt || '(제목)'; },
+    mark(res){ res.forEach((m,k) => { st.marks[k] = m; bars[k].paint(k); }); },
+    guide(k){ st.guide[k] = true; bars[k].paint(k); },
+    enable(on){ st.enabled = on; },
+    setAll(v){ v.forEach((c,k) => bars[k].set(c, false)); }
+  };
+}
+
+/* =====================================================================
+   화면 이동
+   ===================================================================== */
+let screen = 'home';
+function go(id){
+  closeModal(); closeParty();
+  document.querySelectorAll('.screen').forEach(sc => sc.classList.toggle('on', sc.id===id));
+  screen = id;
+  ({home:renderHome, group:renderGroup, work:renderWork, board:renderBoard, battle:renderBattle, teacher:renderTeacher, check:renderCheck})[id]?.();
+  $('app').scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  SND.click();
+  if (b.dataset.go==='teacher') return gate();
+  go(b.dataset.go);
+});
+$('bHome').onclick = () => { SND.click(); go('home'); };
+$('bSound').onclick = () => {
+  soundOn = !soundOn; $('bSound').setAttribute('aria-pressed', soundOn);
+  $('bSound').querySelector('img').src = UI + (soundOn ? 'icon-sound-on.webp' : 'icon-sound-off.webp');
+  $('bSound').querySelector('span').textContent = soundOn ? '소리 끄기' : '소리 켜기';
+  SND.click();
+};
+$('bFull').onclick = () => { SND.click(); try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(()=>{}); } catch(e){} };
+
+/* ===== 1 대문 ===== */
+function renderHome(){
+  const gs = graphs(), g = gs.list[0]; if (!g) { $('homeGraph').replaceChildren(); return; }
+  const gr = makeGraph(g, {mini:true, values: answerCells(g)});
+  gr.labels('재료', '거리(km)', '재료별 이동 거리');
+  $('homeGraph').replaceChildren(gr.svg);
+}
+
+/* ===== 2 모둠 고르기 ===== */
+function renderGroup(){
+  $('groupBtns').replaceChildren(...[1,2,3,4,5,6].map(n => h('button', {type:'button', class:'gbtn', style:`--tc:var(--t${n})`, onclick(){ SND.click(); startWork(n); }}, TEAM(n))));
+}
+
+/* =====================================================================
+   3 단계 진행 (모둠 태블릿)
+   ===================================================================== */
+const STEPS = ['표 읽기', '눈금 정하기', '막대 그리기', '확인', '확인 번호'];
+let W = null;
+function startWork(team){
+  const gs = graphs();
+  W = {team, step:0, done:[false,false,false,false,false], gs,
+    gr: gs.list.map(g => ({g, unit:null, vals: g.items.map(() => 0), x:null, y:null, title:null, own:'', wrongs: g.items.map(() => 0), ok:false, checked:false})),
+    tab:0, said:false};
+  go('work');
+}
+function stepDone(k){
+  if (W.done[k]) return; W.done[k] = true; setTimeout(SND.badge, 200);
+  toast('잎 배지를 받았어요: ' + STEPS[k]);
+}
+function renderRoad(){
+  const road = $('road');
+  road.replaceChildren(...STEPS.map((t,k) => h('div', {class:'stop' + (W.done[k] ? ' done' : '') + (W.step===k ? ' now' : '')},
+    W.done[k] ? pic('leaf-badge', '잎 배지', 'leaf') : null, h('i', {}, k+1), h('span', {}, t))));
+  const walker = pic('nurimi-crawl', '', 'walker'); road.append(walker);
+  requestAnimationFrame(() => { const st = road.children[W.step]; if (st) walker.style.left = (st.offsetLeft + st.offsetWidth/2 - walker.offsetWidth/2) + 'px'; });
+}
+function renderWork(){
+  if (!W) return go('group');
+  $('wTeam').textContent = TEAM(W.team); $('wTeam').style.setProperty('--tc', `var(--t${W.team})`);
+  renderRoad();
+  const stage = $('stage'); stage.replaceChildren();
+  [step1, step2, step3, step3, step5][W.step](stage);
+}
+function goStep(k){ W.step = k; SND.click(); renderWork(); }
+const nextBtn = (t, f, dis) => h('button', {type:'button', class:'itda-btn', disabled: dis, onclick: f}, h('img', {class:'itda-btn__icon', src: UI+'icon-next.webp', alt:''}), t);
+const backBtn = (k) => h('button', {type:'button', class:'itda-btn itda-btn--light small', onclick(){ goStep(k); }}, h('img', {class:'itda-btn__icon', src: UI+'icon-prev.webp', alt:''}), '앞 단계');
+const gname = g => g.k===1 ? '그래프 ① 국내 재료' : '그래프 ② 외국 재료';
+
+/* 1단계 표 읽기 */
+function step1(stage){
+  const p = h('div', {class:'panel'});
+  p.append(h('h2', {class:'itda-step-title'}, h('span', {class:'itda-chip'}, '1단계'), ' 표를 읽어요'),
+    h('p', {class:'hint'}, '두 그래프에 넣을 재료와 거리예요. 거리는 우리 학교까지의 직선거리 어림값이에요.'));
+  const tw = h('div', {class:'tables'});
+  for (const g of W.gs.list){
+    tw.append(h('div', {class:'tbox'}, h('h3', {}, gname(g)),
+      h('table', {class:'dtable'}, h('tr', {}, h('th', {}, ''), h('th', {}, '재료(원산지)'), h('th', {}, '거리')),
+        ...g.items.map(it => h('tr', {class: it.cmp ? 'cmp' : ''}, h('td', {}, foodPic(it.p)), h('td', {}, h('b', {}, it.name), ' ', h('span', {class:'org'}, it.origin + (it.cmp ? ' · 비교용' : ''))), h('td', {}, '약 ' + comma(it.km) + 'km')))),
+      g.k===2 && g.items.some(it => it.cmp) ? h('p', {class:'small-note'}, '주황 줄은 비교하려고 넣은 가장 먼 국내 재료예요.') : null));
+  }
+  p.append(tw);
+  if (W.gs.domMore) p.append(h('p', {class:'small-note'}, '국내 재료가 5개보다 많아서 앞의 5개만 그래프 ①에 넣었어요.'));
+  for (const it of W.gs.unknown) p.append(h('p', {class:'small-note'}, it.name + ': 지역을 몰라 그래프에 넣지 않았어요.'));
+  p.append(h('p', {class:'small-note'}, '직선거리 어림값이에요'));
+  p.append(h('div', {class:'nav'}, nextBtn('다음', () => { stepDone(0); goStep(1); }, !W.gs.list.length)));
+  if (!W.gs.list.length) p.append(h('p', {class:'msg bad'}, '거리를 아는 재료가 없어요. 선생님 설정에서 재료를 바꿔요.'));
+  stage.append(p);
+}
+
+/* 2단계 눈금 한 칸 정하기 */
+function step2(stage){
+  const p = h('div', {class:'panel'});
+  p.append(h('h2', {class:'itda-step-title'}, h('span', {class:'itda-chip'}, '2단계'), ' 눈금 한 칸을 정해요'),
+    h('p', {class:'hint'}, '눈금 한 칸이 몇 km를 나타낼지 골라요. 막대가 너무 높지도, 너무 낮지도 않게!'));
+  const grid = h('div', {class:'scale-grid'});
+  const allOk = () => W.gr.every(x => x.unit===x.g.unit);
+  const next = nextBtn('다음', () => { stepDone(1); W.tab = 0; goStep(2); }, !allOk());
+  for (const x of W.gr){
+    const g = x.g, box = h('div', {class:'col'});
+    const need = h('p', {class:'need'}), msg = h('p', {class:'msg'}), mini = h('div');
+    const btns = h('div', {class:'unit-btns'});
+    const upd = () => {
+      [...btns.children].forEach(b => b.classList.toggle('is-on', +b.dataset.u===x.unit));
+      if (!x.unit){ need.textContent = '눈금 한 칸을 골라요'; msg.textContent = ''; msg.className = 'msg'; mini.replaceChildren(); return; }
+      const f = unitInfo(g, x.unit);
+      need.replaceChildren('필요한 칸 수: 가장 먼 재료까지 ', h('b', {}, f.max + '칸'));
+      const gg = {...g, unit:x.unit};
+      const mg = makeGraph(gg, {mini:true, values: f.cells.map(c => Math.min(c, 45)), N: Math.min(45, Math.max(10, Math.ceil((f.max+2)/5)*5))});
+      mini.replaceChildren(mg.svg); mg.svg.classList.add('mini'); mg.labels('재료', '거리(km)', '미리보기');
+      if (f.tooMany){ msg.textContent = '칸이 너무 많아서 다 그리기 어려워요. 한 칸을 더 크게 해 볼까요?'; msg.className = 'msg bad'; }
+      else if (f.zero){ msg.textContent = '짧은 막대가 안 보여요. 한 칸을 더 작게 해 볼까요?'; msg.className = 'msg bad'; }
+      else if (x.unit!==g.unit){ msg.textContent = '그릴 수는 있지만 막대가 낮아서 비교하기 어려워요. 한 칸을 더 작게 해 볼까요?'; msg.className = 'msg bad'; }
+      else if (f.zero2){ msg.textContent = '좋아요! 그런데 가까운 재료는 막대가 거의 보이지 않아요! 왜 그럴까요?'; msg.className = 'msg think'; }
+      else { msg.textContent = '좋아요! 이 눈금이면 막대를 그리기 알맞아요.'; msg.className = 'msg good'; }
+      next.disabled = !allOk();
+    };
+    for (const u of g.units) btns.append(h('button', {type:'button', class:'itda-btn itda-btn--light small', 'data-u':u, onclick(){
+      x.unit = u; upd();
+      const f = unitInfo(g, u);
+      (u===g.unit ? SND.ok : (f.tooMany || f.zero) ? SND.no : SND.click)();
+    }}, comma(u) + 'km'));
+    box.append(h('h3', {}, gname(g)), btns, need, msg, mini);
+    grid.append(box); upd();
+  }
+  p.append(grid, h('div', {class:'nav'}, backBtn(0), next));
+  stage.append(p);
+}
+
+/* 3·4단계 막대 그리기·확인 */
+const XOPT = ['재료', '거리'], YOPT = ['재료', '거리(km)'];
+const TOPT = ['재료별 이동 거리', '좋아하는 재료', '재료의 무게'];
+function step3(stage){
+  const x = W.gr[W.tab], g = x.g;
+  const wrap = h('div', {class:'draw'});
+  const gw = h('div', {class:'gwrap'});
+  const gr = makeGraph(g, {values: x.vals, onChange(k, c){ x.vals[k] = c; }});
+  const relabel = () => gr.labels(x.x, x.y, x.title==='own' ? (x.own.trim() || '(제목)') : x.title);
+  relabel();
+  const tabs = h('div', {class:'tabs'}, ...W.gr.map((y, k) => h('button', {type:'button', class:(k===W.tab ? 'on' : '') + (y.ok ? ' done' : ''), onclick(){ W.tab = k; SND.click(); renderWork(); }}, gname(y.g))));
+  gw.append(h('p', {class:'gtip'}, '막대 끝이 눈금 사이에 오면 더 가까운 눈금에 맞춰요 · 눈금 한 칸 = ' + comma(g.unit) + 'km'), gr.svg);
+  const side = h('div', {class:'side panel'});
+  const optRow = (arr, key, good) => h('div', {class:'opt'}, ...arr.map(v => h('button', {type:'button', class: x[key]===v ? (v===good ? 'on ok' : 'on') : '', onclick(){ x[key] = v; SND.click(); relabel(); renderSideOpts(); }}, v)));
+  const bubbleP = h('p', {}, x.ok ? '이 그래프는 다 맞았어요!' : '막대 위 동그라미를 끌어 올려요.');
+  if (x.ok) bubbleP.className = 'good';
+  const own = h('input', {class:'title-in', type:'text', maxlength:'20', placeholder:'제목 직접 쓰기', 'aria-label':'제목 직접 쓰기', value: x.own});
+  own.addEventListener('input', () => { x.own = own.value; x.title = 'own'; relabel(); [...tBox.children].forEach(b => b.className = ''); });
+  const tBox = h('div', {class:'opt'});
+  const xBox = h('div'), yBox = h('div');
+  function renderSideOpts(){
+    xBox.replaceChildren(optRow(XOPT, 'x', '재료')); yBox.replaceChildren(optRow(YOPT, 'y', '거리(km)'));
+    tBox.replaceChildren(...TOPT.map(v => h('button', {type:'button', class: x.title===v ? (v===TOPT[0] ? 'on ok' : 'on') : '', onclick(){ x.title = v; SND.click(); relabel(); renderSideOpts(); }}, v)));
+  }
+  renderSideOpts();
+  const check = h('button', {type:'button', class:'itda-btn orange', onclick(){ doCheck(x, gr, bubbleP); }}, h('img', {class:'itda-btn__icon', src: UI+'icon-check.webp', alt:''}), '확인');
+  side.append(h('div', {class:'nav side-nav'}, backBtn(1), check),
+    h('div', {class:'lab-row'}, h('h3', {}, '가로 이름'), xBox), h('div', {class:'lab-row'}, h('h3', {}, '세로 이름'), yBox), h('h3', {}, '제목'), tBox, own,
+    h('div', {class:'bubble'}, pic('nurimi-think', ''), bubbleP));
+  if (W.gr.length>1) gw.prepend(tabs);
+  wrap.append(gw, side);
+  stage.append(wrap);
+  // 3번 틀린 막대는 점선 안내 유지
+  x.wrongs.forEach((n,k) => { if (n>=3) gr.guide(k); });
+  if (x.ok) gr.mark(g.items.map(() => 'ok'));
+}
+function doCheck(x, gr, bubble){
+  if (!W.done[2]){ stepDone(2); W.step = 3; renderRoad(); }
+  const ans = answerCells(x.g);
+  const res = x.vals.map((v,k) => v===ans[k] ? 'ok' : 'bad');
+  gr.mark(res);
+  const bad = x.g.items.filter((_,k) => res[k]==='bad');
+  res.forEach((r,k) => { if (r==='bad'){ x.wrongs[k]++; if (x.wrongs[k]>=3) gr.guide(k); } });
+  const labelsOk = x.x==='재료' && x.y==='거리(km)';
+  const titleOk = x.title===TOPT[0] || (x.title==='own' && x.own.trim().length>0);
+  bubble.className = 'bad';
+  if (bad.length){
+    SND.no();
+    bubble.textContent = bad.map(it => it.name).join(', ') + ' 막대를 다시 재 봐요' + (bad.some((_,j) => x.wrongs[x.g.items.indexOf(bad[j])]>=3) ? ' (점선이 힌트예요)' : '');
+    return;
+  }
+  if (!labelsOk){ SND.no(); bubble.textContent = '막대는 모두 맞았어요! 가로와 세로 이름을 다시 골라 봐요.'; return; }
+  if (!titleOk){ SND.no(); bubble.textContent = '막대는 모두 맞았어요! 알맞은 제목을 골라요.'; return; }
+  x.ok = true; SND.ok(); bubble.className = 'good'; bubble.textContent = '모두 맞았어요!';
+  const rest = W.gr.findIndex(y => !y.ok);
+  if (rest<0){ stepDone(3); setTimeout(() => { W.step = 4; stepDone(4); SND.party(); confetti(); renderWork(); }, 900); }
+  else { bubble.textContent = '모두 맞았어요! 이제 ' + gname(W.gr[rest].g).slice(0,5) + '도 그려요.'; setTimeout(() => { W.tab = rest; renderWork(); }, 1300); }
+}
+
+/* 5단계 확인 번호 + 알 수 있는 점 연습 */
+function step5(stage){
+  const p = h('div', {class:'panel'});
+  p.append(h('div', {class:'done-head'}, pic('nurimi-cheer', ''), h('div', {}, h('h2', {}, '확인 번호를 받았어요!'), h('p', {class:'hint', style:'font-weight:800'}, '활동지 ③-5 탐구지의 웹앱 확인 번호 칸에 적어요.'))));
+  p.append(h('div', {class:'codes'}, ...W.gr.map(x => h('div', {class:'code-card'}, h('b', {}, gname(x.g)), h('p', {class:'code-big', 'data-code':''}, confirmCode(W.team, x.g))))));
+  const qbox = h('div', {class:'quiz'});
+  p.append(h('div', {class:'nav', style:'justify-content:center'},
+    h('button', {type:'button', class:'itda-btn orange small', onclick(){ SND.click(); quiz(qbox); }}, '알 수 있는 점 연습'),
+    h('button', {type:'button', class:'itda-btn itda-btn--light small', onclick(){ go('home'); }}, h('img', {class:'itda-btn__icon', src: UI+'icon-home.webp', alt:''}), '처음으로')), qbox);
+  stage.append(p);
+}
+function quiz(box){
+  const g = W.gr[0].g, its = g.items, ans = answerCells(g);
+  const far = its.reduce((a,b) => b.km>a.km ? b : a), near = its.reduce((a,b) => b.km<a.km ? b : a);
+  let pair = null;
+  for (let a=0; a<its.length && !pair; a++) for (let b=0; b<its.length; b++) if (ans[a]>ans[b] && its[a].i!==far.i){ pair = [a,b]; break; }
+  if (!pair) for (let a=0; a<its.length && !pair; a++) for (let b=0; b<its.length; b++) if (ans[a]>ans[b]){ pair = [a,b]; break; }
+  const qs = [
+    {q:'가장 먼 곳에서 온 재료는?', opts: its.map(it => it.name), right: far.name},
+    {q:'가장 가까운 곳에서 온 재료는?', opts: its.map(it => it.name), right: near.name}];
+  if (pair){
+    const d = ans[pair[0]] - ans[pair[1]];
+    const set = [...new Set([d, d+1, Math.max(1, d-1), d+2, d+5])].slice(0,4).sort((a,b) => a-b);
+    const A1 = its[pair[0]].name, B1 = its[pair[1]].name;
+    qs.push({q: `${A1} 막대는 ${B1} 막대보다 몇 칸 더 높나요?`, opts: set.map(v => v + '칸'), right: d + '칸'});
+  }
+  box.replaceChildren(h('h3', {}, gname(g) + '을 보고 답해요'), ...qs.map(Q => {
+    const res = h('span', {class:'small-note', style:'font-weight:800'});
+    const opt = h('div', {class:'opt'}, ...Q.opts.map(o => h('button', {type:'button', onclick(e){
+      [...opt.children].forEach(b => b.classList.remove('right','wrong'));
+      const right = o===Q.right; e.currentTarget.classList.add(right ? 'right' : 'wrong');
+      (right ? SND.ok : SND.no)(); res.textContent = right ? '맞아요!' : '다시 생각해 봐요';
+    }}, o)));
+    return h('div', {class:'col'}, h('p', {class:'q'}, Q.q), opt, res);
+  }));
+}
+
+/* =====================================================================
+   4 전자칠판 모아 보기
+   ===================================================================== */
+const BD = {};   // 모둠번호 → {1: 칸 수, 2: 칸 수} (화면에만, 저장 안 함)
+function readConfirm(t){
+  const m = String(t).match(/^([1-6])-([12])-(\d+)-(\d)$/); if (!m) return null;
+  const team = +m[1], k = +m[2];
+  const g = graphs().list.find(x => x.k===k); if (!g) return null;
+  return confirmCode(team, g)===t ? {team, k, g} : null;
+}
+function renderBoard(){
+  $('slots').replaceChildren(...[1,2,3,4,5,6].map(n => {
+    const sl = h('div', {class:'slot', style:`--tc:var(--t${n})`}, h('h3', {}, h('span', {}, TEAM(n)), h('span', {}, BD[n] ? Object.keys(BD[n]).length + '개' : '')));
+    const gl = graphs().list;
+    if (!BD[n] || !Object.keys(BD[n]).length){ sl.append(h('p', {class:'empty'}, '확인 번호를 기다려요')); return sl; }
+    sl.append(h('div', {class:'minis'}, ...gl.filter(g => BD[n][g.k]).map(g => {
+      const gr = makeGraph(g, {mini:true, values: answerCells(g)}); gr.labels('재료', '거리(km)', '재료별 이동 거리');
+      return h('button', {type:'button', 'aria-label': TEAM(n) + ' ' + gname(g), onclick(){ SND.click(); bigGraph(g, TEAM(n) + ' · ' + gname(g)); }}, gr.svg, h('small', {}, gname(g).slice(0,5)));
+    })));
+    return sl;
+  }));
+}
+function bigGraph(g, t, q){
+  modal(box => {
+    const gr = makeGraph(g, {values: answerCells(g), editable:false}); gr.labels('재료', '거리(km)', '재료별 이동 거리');
+    box.append(h('h3', {}, t), h('div', {class:'big-graph'}, gr.svg), q ? h('p', {class:'msg think', style:'font-size:var(--fs-strong)'}, q) : null,
+      h('button', {type:'button', class:'itda-btn small', onclick: closeModal}, '닫기'));
+  });
+}
+$('bdAdd').onclick = () => keypad({title:'확인 번호 넣기', dash:true, max:24, ok(d){
+  const r = readConfirm(d); if (!r) return '번호를 다시 확인해요';
+  (BD[r.team] ||= {})[r.k] = true; SND.ok(); renderBoard(); toast(TEAM(r.team) + ' 그래프를 더했어요'); return true;
+}});
+$('bdClear').onclick = () => { SND.click(); for (const k in BD) delete BD[k]; renderBoard(); };
+$('bdAll').onclick = () => {
+  SND.click();
+  const its = items().filter(it => it.known);
+  bigGraph({k:0, items: its, units:[1000], unit:1000}, '모든 재료를 눈금 한 칸 1,000km 그래프 하나에 그리면?', '짧은 막대가 왜 안 보일까요?');
+};
+
+/* =====================================================================
+   5 두 사람 막대 대결 — 같은 그래프 ①을 양쪽에. 손가락마다 따로(pointerId)
+   ===================================================================== */
+const D = {on:false, winner:null, g:{}, rest:{g:0,o:0}};
+function renderBattle(){
+  const g = graphs().list.find(x => x.k===1) || graphs().list[0];
+  D.on = false; D.winner = null; D.gdef = g;
+  $('btInfo').textContent = g ? '같은 그래프를 양쪽에서 동시에 그려요. 눈금 한 칸 = ' + comma(g.unit) + 'km' : '거리를 아는 재료가 없어요.';
+  $('btStart').disabled = !g;
+  for (const side of ['g','o']){
+    const box = $(side==='g' ? 'sideG' : 'sideO');
+    box.querySelectorAll('.gwrap,.rest,.wait').forEach(e => e.remove());
+    box.querySelector('[data-done]').disabled = true;
+    if (!g) continue;
+    const gw = h('div', {class:'gwrap'});
+    const gr = makeGraph(g, {editable:false}); gr.labels('재료', '거리(km)', '재료별 이동 거리');
+    gw.append(gr.svg); box.append(gw, h('div', {class:'wait'}, '[시작]을 기다려요'));
+    D.g[side] = gr;
+  }
+}
+$('btStart').onclick = () => {
+  SND.click(); renderBattle(); D.on = true;
+  for (const side of ['g','o']){ D.g[side].enable(true); const box = $(side==='g' ? 'sideG' : 'sideO'); box.querySelector('.wait')?.remove(); box.querySelector('[data-done]').disabled = false; }
+};
+document.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', () => {
+  const side = b.dataset.done, gr = D.g[side]; if (!D.on || !gr) return;
+  const ans = answerCells(D.gdef), res = gr.st.vals.map((v,k) => v===ans[k] ? 'ok' : 'bad');
+  gr.mark(res);
+  if (res.every(r => r==='ok')){
+    SND.ok(); b.disabled = true; gr.enable(false);
+    if (!D.winner){
+      D.winner = side; D.on = false;
+      const other = D.g[side==='g' ? 'o' : 'g']; other.enable(false);
+      document.querySelectorAll('[data-done]').forEach(x => x.disabled = true);
+      setTimeout(() => party((side==='g' ? '초록' : '주황') + josa(side==='g' ? '초록' : '주황', '이', '가') + ' 먼저 다 맞혔어요!', [['다시 하기', () => { renderBattle(); }], ['처음으로', () => go('home')]], '배달 완료!', true), 600);
+    }
+    return;
+  }
+  SND.no(); gr.enable(false); b.disabled = true;
+  const box = $(side==='g' ? 'sideG' : 'sideO');
+  const rest = h('div', {class:'rest'}, '3초 쉬어요'); box.append(rest);
+  let n = 3;
+  const t = setInterval(() => {
+    n--; if (n>0){ rest.textContent = n + '초 쉬어요'; return; }
+    clearInterval(t); rest.remove(); if (D.on){ gr.enable(true); b.disabled = false; }
+  }, RM ? 1000 : 1000);
+}));
+
+/* =====================================================================
+   6 선생님 설정
+   ===================================================================== */
+function gate(){
+  const a = 2 + Math.floor(Math.random()*7), b = 2 + Math.floor(Math.random()*7);
+  keypad({title:'선생님 확인: ' + a + ' + ' + b + ' = ?', max:2, ok(d){ if (+d===a+b){ go('teacher'); return true; } return '다시 생각해 봐요'; }});
+}
+function renderTeacher(){
+  $('tSchool').replaceChildren(...SCHOOLS.map((sc,k) => h('option', {value:k, selected: k===S.school}, pad(k,2) + ' ' + sc[0])));
+  $('tLL').hidden = S.school!==0;
+  $('tLat').value = (+S.lat).toFixed(2); $('tLon').value = (+S.lon).toFixed(2);
+  const used = new Set(S.items.map(x => x[0]));
+  $('tItems').replaceChildren(...S.items.map((it,k) => h('div', {class:'item-row'},
+    h('button', {type:'button', class:'pic-btn', onclick(){ pickPic(k); }}, foodPic(it[0]), PICS[it[0]][0]),
+    h('select', {class:'big', 'aria-label':'원산지', onchange(e){ S.items[k][1] = +e.target.value; saveS(); }}, ...ORIG.slice(1).map((o,j) => h('option', {value:j+1, selected: it[1]===j+1}, pad(j+1,2) + ' ' + o[0]))),
+    h('button', {type:'button', class:'del', disabled: S.items.length<=2, onclick(){ S.items.splice(k,1); saveS(); renderTeacher(); }}, '빼기'))));
+  $('tAdd').disabled = S.items.length>=8 || used.size>=PICS.length-1;
+}
+$('tSchool').onchange = e => { S.school = +e.target.value; if (S.school!==0){ S.lat = SCHOOLS[S.school][1]; S.lon = SCHOOLS[S.school][2]; } saveS(); renderTeacher(); };
+$('tLLok').onclick = () => {
+  const la = Math.round(parseFloat($('tLat').value)*100)/100, lo = Math.round(parseFloat($('tLon').value)*100)/100;
+  if (!(la>=-90 && la<=90 && lo>=0 && lo<=180)){ toast('위도·경도를 다시 확인해요'); return; }
+  S.lat = la; S.lon = lo; saveS(); renderTeacher(); toast('학교 위치를 바꿨어요');
+};
+$('tAdd').onclick = () => { const used = new Set(S.items.map(x => x[0])); const p = PICS.findIndex((x,k) => k>0 && !used.has(k)); if (p<1 || S.items.length>=8) return; S.items.push([p, 1]); saveS(); renderTeacher(); };
+$('tDefault').onclick = () => { S = structuredClone(DEFAULT); saveS(); renderTeacher(); toast('기본 예시로 되돌렸어요'); };
+$('tDec').onclick = () => { S = structuredClone(DECEMBER); saveS(); renderTeacher(); toast('12월 급식 예시로 바꿨어요'); };
+function pickPic(k){
+  const used = new Set(S.items.map(x => x[0]));
+  modal(box => box.append(h('h3', {}, '재료 그림 고르기'), h('div', {class:'pic-grid'}, ...PICS.slice(1).map((pp,j) => h('button', {type:'button', disabled: used.has(j+1) && S.items[k][0]!==j+1,
+    onclick(){ S.items[k][0] = j+1; saveS(); closeModal(); renderTeacher(); }}, foodPic(j+1), pp[0]))),
+    h('button', {type:'button', class:'itda-btn itda-btn--light small', onclick: closeModal}, '닫기')));
+}
+$('tMake').onclick = () => {
+  const code = makeCode();
+  modal(box => box.append(h('h3', {}, '자료 코드'), h('p', {class:'code-big', style:'font-size:clamp(28px,3vw,120px)', id:'codeOut'}, code),
+    h('p', {class:'small-note'}, '웹앱 ①의 [자료 코드 넣기]에 넣으면 같은 재료가 돼요.'),
+    h('div', {class:'row', style:'justify-content:center'},
+      h('button', {type:'button', class:'itda-btn small', onclick(){ try { navigator.clipboard.writeText(code).then(() => toast('복사했어요'), () => fallbackCopy(code)); } catch(e){ fallbackCopy(code); } }}, '복사하기'),
+      h('button', {type:'button', class:'itda-btn itda-btn--light small', onclick: closeModal}, '닫기'))));
+};
+function fallbackCopy(t){ try { const ta = h('textarea', {}); ta.value = t; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('복사했어요'); } catch(e){ toast('직접 적어 주세요'); } }
+$('tLoad').onclick = () => keypad({title:'자료 코드 넣기', letters:true, max:60, ok(d){
+  const o = parseCode(d); if (!o) return '코드를 다시 확인해요';
+  S = o; saveS(); renderTeacher(); toast('자료 코드대로 바꿨어요'); return true;
+}});
+
+/* =====================================================================
+   덮개 창 · 숫자판 · 축하
+   ===================================================================== */
+let modalEl = null;
+function modal(fill){ closeModal(); const box = h('div', {class:'box', role:'dialog', 'aria-modal':'true'}); modalEl = h('div', {class:'modal'}, box); fill(box); document.body.append(modalEl); return box; }
+function closeModal(){ modalEl?.remove(); modalEl = null; }
+function keypad(o){
+  let d = o.initial || '';
+  modal(box => {
+    const show = h('div', {class:'kp-show', 'aria-live':'polite'}), err = h('p', {class:'kp-err'});
+    const upd = () => { show.textContent = d || ' '; };
+    const press = k => { SND.click(); err.textContent = ''; if (k==='지우기') d = d.slice(0,-1); else if (k==='모두') d = ''; else if (d.length < (o.max||12)) d += k; upd(); };
+    const keys = o.letters ? ['F','M','-','1','2','3','4','5','6','7','8','9','지우기','0','모두']
+      : o.dash ? ['1','2','3','4','5','6','7','8','9','-','0','지우기','모두'] : ['1','2','3','4','5','6','7','8','9','지우기','0','모두'];
+    box.append(h('h3', {}, o.title), show, h('div', {class:'kp-keys'}, ...keys.map(k => h('button', {type:'button', class: k.length>1 ? 'fn' : '', onclick(){ press(k); }}, k==='모두' ? '모두 지우기' : k))), err,
+      h('div', {class:'row', style:'justify-content:center'},
+        h('button', {type:'button', class:'itda-btn itda-btn--light small', onclick(){ SND.click(); closeModal(); }}, '닫기'),
+        h('button', {type:'button', class:'itda-btn small', onclick(){ const r = o.ok(d); if (r===true) closeModal(); else { SND.no(); err.textContent = r; } }}, h('img', {class:'itda-btn__icon', src:UI+'icon-check.webp', alt:''}), '확인')));
+    upd();
+  });
+}
+let partyEl = null;
+function party(text, buttons, title, slim){
+  closeParty(); SND.party(); confetti();
+  const box = h('div', {class:'box'}, pic('nurimi-cheer', '', 'cheer'), h('p', {class:'done'}, title), h('p', {class:'itda-strong', style:'margin:0'}, text),
+    h('div', {class:'row', style:'justify-content:center'}, ...buttons.map(([t,f],k) => h('button', {type:'button', class:'itda-btn' + (k ? ' itda-btn--light' : ' orange'), onclick(){ SND.click(); closeParty(); f(); }}, t))));
+  partyEl = h('div', {class:'party' + (slim ? ' slim' : ''), role:'dialog', 'aria-modal': slim ? 'false' : 'true'}, box);
+  document.body.append(partyEl);
+}
+function closeParty(){ partyEl?.remove(); partyEl = null; }
+function confetti(){
+  if (RM) return;
+  const cv = $('confetti'), c = cv.getContext('2d'); cv.hidden = false; cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#4F8A3C','#F29E38','#9CCBE8','#E8566A','#F2B33D','#ffffff'];
+  const P = Array.from({length:150}, () => ({x:Math.random()*cv.width, y:-Math.random()*cv.height*.5, vx:(Math.random()-.5)*3, vy:2+Math.random()*4, r:Math.random()*6.28, vr:(Math.random()-.5)*.3, w:8+Math.random()*10, c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0 = performance.now();
+  const f = now => { c.clearRect(0,0,cv.width,cv.height); for (const p of P){ p.x += p.vx; p.y += p.vy; p.r += p.vr; c.save(); c.translate(p.x,p.y); c.rotate(p.r); c.fillStyle = p.c; c.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); c.restore(); }
+    if (now-t0 < 2600) requestAnimationFrame(f); else { c.clearRect(0,0,cv.width,cv.height); cv.hidden = true; } };
+  requestAnimationFrame(f);
+}
+function renderCheck(){
+  const files = PICS.slice(1).map(p => [p[1], p[0]]).concat([['nurimi-basic','느리미 기본'],['nurimi-crawl','기어가기'],['nurimi-think','생각하기'],['nurimi-cheer','기뻐함'],['leaf-badge','잎 배지']]);
+  $('checkGrid').replaceChildren(...files.map(([f,n]) => h('figure', {}, pic(f, n), h('figcaption', {}, n))));
+}
+
+/* ===== 시작 ===== */
+loadS();
+(function fromHash(){ const t = decodeURIComponent(location.hash.slice(1)); if (!t) return; const o = parseCode(t); if (o){ S = o; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} setTimeout(() => toast('자료 코드대로 재료를 맞췄어요'), 400); } })();
+document.addEventListener('pointerdown', () => ac(), {once:true});
+if (new URLSearchParams(location.search).get('check')==='1') go('check'); else go('home');
+window.DBG = {items, graphs, answerCells, confirmCode, readConfirm, makeCode, parseCode, go, get W(){ return W; }, get S(){ return S; }, startWork};
+</script>
+</body>
+</html>

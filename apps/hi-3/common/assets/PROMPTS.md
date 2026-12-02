@@ -55,3 +55,34 @@
 가운데 배지는 첫 생성본을 참고 이미지로 첨부해 아래 프롬프트로 카드 윗줄 색을 수정했다.
 
 첨부한 배지 3개 이미지에서 가운데 배지 안의 카드 세 장의 위쪽 가로 머리띠 색만 수정해. 왼쪽 카드 머리띠는 진파랑 #1E4E8C, 가운데 카드 머리띠는 민트 #2BB5A0 그대로, 오른쪽 카드 머리띠는 연파랑 #86C8F1. 이 세 머리띠가 확연히 다른 색이어야 해. 나머지 그림, 모양, 위치, 외곽선 및 세 배지 사이의 투명 배경은 그대로. 텍스트 없음. 배지 3개를 3:1 한 줄로 유지.
+
+## 피드백 보드 그림
+
+### 1장 — 속도·참여 아이콘과 배지
+
+- `fb-rabbit.webp` — 위 왼쪽
+- `fb-steps.webp` — 위 가운데
+- `fb-turtle.webp` — 위 오른쪽
+- `fb-thumb.webp` — 아래 왼쪽
+- `tester-tap.webp` — 아래 가운데
+- `badge-rebuild.webp` — 아래 오른쪽
+
+`didi-basic.webp`를 참고 이미지로 첨부했다. 오른쪽 아래 배지 칸에만 적용하도록 `badge-1.webp`도 같은 생성 요청에 첨부했다.
+
+설계 도면(청사진) 세계의 깔끔한 2D 일러스트, 둥근 외곽선, 명암 한 단계. 색은 진파랑 #1E4E8C, 파랑 #2E6CB5, 바탕 #EEF3FA, 민트 #2BB5A0, 주황 #F28C28. 첨부한 디디 기준 그림의 둥근 진파랑 외곽선 두께, 색감, 왼쪽 위 광원과 한 단계 그림자를 일치시켜. 사람 얼굴 금지(손이나 발자국만). 상표 로고 금지. 그림에 글자, 숫자, 로고, 국기, 기관 또는 유명 캐릭터 없음. 캔버스 배경과 칸 사이 완전 투명, 칸 구분선 없음, 서로 닿지 않음, 외곽에 흰색 띠 없음. Output separate cutouts on an actual transparent alpha canvas. Subject occupies at most 82% of each cell. No glow, no drop shadow outside the silhouettes, no halo. Use the specified mint and orange for accents instead of pink, red or bright yellow. Color and shading should closely match the reference. 어린 학년이 64px로 작게 보아도 알아볼 수 있게 굵고 단순한 실루엣. 1장(가로 3칸 2줄, 3:2): 위 왼쪽 `fb-rabbit.webp` 옆모습으로 빨리 달리는 토끼와 짧은 움직임 선. 위 가운데 `fb-steps.webp` 걷는 아이의 발자국 두 개, 사람 없음. 위 오른쪽 `fb-turtle.webp` 옆모습으로 천천히 걷는 거북이, 민트 등껍질. 아래 왼쪽 `fb-thumb.webp` 엄지를 세운 손. 아래 가운데 `tester-tap.webp` 손가락 하나가 태블릿 화면을 누르고 누른 곳에 동그란 물결, 손과 태블릿만. 아래 오른쪽 `badge-rebuild.webp` 기존 badge-1과 똑같은 둥근 방패형 휘장 실루엣 안에 올라가는 계단, 작은 렌치, 끝에 빛나는 별(이 칸만 badge-1을 참고 이미지로 함께 첨부).
+
+### 2장 — 말 카드
+
+- `talk-1.webp` — 위 왼쪽
+- `talk-2.webp` — 위 가운데
+- `talk-3.webp` — 위 오른쪽
+- `talk-4.webp` — 가운데 왼쪽
+- `talk-5.webp` — 가운데
+- `talk-6.webp` — 가운데 오른쪽
+- `talk-7.webp` — 아래 왼쪽
+- `talk-8.webp` — 아래 가운데
+- `talk-9.webp` — 아래 오른쪽
+
+`didi-basic.webp`를 참고 이미지로 첨부했다.
+
+설계 도면(청사진) 세계의 깔끔한 2D 일러스트, 둥근 외곽선, 명암 한 단계. 색은 진파랑 #1E4E8C, 파랑 #2E6CB5, 바탕 #EEF3FA, 민트 #2BB5A0, 주황 #F28C28. 첨부한 디디 기준 그림의 둥근 진파랑 외곽선 두께, 색감, 왼쪽 위 광원과 한 단계 그림자를 일치시켜. 사람 얼굴 금지(손이나 발자국만). 상표 로고 금지. 그림에 글자, 숫자, 로고, 국기, 기관 또는 유명 캐릭터 없음. 캔버스 배경과 칸 사이 완전 투명, 칸 구분선 없음, 서로 닿지 않음, 외곽에 흰색 띠 없음. Output separate cutouts on an actual transparent alpha canvas. Subject occupies at most 82% of each cell. No glow, no drop shadow outside the silhouettes, no halo. Use the specified mint and orange for accents instead of pink, red or bright yellow. Color and shading should closely match the reference. 어린 학년이 64px로 작게 보아도 알아볼 수 있게 굵고 단순한 실루엣. 2장(가로 3칸 3줄, 1:1): 위 줄 왼쪽부터 `talk-1` 펼친 책 위 물음표 말풍선, `talk-2` 아주 작은 단추를 돋보기로 보는 모습, `talk-3` 앱 창(위쪽 파란 바가 있는 둥근 창)이 바람처럼 조각나 흩어지는 모습. 가운데 줄 `talk-4` 손가락 하나와 물음표 두 개, `talk-5` 가는 줄글을 선으로만 그린 종이를 돋보기로 보는 모습, `talk-6` 소리 물결이 나오는 스피커와 작은 별. 아래 줄 `talk-7` 겹친 색 동그라미 세 개(민트·주황·파랑)와 작은 물음표, `talk-8` 둥글게 돌아오는 화살표 안의 별, `talk-9` 동그라미 안의 커다란 체크 표시. 물음표는 글자가 아니라 모양으로 그린다.
