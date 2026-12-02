@@ -38,6 +38,10 @@ button{font:inherit}
 [hidden]{display:none!important}
 
 /* ===== 임시 그림(그림 파일이 없을 때) ===== */
+.ph{white-space:nowrap;line-height:1.1;text-align:center;overflow:hidden}
+.fcard .ph{width:auto;height:58%;aspect-ratio:1;font-size:var(--fs-strong)}
+.dist-table .ph,.chip-food .ph,.pic-btn .ph,.thumbs .ph,.rv-cell .ph,.now-card .ph{font-size:clamp(13px,.8vw,30px)}
+.rv-cell .ph{width:auto;aspect-ratio:1}
 .ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#cfe6b0,#9cc77f);border-radius:40%;color:var(--ink);font-size:var(--fs-small);font-weight:800;aspect-ratio:1}
 
 /* ===== 대문 ===== */
@@ -79,8 +83,8 @@ button{font:inherit}
 /* ===== 식판 ===== */
 #tray{align-items:stretch}
 .tray-main{flex:1 1 auto;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;min-height:0}
-.tray-box{position:relative;flex:1 1 auto;min-height:0;display:grid;place-items:center}
-.tray-plate{position:relative;height:100%;max-width:100%;aspect-ratio:3/2;background:url("../common/assets/tray.webp") center/100% 100% no-repeat;
+.tray-box{position:relative;flex:1 1 auto;min-height:0;display:grid;place-items:center;container-type:size}
+.tray-plate{position:relative;width:min(100cqw,150cqh);height:auto;aspect-ratio:3/2;background:url("../common/assets/tray.webp") center/100% 100% no-repeat;
   display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3.2% 2.6%;padding:6.2% 5.4%;box-sizing:border-box;filter:drop-shadow(0 14px 18px rgb(31 61 23/.22))}
 .tray-plate.many{background-size:100% 100%}
 .tray-plate .fcard{width:100%;height:100%;border-radius:calc(var(--r-m) * 1.2)}
@@ -97,7 +101,7 @@ details.panel>summary::after{content:"";margin-left:auto;width:.6em;height:.6em;
 details.panel[open]>summary::after{transform:rotate(-135deg)}
 .table-scroll{overflow:auto;min-height:0;max-height:calc(100dvh - 380px)}
 .nurimi-hint{display:flex;align-items:center;gap:var(--sp-2)}
-.nurimi-hint img{height:clamp(90px,9vw,340px);width:auto}
+.nurimi-hint img{height:clamp(72px,6vw,230px);width:auto}
 
 /* ===== 지도 공통 ===== */
 .mapbox{position:relative;flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;gap:4px;border-radius:var(--r-l);overflow:hidden;background:var(--sea);box-shadow:var(--shadow-card)}
@@ -135,8 +139,9 @@ details.panel[open]>summary::after{transform:rotate(-135deg)}
 .team-chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
 .tchip{display:inline-flex;align-items:center;justify-content:center;min-height:64px;min-width:64px;padding:0 .6em;border-radius:999px;border:4px solid transparent;background:var(--tc);color:#fff;font-weight:800;font-size:var(--fs-body);cursor:pointer;box-shadow:0 5px 0 rgb(0 0 0/.18)}
 .tchip.on{border-color:var(--ink);transform:translateY(-3px)}
-.pile{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-height:clamp(150px,17vh,560px);padding:var(--sp-2);border-radius:var(--r-l);background:rgb(255 255 255/.55);border:4px dashed #bcd6a3;align-items:center;justify-content:center}
+.pile{flex-shrink:0;display:flex;flex-wrap:nowrap;gap:var(--sp-2);min-height:clamp(150px,17vh,560px);padding:var(--sp-2);border-radius:var(--r-l);background:rgb(255 255 255/.55);border:4px dashed #bcd6a3;align-items:center;justify-content:center}
 .pile .fcard,.slot .fcard{width:clamp(110px,10.5vw,400px);height:clamp(130px,15vh,520px)}
+.pile .fcard{flex:0 1 auto;min-width:0}
 .pile .fcard small{display:none}
 .track{display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:var(--sp-2);flex:1 1 auto;min-height:0}
 .slot{position:relative;border-radius:var(--r-l);background:rgb(255 253 245/.9);border:4px dashed #9cc77f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(160px,22vh,700px);padding:6px}
@@ -241,7 +246,8 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
 .kp-err{color:#b3401c;font-weight:800;margin:0;min-height:1.4em;font-size:var(--fs-body)}
 .pic-grid{display:grid;grid-template-columns:repeat(4,clamp(110px,9vw,330px));gap:var(--sp-1)}
 .pic-grid button{background:#fff;border:0;border-radius:var(--r-m);box-shadow:0 4px 0 #d9e6c8;padding:6px;cursor:pointer;font-weight:800;font-size:var(--fs-body);color:var(--ink)}
-.pic-grid button img{width:100%;aspect-ratio:1;object-fit:contain}
+.pic-grid button img,.pic-grid button .ph,.check-grid .ph{width:100%;aspect-ratio:1;object-fit:contain}
+.home-foods .ph{height:100%;width:auto;margin:auto}
 .pic-grid button:disabled{opacity:.3;cursor:not-allowed}
 
 /* ===== 축하 ===== */
@@ -273,7 +279,7 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
   .home-plate{width:min(80%,calc(28vh * 1.5))}
   #tray,#map,#scale{flex-direction:column}
   .tray-side,.map-side,.scale-side{flex:0 0 auto;overflow:visible}
-  .tray-box{flex:0 0 auto;height:auto}
+  .tray-box{flex:0 0 auto;height:auto;container-type:inline-size}
   .tray-plate{height:auto;width:100%}
   .mapbox{flex:0 0 auto;aspect-ratio:1/1}
   #map .mapbox.world{aspect-ratio:1440/560}
@@ -376,7 +382,7 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
       <h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-T.webp" alt="T 단계"><span class="itda-chip">3·5차시</span> 오늘의 식판</h2>
       <div class="tray-box"><div class="tray-plate" id="plate"></div></div>
       <div class="row" style="justify-content:space-between">
-        <div class="nurimi-hint"><img src="../common/assets/nurimi-think.webp" alt=""><p class="hint">재료 카드를 누르면 그 재료가 온 길을 지도에서 보여 줘요.</p></div>
+        <div class="nurimi-hint"><img src="../common/assets/nurimi-think.webp" alt=""><div><p class="hint">재료 카드를 누르면 그 재료가 온 길을 지도에서 보여 줘요.</p><p class="small-note" id="trayNote" hidden>12월 급식 예시: 급식 안내문에는 '국내산'까지만 있어서, 국내 재료의 지역은 많이 나는 곳으로 어림했어요.</p></div></div>
         <div class="badges" data-badges></div>
       </div>
     </div>
@@ -494,6 +500,8 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
           <button class="itda-btn orange small" type="button" id="tLoad">자료 코드 넣기</button>
         </div>
         <button class="itda-btn itda-btn--light small" type="button" id="tDefault"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">기본 예시로 되돌리기</button>
+        <button class="itda-btn itda-btn--light small" type="button" id="tDec"><img class="itda-btn__icon" src="../../_shared/ui/icon-star.webp" alt="">12월 급식 예시로 바꾸기</button>
+        <p class="small-note">12월 급식 예시: 쌀·미역·배추·감자·감귤·사과·바나나·명태(러시아). 국내 재료의 지역은 많이 나는 곳으로 어림한 값이에요.</p>
         <p class="small-note" id="tSaveNote"></p>
       </div>
       <div class="panel t-sec">
@@ -524,7 +532,8 @@ const PICS = [null,
   ['쌀','food-rice'],['미역','food-seaweed'],['감자','food-potato'],['감귤','food-tangerine'],
   ['바나나','food-banana'],['포도','food-grape'],['사과','food-apple'],['배추','food-cabbage'],
   ['고등어','food-mackerel'],['소고기','food-beef'],['돼지고기','food-pork'],['닭고기','food-chicken'],
-  ['양파','food-onion'],['당근','food-carrot'],['두부','food-tofu'],['버섯','food-mushroom']];
+  ['양파','food-onion'],['당근','food-carrot'],['두부','food-tofu'],['버섯','food-mushroom'],
+  ['명태','food-pollock']];
 // 원산지 23곳: 번호 → [화면 이름, 위도, 경도, 구분]
 const ORIG = [null,
   ['부산 강서구',35.21,128.97,'국내'],['부산 기장군',35.24,129.22,'국내'],['경남 김해',35.23,128.89,'국내'],
@@ -534,7 +543,8 @@ const ORIG = [null,
   ['제주',33.50,126.53,'국내'],['국내(지역 모름)',null,null,'국내'],
   ['필리핀',14.60,121.00,'외국'],['칠레',-33.45,-70.67,'외국'],['미국(캘리포니아)',36.78,-119.42,'외국'],
   ['호주',-35.28,149.13,'외국'],['뉴질랜드',-41.29,174.78,'외국'],['노르웨이',59.91,10.75,'외국'],
-  ['중국(산둥)',36.65,117.12,'외국'],['베트남',21.03,105.85,'외국'],['태국',13.76,100.50,'외국']];
+  ['중국(산둥)',36.65,117.12,'외국'],['베트남',21.03,105.85,'외국'],['태국',13.76,100.50,'외국'],
+  ['러시아(극동)',43.12,131.89,'외국']];
 // 학교 위치 16곳(구청 근처 어림 좌표), 00 = 직접 입력
 const SCHOOLS = [['직접 입력',null,null],
   ['중구',35.106,129.032],['서구',35.098,129.024],['동구',35.13,129.04],['영도구',35.091,129.068],
@@ -542,6 +552,12 @@ const SCHOOLS = [['직접 입력',null,null],
   ['해운대구',35.163,129.164],['사하구',35.104,128.975],['금정구',35.243,129.092],['강서구',35.212,128.981],
   ['연제구',35.176,129.080],['수영구',35.146,129.113],['사상구',35.153,128.991],['기장군',35.245,129.222]];
 const DEFAULT = {school:3, lat:35.13, lon:129.04, items:[[1,1],[2,2],[3,11],[4,13],[5,15],[6,16]], groups:6, mode:'agree'};
+// 12월 급식 예시(학교 급식 안내문 재료). 안내문에는 '국내산'까지만 있어 국내 지역은 흔한 산지로 어림함.
+// 명태 = 안내문 '명태 및 가공품 러시아산'. 쌀 강서구, 미역 기장군, 배추 해남, 감자 평창, 감귤 제주, 사과 의성, 바나나 필리핀
+const DECEMBER = {school:3, lat:35.13, lon:129.04, items:[[1,1],[2,2],[8,7],[3,11],[4,13],[7,6],[5,15],[17,24]]};
+const sameItems = (a, b) => JSON.stringify(a.items)===JSON.stringify(b.items) && a.school===b.school;
+// 아직 코덱스가 올리지 않은 그림(주문서 '추가 주문'). 올라오면 이 목록에서 지운다 → 임시 그림 대신 진짜 그림
+const MISSING = new Set(['food-pollock']);
 const TEAM_NAMES = ['','1모둠','2모둠','3모둠','4모둠','5모둠','6모둠'];
 const KEY = 'itda-mid3-food-distance-map-v1';
 
@@ -567,6 +583,7 @@ function h(tag, attrs={}, ...kids){
 function s(tag, attrs={}){ const e = document.createElementNS(SVGNS, tag); for (const [k,v] of Object.entries(attrs)) if (v!=null) e.setAttribute(k, v); return e; }
 // 그림: 파일이 없으면 임시 그림(둥근 실루엣 + 그림 이름)
 function pic(file, name, cls){
+  if (MISSING.has(file)) return h('div', {class:'ph ' + (cls||''), role:'img', 'aria-label':name||''}, name||'');
   const im = h('img', {src: A + file + '.webp', alt: name||'', class: cls, draggable:'false'});
   im.addEventListener('error', () => { const ph = h('div', {class:'ph ' + (cls||''), role:'img', 'aria-label':name||''}, name||''); im.replaceWith(ph); }, {once:true});
   return im;
@@ -757,13 +774,19 @@ function schoolPin(L){
     <path d="M14 -6 L24 -3 L14 0 Z" fill="#E8566A"/></g>`;
   L.pins.append(g);
 }
+// 지도 위 재료 그림(그림이 아직 없으면 둥근 임시 그림 + 이름)
+function svgFood(file, name){
+  if (!MISSING.has(file)) return s('image', {href: A + file + '.webp', x:-26, y:-62, width:52, height:52});
+  const g = s('g'); g.append(s('circle', {cx:0, cy:-36, r:24, fill:'#cfe6b0', stroke:'#4F8A3C', 'stroke-width':2}));
+  const t = s('text', {x:0, y:-31, 'text-anchor':'middle', 'font-size':15, 'font-weight':800, fill:'#1F3D17'}); t.textContent = name; g.append(t);
+  return g;
+}
 function originPin(L, it, color){
   const [x,y] = L.proj(it.lat, it.lon);
   const k = L.kind==='k' ? 1 : .8;
   const g = s('g', {transform:`translate(${x} ${y}) scale(${k})`});
   g.innerHTML = `<circle r="8" fill="${color}" stroke="#fff" stroke-width="3"/>`;
-  const im = s('image', {href: A + it.file + '.webp', x:-26, y:-62, width:52, height:52});
-  g.append(im);
+  g.append(svgFood(it.file, it.name));
   L.pins.append(g);
 }
 // 길 모양: 한반도는 곧은 길, 세계는 대권(지구 위 가장 짧은 길)을 따라 굽은 길
@@ -820,7 +843,7 @@ function drawRoute(L, it, color, opt={}){
 function startRides(L, path, it){
   const len = path.getTotalLength();
   const rides = it.sea ? [['ride-plane', 2600, 0, -1], ['ride-ship', 6200, .35, 1]] : [['ride-truck', 3800, 0, 1]];
-  const W = L.kind==='k' ? 58 : 84;
+  const W = L.kind==='k' ? 58 : (len<160 ? 46 : 84);   // 세계 지도의 짧은 길은 탈것을 작게(점이 가려지지 않게)
   for (const [file, period, off, lift] of rides){
     const im = s('image', {href: A + file + '.webp', width:W, height:W*2/3, x:-W/2, y:-W*2/3 + (lift<0 ? -10 : 8)});
     const g = s('g'); g.append(im); L.movers.append(g);
@@ -852,7 +875,7 @@ const kindFor = list => list.some(it => it.known && it.km>600) ? 'w' : 'k';
 // 세계 지도에서 원산지 나라를 조금 진하게
 function markCountry(L, it){
   if (L.kind!=='w') return;
-  const iso = {15:'PHL',16:'CHL',17:'USA',18:'AUS',19:'NZL',20:'NOR',21:'CHN',22:'VNM',23:'THA'}[it.o];
+  const iso = {15:'PHL',16:'CHL',17:'USA',18:'AUS',19:'NZL',20:'NOR',21:'CHN',22:'VNM',23:'THA',24:'RUS'}[it.o];
   L.svg.querySelectorAll(`[data-iso="${iso}"]`).forEach(p => p.setAttribute('fill', '#FCE3BF'));
 }
 
@@ -1061,6 +1084,7 @@ function renderTray(){
   plate.style.setProperty('--cols', list.length>6 ? 4 : 3);
   plate.replaceChildren(...list.map(it => h('button', {type:'button', class:'fcard', onclick(){ SND.click(); openMap(it.i); }},
     foodPic(it.p), h('b', {}, it.name), h('small', {}, it.origin))));
+  $('trayNote').hidden = !sameItems(S, DECEMBER);
   renderTable();
 }
 function sortedList(){
@@ -1277,7 +1301,7 @@ function renderScale(){
   if (C.it){
     const [x,y] = L.proj(C.it.lat, C.it.lon);
     const g = s('g', {transform:`translate(${x} ${y})`}); g.innerHTML = '<circle r="8" fill="#4F8A3C" stroke="#fff" stroke-width="3"/>';
-    g.append(s('image', {href:A + C.it.file + '.webp', x:-26, y:-62, width:52, height:52}));
+    g.append(svgFood(C.it.file, C.it.name));
     L.pins.append(g);
     drawStrip();
   }
@@ -1387,6 +1411,7 @@ $('tAdd').onclick = () => {
   S.items.push([p, 1]); saveS(); renderTeacher();
 };
 $('tDefault').onclick = () => { S = structuredClone(DEFAULT); saveS(); renderTeacher(); toast('기본 예시로 되돌렸어요'); };
+$('tDec').onclick = () => { S = Object.assign(structuredClone(DECEMBER), {groups:S.groups, mode:S.mode}); saveS(); renderTeacher(); toast('12월 급식 예시로 바꿨어요'); };
 function pickPic(k){
   const used = new Set(S.items.map(x => x[0]));
   modal(box => {
