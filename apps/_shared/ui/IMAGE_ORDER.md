@@ -18,4 +18,8 @@
 | icon-trophy.webp | 우승: 작은 점토 트로피 | 256×256 | 투명 | 완료 |
 | icon-team-red.webp | 팀 표시: 분홍 깃발 | 256×256 | 투명 | 완료 |
 | icon-team-blue.webp | 팀 표시: 청록 깃발 | 256×256 | 투명 | 완료 |
-| icon-team-yellow.webp |
+| icon-team-yellow.webp | 팀 표시: 노랑 깃발 | 256×256 | 투명 | 완료 |
+| icon-team-purple.webp | 팀 표시: 보라 #7D6BD9 깃발 | 256×256 | 투명 | 완료 |
+| icon-timer.webp | 모래시계 | 256×256 | 투명 | 완료 |
+| icon-hand.webp | 손 들기(손바닥만, 사람 얼굴 없음) | 256×256 | 투명 | 완료 |
+| confetti-set.webp | 점토 색종이 조각 12개를 간격 두고 한 장에(잘라 쓸 수 있게) | 1024×512 | 투명 | 완료 |

@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>다를 뿐이야! 줄다리기</title>
+<link rel="stylesheet" href="../../_shared/itda-base.css">
 <style>
 :root {
   --cream:#fdf8ee; --ink:#2f2a26; --red:#d9534f; --blue:#2e5eaa;
   --green:#6baa75; --orange:#e8a23a; --sky:#8fd0ee; --lemon:#ffd45c; --pink:#f7a8b8;
-  --u:min(1vw,1.76vh); font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  --u:min(1vw,1.76vh); font-family:var(--font-body);
   color:var(--ink); background:var(--cream);
 }
 * {box-sizing:border-box}
 body {margin:0; overflow-x:hidden}
+h1,h2,header strong {font-family:var(--font-play);font-weight:400}
 body:has(main:not([hidden])) {overflow:hidden}
 button,input {font:inherit}
 button {cursor:pointer;color:inherit}
@@ -176,11 +178,10 @@ dialog .actions {justify-content:start}
 </style>
 </head>
 <body>
-<header>
-  <span>세계 친구에게 띄우는 움직이는 그림 편지</span><strong>다를 뿐이야! 줄다리기</strong><span class="brand">잇:다 AI 러닝랩</span>
-  <nav aria-label="공통 메뉴">
-    <button id="fullscreen">전체 화면</button><button id="home">처음으로</button><button id="mute" aria-pressed="false">소리 끄기</button><button id="settings">설정</button>
-  </nav>
+<header class="itda-band itda-band--lo">
+  <div class="itda-band__title"><img class="itda-band__sign" src="assets/title-project.webp" alt="세계 친구 그림 편지"><img class="itda-band__app" src="assets/title-app.webp" alt="다를 뿐이야! 줄다리기"></div>
+  <nav class="itda-band__tools" aria-label="공통 메뉴"><button id="fullscreen">전체 화면</button><button id="home">처음으로</button><button id="mute" aria-pressed="false">소리 끄기</button><button id="settings">설정</button></nav>
+  <img class="itda-band__lockup" src="../../_shared/brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
 </header>
 <main>
   <div id="canvas">
