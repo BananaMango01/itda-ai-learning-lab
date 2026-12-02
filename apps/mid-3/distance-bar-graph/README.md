@@ -78,6 +78,6 @@ FG03-WzAsW1siMTLsm5QgN-ydvCjsm5QpIiwi7IOd7J28IOy2le2VmOydmCDrgqAiLDAsW1si7Z2R66-
 ## 파일
 - `index.html` — 앱 전체(지도 모양 경로 포함)
 - `assets/title-project.webp`, `assets/title-app.webp` — 간판(`apps/_shared/tools/make-title.html`)
-- 그림: `../common/assets/`. 새 재료 그림 18~36번(그림 주문 ⑩)이 올라오기 전에는 글자 자리표시가 보여요. 그림이 올라오면 index.html의 `MISSING` 목록에서 그 파일 이름을 지워요.
+- 그림: `../common/assets/`. 새 재료 그림 18~36번(그림 주문 ⑩)도 연결했어요. 그림을 못 불러오면 글자 자리표시가 보여요(앱은 그대로 돌아감).
 - `tools/make-map-paths.py` — 지도 경로 다시 만들기
 - 그림 점검 화면: 주소 끝에 `?check=1`(재료 36개 자리)
