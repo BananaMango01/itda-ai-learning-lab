@@ -293,6 +293,8 @@ const coverArt = `<div class="cover-art" aria-hidden="true">
 </div>`;
 
 const narration = window.speechSynthesis;
+// Load the device voice list before the first classroom tap.
+narration?.getVoices();
 const speechStatus = document.querySelector('#speech-status');
 let currentReading;
 let speechNotice;
