@@ -4,10 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>또박또박 목소리 실험실</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../_shared/itda-base.css">
 <style>
 :root{--ink:#1B6E7D;--deep:#154854;--paper:#FFF9EF;--sea:#2FA4A9;--sky:#8FD3D6;--coral:#F28C6B;--gold:#ffc658;--line:#b8dad4}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;background:var(--paper);color:var(--deep);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;user-select:none;overflow-wrap:anywhere}
+body{margin:0;min-height:100dvh;background:var(--paper);color:var(--deep);font-family:var(--font-body);user-select:none;overflow-wrap:anywhere}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 20%,#fffdf7 12%,transparent 65%),repeating-linear-gradient(113deg,#966a2710 0 1px,transparent 1px 5px),linear-gradient(164deg,#fff9ef 54%,#fff 54.4% 55.5%,#8fd3d6 56% 75%,#2fa4a9 75.5%);opacity:.65}
 button,input,textarea,select{font:inherit}
 button{min-width:56px;min-height:56px;padding:.5em .9em;border:2px solid #89bab4;border-radius:1em;background:#fffdf6;color:var(--deep);font-weight:800;box-shadow:0 4px 0 #8cbab1;cursor:pointer;touch-action:manipulation}
@@ -22,6 +23,7 @@ header button{font-size:.87em;padding:.36em .65em}
 header button:last-child{padding:0}
 main{width:min(94%,2900px);margin:clamp(12px,2vw,60px) auto;font-size:clamp(18px,1.28vw,43px)}
 h1,h2,p{margin:0}
+h1,h2{font-family:var(--font-play);font-weight:400}
 h1{font-size:clamp(36px,4.45vw,150px);line-height:1.1;letter-spacing:-.045em;color:var(--ink)}
 h2{font-size:clamp(25px,2.2vw,68px);line-height:1.18;color:var(--ink)}
 .sheet{background:#fffaf0f5;border:2px solid #d7d6b9;border-radius:clamp(20px,3vw,72px);padding:clamp(16px,2.35vw,76px);box-shadow:0 8px 0 #d5c298,0 18px 32px #22636b25}
@@ -95,11 +97,10 @@ dialog .sentence{font-size:1.25em}
 @media(max-width:580px){.voices,.choices{grid-template-columns:1fr}.cover .art{order:-1}header{gap:.4em}.sentence{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<header>
-  <span>우리 반 목소리로 다시 쓰는 바다 그림책</span>
-  <span class="brand">잇:다 AI 러닝랩</span>
-  <button id="fullscreen">전체 화면</button><button id="home">처음으로</button><button id="mute" aria-pressed="false">소리 끄기</button>
-  <button id="settings" aria-label="선생님 설정, 2초 길게 누르기" title="선생님 설정 · 2초 길게 누르기">⚙</button>
+<header class="itda-band itda-band--lo">
+  <div class="itda-band__title"><img class="itda-band__sign" src="assets/title-project.webp" alt="바다 그림책"><img class="itda-band__app" src="assets/title-app.webp" alt="또박또박 목소리 실험실"></div>
+  <div class="itda-band__tools"><button id="fullscreen">전체 화면</button><button id="home">처음으로</button><button id="mute" aria-pressed="false">소리 끄기</button><button id="settings" aria-label="선생님 설정, 2초 길게 누르기" title="선생님 설정 · 2초 길게 누르기">⚙</button></div>
+  <img class="itda-band__lockup" src="../../_shared/brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
 </header>
 <main id="app"></main>
 <dialog id="teacher" class="sheet"><form id="editor" class="stack"></form></dialog>

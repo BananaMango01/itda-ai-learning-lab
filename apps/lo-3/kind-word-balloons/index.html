@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>고운 말 풍선 잡기</title>
+<link rel="stylesheet" href="../../_shared/itda-base.css">
 <style>
-@font-face{font-family:Jua;src:url("./assets/fonts/Jua-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--paper:#FDF8EE;--red:#D9534F;--blue:#2E5EAA;--green:#6BAA75;--orange:#E8A23A;--sky:#8FD0EE;--yellow:#FFD45C;--pink:#F7A8B8;--ink:#2F2A26}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;color:var(--ink);font-family:Jua,system-ui,sans-serif;font-synthesis:none;word-break:keep-all;background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--font-body);font-weight:600;font-synthesis:none;word-break:keep-all;background:var(--paper)}
 button,input,select{font:inherit;color:inherit}
+h1,h2,h3,header,button,strong{font-family:var(--font-play);font-weight:400}
 button{cursor:pointer;min-height:56px;border:2px solid var(--ink);border-radius:24px;padding:8px 18px;background:var(--yellow);box-shadow:0 5px var(--ink);font-weight:900}
 button:active:not(.balloon){transform:translateY(3px);box-shadow:0 2px var(--ink)}
 :focus-visible{outline:4px solid #163e7d;outline-offset:3px}
@@ -110,14 +111,10 @@ input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:v
 </head>
 <body>
 <div class="layout">
-<header class="top">
-  <span>세계 친구에게 띄우는 움직이는 그림 편지</span>
-  <strong>고운 말 풍선 잡기</strong>
-  <span>잇:다 AI 러닝랩</span>
-  <nav aria-label="공통 조작">
-    <button data-action="fullscreen">전체 화면</button><button data-action="home">처음으로</button>
-    <button data-action="sound" aria-pressed="false">소리 끄기</button><button data-action="settings">설정</button>
-  </nav>
+<header class="itda-band itda-band--lo top">
+  <div class="itda-band__title"><img class="itda-band__sign" src="assets/title-project.webp" alt="세계 친구 그림 편지"><img class="itda-band__app" src="assets/title-app.webp" alt="고운 말 풍선 잡기"></div>
+  <nav class="itda-band__tools" aria-label="공통 조작"><button data-action="fullscreen">전체 화면</button><button data-action="home">처음으로</button><button data-action="sound" aria-pressed="false">소리 끄기</button><button data-action="settings">설정</button></nav>
+  <img class="itda-band__lockup" src="../../_shared/brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
 </header>
 <p class="rotate">가로로 돌려 주세요</p>
 <main>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>견본 화면 | 잇:다 AI 러닝랩 공용 부품</title>
+<link rel="icon" href="brand/itda-mark.webp">
+<link rel="stylesheet" href="itda-base.css">
+<style>
+/* 이 견본 화면만의 배치 — 앱은 색 변수만 덮어쓴다 */
+:root{--btn-bg:#E8566A;--btn-edge:#b33b4e}
+body{margin:0;background:var(--itda-mist)}
+main{max-width:1800px;margin:0 auto;padding:var(--sp-4) clamp(16px,3vw,64px) var(--sp-8);display:grid;gap:var(--sp-6)}
+section{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
+.label{font-size:var(--fs-small);color:#4B566A;font-weight:600;margin:0}
+.teal{--btn-bg:#2BB3A6;--btn-edge:#1b7d74}
+.gold{--btn-bg:#F2B33D;--btn-edge:#b9831a;--btn-ink:#1C2433;text-shadow:none}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:var(--sp-2)}
+.icons figure{margin:0;display:grid;justify-items:center;gap:4px;font-size:var(--fs-small)}
+.icons img{width:72px;height:72px}
+.float{box-shadow:var(--shadow-float)}
+.play-demo{font-family:var(--font-play);font-size:var(--fs-strong)}
+.soft-demo{font-family:var(--font-soft)}
+.old-demo{font-family:var(--font-old);font-weight:700;font-size:var(--fs-strong)}
+</style>
+</head>
+<body class="itda-app">
+<header class="itda-band itda-band--lo">
+  <div class="itda-band__title">
+    <img class="itda-band__sign" src="../lo-1/wave-left-behind/assets/title-project.webp" alt="바다 그림책">
+    <img class="itda-band__app" src="../lo-1/wave-left-behind/assets/title-app.webp" alt="파도가 두고 간 것">
+  </div>
+  <div class="itda-band__tools">
+    <button class="itda-btn itda-btn--light" type="button"><img class="itda-btn__icon" src="ui/icon-fullscreen.webp" alt="">전체 화면</button>
+    <button class="itda-btn itda-btn--light" type="button"><img class="itda-btn__icon" src="ui/icon-home.webp" alt="">처음으로</button>
+    <button class="itda-btn itda-btn--light" type="button" aria-label="소리 끄기"><img class="itda-btn__icon" src="ui/icon-sound-on.webp" alt=""></button>
+  </div>
+  <img class="itda-band__lockup" src="brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
+</header>
+
+<main>
+  <section>
+    <p class="label">앱 제목 간판(그림) · 화면 제목 64 · 차시 소제목 48 · 강조 40 · 본문 32 · 작은 글 24</p>
+    <img class="itda-sign" src="../lo-1/wave-left-behind/assets/title-app.webp" alt="파도가 두고 간 것">
+    <h1>모래사장에서 무엇을 찾았나요?</h1>
+    <h2 class="itda-step-title"><img class="itda-badge" src="brand/itda-I.webp" alt="I 단계"><span class="itda-chip">2차시</span> 바다에서 온 물건 살펴보기</h2>
+    <h3>사람이 버린 것일까, 바다의 선물일까?</h3>
+    <p>물건 카드를 누르면 토토가 힌트를 알려 줘요. 모둠끼리 의논해서 알맞은 바구니에 옮겨 보세요. 점수 표의 숫자 0123456789는 폭이 같아서 흔들리지 않아요.</p>
+    <p><small>작은 글: 선생님 설정은 오른쪽 위 톱니를 2초 길게 누르면 열려요.</small></p>
+  </section>
+
+  <section>
+    <p class="label">단계 표시 .itda-steps — 지난 단계는 도장, 지금 단계는 크게</p>
+    <ol class="itda-steps">
+      <li class="is-done"><img class="itda-badge" src="brand/itda-I.webp" alt=""><span>살펴보기</span></li>
+      <li class="is-done"><img class="itda-badge" src="brand/itda-T.webp" alt=""><span>따라가기</span></li>
+      <li class="is-now" aria-current="step"><img class="itda-badge" src="brand/itda-D.webp" alt=""><span>만들기</span></li>
+      <li><img class="itda-badge" src="brand/itda-A.webp" alt=""><span>나누기</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="label">단추 .itda-btn — 눌러 보세요(4px 내려갔다가 통 튀어 오름)</p>
+    <div class="row">
+      <button class="itda-btn" type="button"><img class="itda-btn__icon" src="ui/icon-next.webp" alt="">다음</button>
+      <button class="itda-btn teal" type="button"><img class="itda-btn__icon" src="ui/icon-check.webp" alt="">확인</button>
+      <button class="itda-btn gold" type="button"><img class="itda-btn__icon" src="ui/icon-restart.webp" alt="">다시 하기</button>
+      <button class="itda-btn itda-btn--light" type="button"><img class="itda-btn__icon" src="ui/icon-help.webp" alt="">도움말</button>
+      <button class="itda-btn" type="button" disabled><img class="itda-btn__icon" src="ui/icon-prev.webp" alt="">이전(끔)</button>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">띠 색 4가지</p>
+    <div class="itda-band itda-band--mid" style="border-radius:var(--r-m)"><div class="itda-band__title"><span class="itda-band__app">중학년 띠</span></div><img class="itda-band__lockup" src="brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩"></div>
+    <div class="itda-band itda-band--hi" style="border-radius:var(--r-m)"><div class="itda-band__title"><span class="itda-band__app" style="color:var(--itda-night)">고학년 띠</span></div><img class="itda-band__lockup" src="brand/itda-lockup-light.webp" alt="잇:다 AI 러닝랩"></div>
+    <div class="itda-band itda-band--night" style="border-radius:var(--r-m)"><div class="itda-band__title"><span class="itda-band__app">밤색 남색 띠</span></div><img class="itda-band__lockup" src="brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩"></div>
+  </section>
+
+  <section class="float">
+    <p class="label">글꼴 — 한 화면에 2종까지 골라 쓰기</p>
+    <p class="play-demo">Jua 놀이 글자: 고운 말 풍선을 잡아라!</p>
+    <p class="soft-demo">Gowun Dodum 부드러운 본문: 토토는 바다에서 온 물건을 하나씩 살펴보았어요.</p>
+    <p class="old-demo">Gowun Batang 옛 기록: 안용복은 바다를 건너 독도를 지켰다.</p>
+  </section>
+
+  <section>
+    <p class="label">아이콘 apps/_shared/ui/</p>
+    <div class="icons" id="icons"></div>
+  </section>
+</main>
+<script>
+const names=['home','sound-on','sound-off','fullscreen','settings','next','prev','restart','help','check','star','trophy','team-red','team-blue','team-yellow','team-purple','timer','hand'];
+document.getElementById('icons').innerHTML=names.map(n=>`<figure><img src="ui/icon-${n}.webp" alt=""><figcaption>${n}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

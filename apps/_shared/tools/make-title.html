@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<!--
+  잇:다 제목 간판 만들기 — 글자를 넣으면 '점토 글자 느낌' 간판을 투명 배경 webp 그림으로 저장합니다.
+  선생님·작업자가 쓰는 도구입니다(학생 앱 아님). 쓰는 법은 같은 폴더 README.md.
+  ※ 지마켓 산스는 저장소에 넣지 않으므로, 이 도구에서만 사이트와 같은 웹 글꼴 주소로 불러옵니다.
+    인터넷이 막혀 지마켓 산스가 안 불러지면 화면에 알림이 뜹니다(다른 글꼴은 저장소 안 파일).
+  자동으로 만들 때: window.makeTitle({text, font, fill, outline, outlineColor, depth, depthColor, blur, height}) → Promise<dataURL(webp)>
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제목 간판 만들기 | 잇:다 AI 러닝랩</title>
+<link rel="stylesheet" href="../itda-base.css">
+<style>
+@font-face{font-family:"GmarketSans";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff) format("woff")}
+@font-face{font-family:"GmarketSans";font-weight:700 900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff) format("woff")}
+:root{--band-bg:#13213A;--btn-bg:#2BB3A6;--btn-edge:#1c7f76}
+body{margin:0;background:#EDF1F5;color:#1C2433;font-size:18px;line-height:1.5}
+main{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:24px;padding:24px;max-width:1600px;margin:auto}
+form{display:grid;gap:14px;background:#fff;padding:20px;border-radius:20px;box-shadow:var(--shadow-card);align-content:start}
+label{display:grid;gap:4px;font-weight:600}
+input[type=text],select,input[type=number]{font:inherit;padding:10px 12px;border:2px solid #c7d0dc;border-radius:12px;min-height:48px;background:#fff}
+input[type=color]{width:100%;height:48px;border:2px solid #c7d0dc;border-radius:12px;padding:2px;background:#fff}
+input[type=range]{width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:44px;color:#fff;cursor:pointer}
+.stage{display:grid;gap:16px;align-content:start}
+.preview{min-height:260px;display:grid;place-items:center;padding:24px;border-radius:20px;background:repeating-conic-gradient(#d9dee6 0 25%,#fff 0 50%) 0 0/24px 24px;box-shadow:var(--shadow-card)}
+.preview.dark{background:#13213A}
+.preview img{max-width:100%;height:auto}
+.meta{font-variant-numeric:tabular-nums;color:#4B566A}
+.warn{background:#fff3d6;border-left:6px solid #F2B33D;padding:10px 14px;border-radius:12px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+<body>
+<header class="itda-band itda-band--night">
+  <div class="itda-band__title"><span class="itda-band__app">제목 간판 만들기</span></div>
+  <img class="itda-band__lockup" src="../brand/itda-lockup-dark.webp" alt="잇:다 AI 러닝랩">
+</header>
+<main>
+  <form id="f" onsubmit="return false">
+    <label>간판 글자 <input type="text" id="text" value="파도가 두고 간 것" maxlength="30"></label>
+    <label>글꼴
+      <select id="font">
+        <option value='800|"GmarketSans"'>지마켓 산스 Bold (사이트 제목)</option>
+        <option value='800|"Paperlogy"' selected>Paperlogy ExtraBold (화면 제목)</option>
+        <option value='600|"Paperlogy"'>Paperlogy SemiBold</option>
+        <option value='400|"Jua"'>Jua (저학년 놀이)</option>
+        <option value='700|"Gowun Batang"'>Gowun Batang Bold (옛 기록)</option>
+      </select>
+    </label>
+    <div>
+      <b>줄 색 빨리 고르기</b>
+      <div class="chips" id="chips">
+        <button type="button" data-c="#E8566A" style="background:#E8566A">저학년</button>
+        <button type="button" data-c="#2BB3A6" style="background:#2BB3A6">중학년</button>
+        <button type="button" data-c="#F2B33D" style="background:#d99a14">고학년</button>
+        <button type="button" data-c="#13213A" style="background:#13213A">밤색 남색</button>
+        <button type="button" data-c="#1C2433" style="background:#1C2433">글자색</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>글자 색 <input type="color" id="fill" value="#E8566A"></label>
+      <label>테두리 색 <input type="color" id="outlineColor" value="#ffffff"></label>
+    </div>
+    <label>테두리 굵기 <span class="meta" id="outlineV"></span><input type="range" id="outline" min="0" max="24" value="10"></label>
+    <label>입체 두께(아래 그림자) <span class="meta" id="depthV"></span><input type="range" id="depth" min="0" max="24" value="8"></label>
+    <label>입체 색 (비우면 글자 색을 어둡게) <input type="text" id="depthColor" placeholder="#a83445"></label>
+    <label>그림자 흐림 <span class="meta" id="blurV"></span><input type="range" id="blur" min="0" max="30" value="10"></label>
+    <div class="row">
+      <label>그림 높이(px) <input type="number" id="height" value="160" min="40" max="480" step="8"></label>
+      <label>파일 이름 <input type="text" id="name" value="title-app.webp"></label>
+    </div>
+    <button class="itda-btn" type="button" id="save">webp로 저장</button>
+  </form>
+  <section class="stage">
+    <p class="warn" id="warn" hidden>지마켓 산스를 불러오지 못했어요(인터넷 확인). 다른 글꼴은 그대로 쓸 수 있어요.</p>
+    <div class="preview" id="pv1"><img id="img1" alt="간판 미리보기"></div>
+    <div class="preview dark" id="pv2"><img id="img2" alt="어두운 바탕 미리보기"></div>
+    <p class="meta" id="info"></p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const BIG = 220; // 크게 그린 뒤 줄여서 선명하게
+
+function shade(hex, k){ // k<0 어둡게, k>0 밝게
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const f = v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k);
+  return '#' + [f(r), f(g), f(b)].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+}
+
+async function makeTitle(o){
+  const [weight, family] = o.font.split('|');
+  const fontCss = `${weight} ${BIG}px ${family}, "Pretendard", sans-serif`;
+  try { await document.fonts.load(fontCss, o.text); } catch(e) {}
+  const s = BIG / 100; // 굵기 값은 글자 크기 100 기준
+  const outline = o.outline * s, depth = o.depth * s, blur = o.blur * s;
+  const depthColor = /^#[0-9a-f]{6}$/i.test(o.depthColor || '') ? o.depthColor : shade(o.fill, -0.35);
+  const m = document.createElement('canvas').getContext('2d'); m.font = fontCss;
+  const tm = m.measureText(o.text);
+  const pad = outline + depth + blur * 2 + 20;
+  const W = Math.ceil(tm.actualBoundingBoxLeft + tm.actualBoundingBoxRight + pad * 2);
+  const H = Math.ceil(tm.actualBoundingBoxAscent + tm.actualBoundingBoxDescent + pad * 2);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = pad + tm.actualBoundingBoxLeft, y = pad + tm.actualBoundingBoxAscent - depth / 2;
+  const g = c.getContext('2d'); g.font = fontCss; g.lineJoin = 'round'; g.miterLimit = 2; g.textBaseline = 'alphabetic';
+  const both = (dx, dy, color) => { g.fillStyle = g.strokeStyle = color; if (outline) { g.lineWidth = outline * 2; g.strokeText(o.text, x + dx, y + dy); } g.fillText(o.text, x + dx, y + dy); };
+  // 1) 흐린 바닥 그림자
+  if (blur) { g.save(); g.shadowColor = 'rgba(19,33,58,.35)'; g.shadowBlur = blur; g.shadowOffsetY = depth + blur * .4; both(0, 0, 'rgba(19,33,58,.01)'); g.restore(); }
+  // 2) 입체 두께: 아래로 여러 겹
+  for (let d = Math.round(depth); d >= 1; d--) both(0, d, d === Math.round(depth) ? shade(depthColor, -0.15) : depthColor);
+  // 3) 테두리
+  if (outline) { g.strokeStyle = o.outlineColor; g.lineWidth = outline * 2; g.strokeText(o.text, x, y); }
+  // 4) 글자 면: 위는 밝게, 아래는 조금 어둡게 (점토 느낌)
+  const top = y - tm.actualBoundingBoxAscent, bot = y + tm.actualBoundingBoxDescent;
+  const gr = g.createLinearGradient(0, top, 0, bot);
+  gr.addColorStop(0, shade(o.fill, 0.28)); gr.addColorStop(.45, o.fill); gr.addColorStop(1, shade(o.fill, -0.12));
+  g.fillStyle = gr; g.fillText(o.text, x, y);
+  // 5) 윗부분 빛
+  g.save(); g.globalCompositeOperation = 'source-atop';
+  const hl = g.createLinearGradient(0, top, 0, top + (bot - top) * .45);
+  hl.addColorStop(0, 'rgba(255,255,255,.38)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = hl; g.fillText(o.text, x, y - 0); g.restore();
+  // 빈 곳 잘라내기
+  const d = g.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) if (d[(yy * W + xx) * 4 + 3] > 8) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+  if (x1 < x0) return '';
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1, outH = Math.round(o.height), outW = Math.round(cw * outH / ch);
+  const out = document.createElement('canvas'); out.width = outW; out.height = outH;
+  const og = out.getContext('2d'); og.imageSmoothingQuality = 'high';
+  og.drawImage(c, x0, y0, cw, ch, 0, 0, outW, outH);
+  return out.toDataURL('image/webp', 0.92);
+}
+window.makeTitle = makeTitle;
+
+function opts(){
+  return { text: $('text').value.trim() || '제목', font: $('font').value, fill: $('fill').value,
+    outline: +$('outline').value, outlineColor: $('outlineColor').value, depth: +$('depth').value,
+    depthColor: $('depthColor').value.trim(), blur: +$('blur').value, height: +$('height').value || 160 };
+}
+let last = '';
+async function draw(){
+  const o = opts();
+  $('outlineV').textContent = o.outline; $('depthV').textContent = o.depth; $('blurV').textContent = o.blur;
+  last = await makeTitle(o);
+  $('img1').src = $('img2').src = last;
+  const kb = Math.round((last.length - 23) * 3 / 4 / 1024);
+  const im = new Image(); im.onload = () => { $('info').textContent = `그림 크기 ${im.width} × ${im.height}px · 약 ${kb}KB · 투명 배경 webp`; }; im.src = last;
+  $('warn').hidden = !o.font.includes('Gmarket') || document.fonts.check('800 40px GmarketSans', o.text);
+}
+$('f').addEventListener('input', draw);
+$('chips').addEventListener('click', e => { const c = e.target.dataset.c; if (c) { $('fill').value = c; draw(); } });
+$('save').addEventListener('click', () => {
+  const a = document.createElement('a'); let n = $('name').value.trim() || 'title.webp';
+  if (!/\.webp$/.test(n)) n += '.webp'; a.href = last; a.download = n; a.click();
+});
+document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
