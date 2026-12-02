@@ -191,6 +191,33 @@ input[type="checkbox"]{min-height:0;width:1.25em;height:1.25em;vertical-align:mi
   .postcard h2{font-size:28pt}.postcard li{font-size:15pt;overflow-wrap:anywhere}
   .top,.no-print,dialog{display:none!important}
 }
+
+/* 함께 나누기: 큰 바구니 두 개 + 모래 위에 크게 흩어진 물건 */
+.solo-beach{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(10px,1.6vw,48px);row-gap:clamp(8px,1vw,28px);align-items:stretch}
+.solo-beach .bins{display:contents}
+.solo-beach .wave-controls{grid-column:1/-1;grid-row:1;align-self:start;padding-top:clamp(4px,1vh,24px)}
+.solo-beach #wave{font-size:1.25em;padding:.45em 1.2em;box-shadow:0 6px 0 #0f4e55,0 12px 20px #0b3d4a40}
+.solo-beach .bin{grid-row:2;align-self:end;flex-direction:column;gap:.2em;padding:clamp(10px,1.2vw,34px) clamp(8px,1vw,26px) clamp(12px,1.4vw,40px);border-width:4px;border-style:dashed;border-radius:clamp(22px,2.4vw,60px);background:#e8fbf5e6;box-shadow:0 8px 0 #2f8f8f55,0 18px 30px #1d4f5040;font-size:1.12em;min-height:min(100%,clamp(220px,30vh,720px))}
+.solo-beach .bin[data-kind="gift"]{grid-column:1}
+.solo-beach .bin[data-kind="trash"]{grid-column:3;background:#fff0e6e6;box-shadow:0 8px 0 #c9805f66,0 18px 30px #6b3b2a40}
+.solo-beach .bin .art{width:clamp(120px,14vw,420px);height:clamp(110px,13vw,390px)}
+.solo-beach .bin small{font-size:1.25em;font-weight:700}
+.solo-beach .bin.hit{animation:bounce .38s ease}
+.solo-beach .sand-items{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-wrap:nowrap;justify-content:space-evenly;align-items:flex-end;align-content:flex-end;padding-bottom:clamp(4px,1.5vh,40px);gap:clamp(6px,1vw,30px)}
+.solo-beach .sand-items .item{width:auto;min-height:0;padding:0;background:transparent;border:0;box-shadow:none;gap:.1em;transform:rotate(var(--tilt,-6deg)) translateY(var(--lift,0))}
+.solo-beach .sand-items .item:nth-child(1){--tilt:-9deg;--lift:-24%}
+.solo-beach .sand-items .item:nth-child(2){--tilt:7deg;--lift:2%}
+.solo-beach .sand-items .item:nth-child(3){--tilt:-4deg;--lift:-14%}
+.solo-beach .sand-items .item .art{width:clamp(120px,12.5vw,440px);height:clamp(112px,11.8vw,410px)}
+.solo-beach .sand-items .item .art img{filter:drop-shadow(0 10px 6px #5d40183d)}
+.solo-beach .sand-items .item>span{background:#fffaf0f0;border:2px solid #d5b68a;border-radius:999px;padding:.08em .7em;box-shadow:0 3px 0 #ae875840}
+.solo-beach .sand-items .item[aria-pressed="true"]{outline:4px dashed #a4632b;outline-offset:6px;border-radius:24px;background:#ffedb880}
+.solo-beach .sand-items .item:hover{filter:brightness(1.04)}
+.solo-beach .sand-items .item:hover .art{animation:wiggle .5s ease}
+@keyframes wiggle{30%{transform:rotate(-5deg) scale(1.04)}70%{transform:rotate(4deg) scale(1.04)}}
+.sand-hint .art{width:clamp(140px,15vw,460px);height:clamp(140px,15vw,460px);opacity:.95;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6%)}}
+@media(max-width:900px){.solo-beach{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.solo-beach .sand-items{grid-column:1/-1}.solo-beach .bin{grid-row:3;min-height:0}.solo-beach .bin[data-kind="trash"]{grid-column:2}.solo-beach .bin .art{width:clamp(80px,16vw,160px);height:clamp(74px,15vw,150px)}.solo-beach .sand-items .item .art{width:clamp(96px,22vw,200px);height:clamp(90px,20vw,190px)}}
 </style>
 </head>
 <body>
@@ -456,11 +483,12 @@ function soloScreen() {
     ? '<span class="collected">' + art("item-" + item.id, item.symbol) + escapeHTML(item.name) + ' <span class="label">플라스틱</span></span>'
     : solo.feedback || (visible.length ? '물건을 골라 옮겨요.' : '파도를 불러요.');
   return '<div class="heading"><h1>함께 나누기</h1><p>' + star(solo.stars) + ' · ' + solo.sorted.size + ' / ' + config.items.length + '</p></div>' +
-    '<section class="beach"' + scene("bg-beach") + '><div class="sea-lines"></div>' + (solo.rolling ? rollingWave() : '') +
+    '<section class="beach solo-beach"' + scene("bg-beach") + '><div class="sea-lines"></div>' + (solo.rolling ? rollingWave() : '') +
     bins("solo", solo) + '<div class="wave-controls"><button id="wave" class="primary"' + (disabled ? ' disabled' : '') + '>파도야, 와라!</button>' +
     (solo.rolling ? '' : '<div class="status wave-feedback">' +
       (solo.feedback.startsWith("토토:") ? art("toto-thinking", "🐢") : '') + feedback + '</div>') +
-    '</div><div class="sand-items">' + visible.map(id => itemButton(id, "solo", solo)).join("") + '</div></section>';
+    '</div><div class="sand-items">' + (visible.length ? visible.map(id => itemButton(id, "solo", solo)).join("") :
+      solo.rolling ? '' : '<div class="sand-hint" aria-hidden="true">' + art("toto-happy", "🐢") + '</div>') + '</div></section>';
 }
 function result() {
   return '<section class="finish"><h1>다 나누었어요!</h1><p>바다에는 바다의 선물과 사람이 버린 것이 함께 밀려와요.</p>' +

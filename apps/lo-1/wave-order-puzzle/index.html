@@ -151,6 +151,29 @@ dialog input{min-width:0;min-height:56px;background:#fffdf7;border:1px solid #8d
 }
 body.racing.extended{overflow-y:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* 난이도 고르기: 큰 카드 세 장 */
+body:has(.levels)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#fff9efc8,#fff9efe6),url("./assets/bg-beach.webp") center/cover no-repeat}
+.levels{gap:calc(12 * var(--u));padding-block:calc(10 * var(--u))}
+.levels h1{font-size:calc(46 * var(--u))}
+.level-lead{margin:0;font-size:calc(24 * var(--u));color:#2a6f72}
+.level-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(26 * var(--u));width:min(94vw,calc(1180 * var(--u)))}
+.level-card{position:relative;display:grid;grid-template-rows:auto auto auto;justify-items:center;gap:calc(4 * var(--u));padding:calc(16 * var(--u)) calc(14 * var(--u)) calc(18 * var(--u));border:calc(3 * var(--u)) solid #fff;border-radius:calc(30 * var(--u));background:var(--card,#fff3dc);box-shadow:0 calc(9 * var(--u)) 0 var(--edge,#d9b77c),0 calc(20 * var(--u)) calc(34 * var(--u)) #71592d30;transition:transform .18s cubic-bezier(.34,1.6,.5,1),box-shadow .18s}
+.level-card.coral{--card:#ffd9cc;--edge:#e79b84}
+.level-card.mint{--card:#cdeee6;--edge:#7fc4b6}
+.level-card.sun{--card:#ffe7a6;--edge:#dfb247}
+.level-card:hover{transform:translateY(calc(-4 * var(--u))) rotate(-.6deg)}
+.level-card:active:not(:disabled){transform:translateY(calc(6 * var(--u)));box-shadow:0 calc(3 * var(--u)) 0 var(--edge,#d9b77c)}
+.fan{position:relative;display:block;width:100%;aspect-ratio:1.45;margin-bottom:calc(6 * var(--u))}
+.fan-card{position:absolute;left:21%;top:12%;width:58%;aspect-ratio:3/2;border:calc(4 * var(--u)) solid #fff;border-radius:calc(12 * var(--u));overflow:hidden;background:#fff;box-shadow:0 calc(4 * var(--u)) calc(10 * var(--u)) #3b2f1a40;transform:translate(var(--x),var(--y)) rotate(var(--r));transform-origin:50% 120%;transition:transform .25s ease}
+.fan-card .picture{width:100%;height:100%;object-fit:cover;display:block}
+.level-card:hover .fan-card{transform:translate(calc(var(--x) * 1.12),calc(var(--y) - 3%)) rotate(calc(var(--r) * 1.15))}
+.level-name{font-size:calc(46 * var(--u));line-height:1.05;color:var(--ink)}
+.level-count{font-size:calc(26 * var(--u));color:#5b4a2c}
+.level-count b{font-size:calc(66 * var(--u));line-height:1;margin-right:.08em;color:#c0563a;font-weight:400}
+.level-card.mint .level-count b{color:#1f7f72}
+.level-card.sun .level-count b{color:#b07a00}
+@media(max-width:820px){.level-cards{grid-template-columns:1fr;width:min(92vw,520px)}.level-card{grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto;align-items:center}.fan{grid-row:span 2}}
 </style>
 </head>
 <body>
@@ -344,9 +367,22 @@ function chooseSolo() {
   screen('solo',`<section class="center picker">${toto('cheer')}<h1>${soloTitle}</h1>
     <div class="actions">${button(puzzleTitle,'difficulty','major coral')}${button(quizTitle,'quiz','major mint')}</div></section>`);
 }
+// 난이도 카드: 그 판에 나오는 장면 그림을 부채꼴로 겹쳐 미리 보여 준다
+const levelCard = (size, name, cls, scenes) => {
+  const n = scenes.length;
+  const fan = scenes.map((index, k) => {
+    const t = n === 1 ? 0 : k / (n - 1) - .5;
+    return `<span class="fan-card" style="--r:${(t * (n > 6 ? 34 : 26)).toFixed(1)}deg;--x:${(t * (n > 6 ? 50 : 42)).toFixed(1)}%;--y:${(Math.abs(t) * 18).toFixed(1)}%;z-index:${k + 1}">${numberedPicture('scene', index)}</span>`;
+  }).join('');
+  return `<button type="button" class="level-card ${cls}" data-action="${size}" aria-label="${name} ${size}장">
+    <span class="fan" aria-hidden="true">${fan}</span>
+    <span class="level-name">${name}</span>
+    <span class="level-count"><b>${size}</b>장</span></button>`;
+};
 function difficulty() {
-  screen('difficulty',`<section class="center picker">${coverArt}<h1>${puzzleTitle}</h1>
-    <div class="actions">${button('쉬움 4장','4','major coral')}${button('보통 6장','6','major mint')}${button('도전 9장','9','major')}</div></section>`);
+  screen('difficulty',`<section class="center picker levels"><h1>${puzzleTitle}</h1>
+    <p class="level-lead">몇 장으로 해 볼까요?</p>
+    <div class="level-cards">${levelCard(4,'쉬움','coral',[0,2,4,5])}${levelCard(6,'보통','mint',range(6))}${levelCard(9,'도전','sun',range(9))}</div></section>`);
 }
 function startPuzzle(size) {
   game.sequence = size === 4 ? [0,2,4,5] : range(size);
