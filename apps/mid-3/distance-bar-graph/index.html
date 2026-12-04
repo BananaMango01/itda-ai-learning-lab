@@ -305,6 +305,7 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
 .mini-g svg{width:100%;height:100%}
 .slot{border-top:0}
 .modal .box.wide{width:min(96vw,1760px);height:min(92vh,1100px)}
+.modal .box.target-all{width:calc(100vw - 32px);height:calc(100dvh - 32px);max-width:none;max-height:none;box-sizing:border-box}
 .modal .box.wide>.vbox,.modal .box.wide>.big-body{flex:1 1 auto;width:100%;min-height:0}
 .bars2{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);min-height:0}
 .bars2 .gwrap{min-height:0}
@@ -501,7 +502,7 @@ const ORIG = [null,
   ['경남 남해',34.84,127.89,'국내'],['경북 울릉',37.48,130.90,'국내'],['코스타리카',9.93,-84.09,'외국'],
   ['중국(헤이룽장)',45.75,126.63,'외국'],['충북 음성',36.94,127.69,'국내'],['미국(아이오와)',41.59,-93.62,'외국'],
   ['강원 홍천',37.69,127.89,'국내'],['브라질',-23.55,-46.63,'외국'],['부산 사하구',35.05,128.97,'국내'],
-  ['경북 청도',35.65,128.73,'국내']];
+  ['경북 청도',35.65,128.73,'국내'],['충남 부여',36.28,126.91,'국내']];
 const SCHOOLS = [['직접 입력',null,null],
   ['중구',35.106,129.032],['서구',35.098,129.024],['동구',35.13,129.04],['영도구',35.091,129.068],
   ['부산진구',35.163,129.053],['동래구',35.205,129.084],['남구',35.137,129.084],['북구',35.197,128.990],
@@ -512,11 +513,11 @@ const DECOS = ['생일','부산 음식','수다날','동지','채식','성탄'];
 // 모둠별 12월 예시 식단. 메뉴 = [이름] 또는 ★메뉴 [이름, 재료 그림 번호, 원산지 번호]. 원산지는 수업용 예시.
 const DEC_GROUPS = [
   {date:'12월 7일(월)', day:'생일 축하의 날', deco:0, menus:[['흑미밥'],['소고기미역국',2,2],['소불고기',10,18],['동태전',17,24],['시금치나물',18,25],['배추김치'],['단감',19,3],['생일 축하 떡케이크']]},
-  {date:'12월 8일(화)', day:'부산 음식의 날', deco:1, menus:[['돼지국밥',11,3],['고등어구이',9,33],['미나리무침',20,34],['김구이',21,8],['부추겉절이'],['골드키위',22,19]]},
+  {date:'12월 8일(화)', day:'부산 음식의 날', deco:1, menus:[['돼지국밥',11,3],['고등어구이',9,33],['미나리무침',20,34],['김구이',21,1],['부추겉절이'],['골드키위',22,19]]},
   {date:'12월 9일(수)', day:'수다날(수요일은 다 먹는 날)', deco:2, menus:[['자장밥',3,11],['해물짬뽕국',23,26],['깐쇼새우',24,22],['대파전',25,1],['깍두기'],['파인애플',26,27]]},
   {date:'12월 22일(화)', day:'동지', deco:3, menus:[['찰보리밥',27,9],['동지 팥죽',28,28],['훈제오리구이',29,29],['상추쌈',30,2],['동치미'],['귤',4,13]]},
   {date:'12월 23일(수)', day:'채식의 날', deco:4, menus:[['현미밥',1,1],['배춧국',8,7],['두부강정',31,30],['파래무침',32,25],['깍두기'],['바나나',5,15]]},
-  {date:'12월 24일(목)', day:'성탄절 축하 급식', deco:5, menus:[['크리스마스 볶음밥'],['옥수수크림수프',33,31],['허브닭다리구이',12,32],['연어샐러드',34,20],['방울토마토',35,1],['배추김치'],['산타 딸기케이크',36,10]]}];
+  {date:'12월 24일(목)', day:'성탄절 축하 급식', deco:5, menus:[['크리스마스 볶음밥'],['옥수수크림수프',33,31],['허브닭다리구이',12,32],['연어샐러드',34,20],['방울토마토',35,35],['배추김치'],['산타 딸기케이크',36,10]]}];
 const DEFAULT = {school:3, lat:35.13, lon:129.04, legacy:false, groups:DEC_GROUPS};
 // 아직 common/assets/ 에 올라오지 않은 그림(그림 주문 ⑩). 없는 파일을 부르지 않고 글자 자리표시로 보여 줌(콘솔 오류 0).
 // 그림이 올라오면 그 파일 이름을 이 목록에서 지운다.
@@ -1156,33 +1157,65 @@ function bearing(it){
 }
 /* (가) 거리 과녁: 로그 눈금 고리 10·100·1,000·10,000km */
 function viewTarget(list, multi){
-  const VW = 1560, VH = 800, cx = 780, cy = 404, r1 = 62, R = 340;
+  const VW = multi ? 760 : 1560, VH = 760, cx = VW/2, cy = VH/2, r1 = 62, R = 350;
   const step = (R - r1)/(Math.log10(20000) - 1);
-  const rr = v => r1 + (Math.log10(v) - 1)*step;
+  const rr = v => Math.min(R, r1 + (Math.log10(v) - 1)*step);
   const svg = s('svg', {viewBox:`0 0 ${VW} ${VH}`, class:'vsvg target', role:'img', 'aria-label':'거리 과녁'});
   svg.append(s('circle', {cx, cy, r:R+12, fill:'#eaf4fb'}));
   for (let k=3; k>=0; k--){
     const v = 10**(k+1), r = rr(v);
     svg.append(s('circle', {cx, cy, r, fill: k%2 ? '#f2f8ea' : '#fbfdf6', stroke:'#9cc77f', 'stroke-width':3}));
   }
-  for (let k=0; k<4; k++){
-    const v = 10**(k+1), r = rr(v);
-    svg.append(stext({x: cx + r*Math.cos(-Math.PI*.62), y: cy - r*Math.sin(-Math.PI*.62) + 26, 'text-anchor':'middle', 'font-size':26, 'font-weight':800, fill:'#33602a', class:'halo'}, comma(v) + 'km'));
+  const rings = Array.from({length:4}, (_,k) => {
+    const v = 10**(k+1);
+    return {text:comma(v) + 'km', y:cy - rr(v) + 8, halfWidth:48 + k*12};
+  });
+  for (const ring of rings){
+    svg.append(stext({x:cx, y:ring.y, 'text-anchor':'middle', 'font-size':32, 'font-weight':800, fill:'#33602a', class:'halo'}, ring.text));
   }
-  svg.append(stext({x: cx, y: cy - R - 20, 'text-anchor':'middle', 'font-size':24, 'font-weight':800, fill:'#1F3D17'}, '북쪽'), s('path', {d:`M${cx} ${cy-R-52} l-10 14 h20z`, fill:'#1F3D17'}));
+  svg.append(stext({x: cx + 100, y: 43, 'text-anchor':'middle', 'font-size':30, 'font-weight':800, fill:'#1F3D17'}, '북쪽'), s('path', {d:`M${cx + 55} 25 l-9 13 h18z`, fill:'#1F3D17'}));
   const layer = s('g'), top = s('g');
   svg.append(layer);
-  svg.append(schoolSvg(cx, cy + 6, 1), stext({x:cx, y:cy + 50, 'text-anchor':'middle', 'font-size':22, 'font-weight':800, fill:'#1F3D17', class:'halo'}, '우리 학교'));
+  svg.append(schoolSvg(cx, cy + 6, 1), stext({x:cx, y:cy + 50, 'text-anchor':'middle', 'font-size':30, 'font-weight':800, fill:'#1F3D17', class:'halo'}, '우리 학교'));
   svg.append(top);
   const steps = [];
   if (multi){   // 모은 모둠 모두: 모둠 색깔 점 + 모둠 숫자
+    const placed = [];
     for (const {team, its} of multi) for (const it of its){
       if (!it.known) continue;
       const a = bearing(it), r = Math.max(rr(Math.max(it.km, 10)), r1 + 12), x = cx + r*Math.cos(a), y = cy - r*Math.sin(a);
+      const gap = 46;
+      const fits = (px, py) => px >= 23 && px <= VW-23 && py >= 23 && py <= VH-23
+        && Math.hypot(px-cx, py-cy) >= 79
+        && rings.every(ring => Math.abs(px-cx) > ring.halfWidth + 22 || Math.abs(py-ring.y+10) > 37)
+        && placed.every(([qx,qy]) => Math.hypot(px-qx, py-qy) >= gap-0.01);
+      let px = x, py = y;
+      for (let ring=1; ring<=6 && !fits(px, py); ring++){
+        for (let i=0; i<12; i++){
+          const angle = a + i*Math.PI/6;
+          px = x + ring*gap*Math.cos(angle);
+          py = y - ring*gap*Math.sin(angle);
+          if (fits(px, py)) break;
+        }
+      }
+      if (!fits(px, py)){
+        const candidates = [];
+        for (let gx=24; gx<VW-23; gx+=gap) for (let gy=24; gy<VH-23; gy+=gap){
+          if (fits(gx, gy)) candidates.push([gx, gy]);
+        }
+        candidates.sort(([ax,ay],[bx,by]) => Math.hypot(ax-x, ay-y) - Math.hypot(bx-x, by-y));
+        [px, py] = candidates[0] || [x, y];
+      }
+      placed.push([px, py]);
       const g = s('g', {class:'tdot'});
-      g.append(s('line', {x1:cx, y1:cy, x2:x, y2:y, stroke:TEAM_COL[team], 'stroke-width':2, opacity:.35}),
-        s('circle', {cx:x, cy:y, r:16, fill:TEAM_COL[team], stroke:'#fff', 'stroke-width':3}),
-        stext({x, y:y+7, 'text-anchor':'middle', 'font-size':20, 'font-weight':800, fill:'#fff'}, team));
+      const color = TEAM_COL[team];
+      layer.append(s('line', {x1:cx, y1:cy, x2:x, y2:y, stroke:color, 'stroke-width':2, opacity:.35}));
+      if (px!==x || py!==y) {
+        layer.append(s('line', {x1:x, y1:y, x2:px, y2:py, stroke:color, 'stroke-width':2, 'stroke-dasharray':'4 4'}),
+          s('circle', {cx:x, cy:y, r:3, fill:color}));
+      }
+      g.append(s('circle', {cx:px, cy:py, r:20, fill:color, stroke:'#fff', 'stroke-width':3}),
+        stext({x:px, y:py+10, 'text-anchor':'middle', 'font-size':30, 'font-weight':800, fill:'#1F3D17'}, team));
       g.append(s('title')); g.lastChild.textContent = TEAM(team) + ' ' + it.name + ' 약 ' + comma(it.km) + 'km';
       top.append(g);
     }
@@ -1199,20 +1232,21 @@ function viewTarget(list, multi){
     const ride = s('image', {href: A + (it.abroad ? 'ride-ship' : 'ride-truck') + '.webp', width:54, height:36, x: sx + (x-sx)*.55 - 27, y: sy + (y-sy)*.55 - 26});
     layer.append(path);
     const side = x >= cx ? 1 : -1;
-    const lab = {it, x: x + side*14, y: y - 38, w: 430, h: 78, side, px:x, py:y, col, extra:[head, ride]};
+    const lab = {it, x: side>0 ? Math.max(x+14, cx+100) : Math.min(x-14, cx-100), y: y - 44, w: 418, h: 88, side, px:x, py:y, col, extra:[head, ride]};
     labels.push(lab);
   }
   spread(labels, 8, VH - 8);
   for (const l of labels){
     const g = s('g', {class:'tlabel'});
-    if (Math.abs(l.y + 38 - l.py) > 8) g.append(s('line', {x1:l.px, y1:l.py, x2:l.x, y2:l.y + 38, stroke:l.col, 'stroke-width':2, 'stroke-dasharray':'4 4'}));
+    if (Math.abs(l.y + 44 - l.py) > 8 || Math.abs(l.x - l.px) > 20) g.append(s('line', {x1:l.px, y1:l.py, x2:l.x, y2:l.y + 44, stroke:l.col, 'stroke-width':2, 'stroke-dasharray':'4 4'}));
     if (l.side<0 && l.x - l.w < 4) l.x = l.w + 4;
     if (l.side>0 && l.x + l.w > VW - 4) l.x = VW - 4 - l.w;
     const tx = l.side>0 ? l.x + 68 : l.x - 68, anchor = l.side>0 ? 'start' : 'end';
     g.append(s('rect', {x: l.side>0 ? l.x - 4 : l.x - l.w + 4, y: l.y - 2, width: l.w, height: l.h, rx:12, fill:'#fff', opacity:.86}));
     g.append(foodImg(l.it.file, l.side>0 ? l.x : l.x - 62, l.y + 6, 62, l.it.name));
-    g.append(stext({x:tx, y:l.y + 34, 'text-anchor':anchor, 'font-size':29, 'font-weight':800, fill:'#1F3D17'}, `${l.it.name} · ${l.it.origin} · 약 ${comma(l.it.km)}km`));
-    g.append(stext({x:tx, y:l.y + 66, 'text-anchor':anchor, 'font-size':22, 'font-weight':600, fill:'#4b5a44'}, l.it.menu || ''));
+    g.append(stext({x:tx, y:l.y + 27, 'text-anchor':anchor, 'font-size':32, 'font-weight':800, fill:'#1F3D17'}, `${l.it.name} · 약 ${comma(l.it.km)}km`));
+    g.append(stext({x:tx, y:l.y + 55, 'text-anchor':anchor, 'font-size':30, 'font-weight':700, fill:'#4b5a44'}, l.it.origin));
+    if (l.it.menu) g.append(stext({x:tx, y:l.y + 82, 'text-anchor':anchor, 'font-size':30, 'font-weight':600, fill:'#4b5a44'}, l.it.menu));
     top.append(g, ...l.extra);
     steps.push({path: layer.querySelector(`[data-name="${l.it.name}"]`), show:[g, ...l.extra]});
   }
@@ -1266,7 +1300,7 @@ function mapLand(kind){
 }
 let mapSeq = 0;
 // 지도 자료(1:50m) 해안선이 거칠어 바다에 찍히는 바닷가 원산지는 표시만 가장 가까운 해안 안쪽으로 옮김(거리 계산은 원래 좌표)
-const MAP_SHOW = {33:[35.113, 128.967]};   // 33 부산 사하구 (35.05, 128.97)
+const MAP_SHOW = {1:[35.115, 128.924], 33:[35.113, 128.967]};   // 강서구 명지(낙동강 하구), 사하구 해안
 function mapArrows(svg, kind, its){
   const P = kind==='k' ? KPROJ : WPROJ, VH = kind==='k' ? 640 : 532, k = kind==='k' ? 1.45 : 1.6;
   const [sla, slo] = schoolLL(), S0 = P(sla, slo);
@@ -1378,10 +1412,11 @@ $('bdTarget').onclick = () => {
   modal(box => {
     box.classList.add('wide');
     if (!ts.length){ box.append(h('p', {class:'hint'}, '먼저 확인 번호를 넣어요.'), h('button', {type:'button', class:'itda-btn small', onclick: closeModal}, '닫기')); return; }
+    box.classList.add('target-all');
     const svg = viewTarget(null, ts.map(t => ({team:t, its: items(t)})));
     box.append(h('h3', {}, '모은 모둠 모두 과녁에'), h('div', {class:'vbox'}, svg),
       h('p', {class:'v-legend'}, ...ts.map(t => h('span', {class:'tleg'}, h('i', {style:`background:${TEAM_COL[t]}`}, t), TEAM(t) + ' ' + groupOf(t).day))),
-      h('p', {class:'v-note'}, '고리 하나를 지날 때마다 거리가 10배씩 멀어져요. 점 안의 숫자는 모둠 번호예요.'),
+      h('p', {class:'v-note'}, '고리 하나를 지날 때마다 거리가 10배씩 멀어져요. 점 안 숫자는 모둠 번호, 점선은 겹친 점의 원래 자리예요.'),
       h('button', {type:'button', class:'itda-btn small', onclick: closeModal}, '닫기'));
   });
 };
@@ -1534,8 +1569,24 @@ $('tLoad').onclick = () => {
    덮개 창 · 숫자판 · 축하
    ===================================================================== */
 let modalEl = null;
-function modal(fill){ closeModal(); const box = h('div', {class:'box', role:'dialog', 'aria-modal':'true'}); modalEl = h('div', {class:'modal'}, box); fill(box); document.body.append(modalEl); return box; }
-function closeModal(){ modalEl?.remove(); modalEl = null; }
+function modal(fill){
+  closeModal();
+  const box = h('div', {class:'box', role:'dialog', 'aria-modal':'true'});
+  modalEl = h('div', {class:'modal'}, box);
+  modalEl.addEventListener('click', e => e.stopPropagation());
+  fill(box);
+  document.body.append(modalEl);
+  return box;
+}
+function closeModal(){
+  const cover = modalEl;
+  if (!cover) return;
+  modalEl = null;
+  // 창을 닫은 터치의 뒤늦은 클릭도 아래 카드에 닿지 않게 한다.
+  cover.replaceChildren();
+  cover.style.background = 'transparent';
+  setTimeout(() => cover.remove(), 300);
+}
 function keypad(o){
   let d = o.initial || '';
   modal(box => {
