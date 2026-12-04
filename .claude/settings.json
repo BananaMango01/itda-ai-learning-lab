@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api repos/BananaMango01/itda-ai-learning-lab/pulls *)",
+      "Bash(gh api -X PUT repos/BananaMango01/itda-ai-learning-lab/pulls/*/merge *)"
+    ]
+  }
+}
