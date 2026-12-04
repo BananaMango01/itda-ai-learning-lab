@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손 씻기 30초 친구 (예시 앱)</title>
+<link rel="stylesheet" href="../../../../_shared/itda-base.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#E8FBF6;color:#17323a;font-family:var(--font-body);display:flex;flex-direction:column;word-break:keep-all}
+.ex{background:#F28C28;color:#fff;font-weight:800;text-align:center;padding:6px;font-size:18px}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#9FE6D5}
+header h1{margin:0;font-size:clamp(26px,3vw,48px)}
+header svg{width:48px;height:48px}
+main{flex:1;padding:20px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ring{position:relative;width:min(240px,40vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(44px,5vw,80px)}
+.stepcard{width:min(820px,100%);background:#fff;border-radius:26px;padding:18px;display:flex;align-items:center;gap:18px;box-shadow:0 6px 0 #c3ede2;font-size:clamp(24px,2.4vw,40px);font-weight:800}
+.stepcard svg{width:min(150px,24vw);height:auto;flex:none}
+.steps{display:flex;gap:8px}
+.steps i{width:26px;height:26px;border-radius:50%;background:#c3ede2}
+.steps i.on{background:#2BB5A0}
+.btn{font:800 clamp(22px,2.2vw,34px) var(--font-body);border:0;border-radius:22px;padding:14px 28px;min-height:64px;background:#2BB5A0;color:#fff;box-shadow:0 6px 0 #1a7d6d;cursor:pointer}
+.btn.w{background:#fff;color:#17323a;box-shadow:0 6px 0 #c3ede2}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.done{font-size:clamp(30px,3vw,52px);font-weight:800;color:#1a7d6d}
+.note{font-size:20px;color:#4c6870;margin:0}
+</style>
+</head>
+<body>
+<div class="ex">예시 앱 · 우리들의 앱 박람회 연습용 (손 씻기 순서는 6학년이 보건 안내 자료로 확인해 고쳐 써요)</div>
+<header><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 18 14 28 14 40a18 18 0 0 0 36 0c0-12-10-22-18-34z" fill="#7cc4f0" stroke="#1E4E8C" stroke-width="4"/></svg><h1>손 씻기 30초 친구</h1></header>
+<main id="app"></main>
+<script>
+const H='fill="#FFE2C4" stroke="#17323a" stroke-width="5" stroke-linejoin="round"';
+const BUB='<circle cx="30" cy="30" r="8" fill="#fff" stroke="#7cc4f0" stroke-width="3"/><circle cx="150" cy="40" r="10" fill="#fff" stroke="#7cc4f0" stroke-width="3"/><circle cx="160" cy="120" r="7" fill="#fff" stroke="#7cc4f0" stroke-width="3"/>';
+const STEPS=[
+ {t:'손바닥과 손바닥을 마주 대고 문질러요',svg:`<rect x="45" y="40" width="40" height="90" rx="20" ${H}/><rect x="95" y="40" width="40" height="90" rx="20" ${H}/>`},
+ {t:'손등과 손바닥을 마주 대고 문질러요',svg:`<rect x="55" y="40" width="50" height="90" rx="22" ${H}/><rect x="75" y="55" width="50" height="80" rx="22" ${H} opacity=".9"/>`},
+ {t:'손가락을 깍지 껴서 문질러요',svg:`<path d="M50 120V60M70 120V50M90 120V50M110 120V60" stroke="#17323a" stroke-width="16" stroke-linecap="round"/><path d="M60 120V65M80 120V55M100 120V55M120 120V65" stroke="#FFE2C4" stroke-width="12" stroke-linecap="round"/>`},
+ {t:'엄지손가락을 다른 손으로 감싸 돌려요',svg:`<rect x="60" y="55" width="60" height="70" rx="26" ${H}/><rect x="40" y="70" width="40" height="22" rx="11" ${H}/><path d="M50 50a30 30 0 0 1 50-10" fill="none" stroke="#2BB5A0" stroke-width="6"/>`},
+ {t:'손가락 끝을 손바닥에 대고 문질러요',svg:`<ellipse cx="90" cy="100" rx="45" ry="30" ${H}/><path d="M80 40v40M95 35v45M110 40v40" stroke="#17323a" stroke-width="14" stroke-linecap="round"/><path d="M80 40v40M95 35v45M110 40v40" stroke="#FFE2C4" stroke-width="9" stroke-linecap="round"/>`},
+ {t:'물로 깨끗이 헹궈요',svg:`<path d="M60 20h60v20H95v20" fill="none" stroke="#17323a" stroke-width="8"/><path d="M95 70v20M85 75v15M105 75v15" stroke="#7cc4f0" stroke-width="6" stroke-linecap="round"/><rect x="60" y="100" width="60" height="40" rx="18" ${H}/>`}];
+const PER=5; let left=30, timer=null, state='ready';
+const beep=()=>{try{const a=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.15);}catch(e){}};
+function render(){
+ const idx=Math.min(STEPS.length-1,Math.floor((30-left)/PER)); const s=STEPS[idx]; const C=2*Math.PI*90;
+ document.getElementById('app').innerHTML=`<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#fff" stroke="#c3ede2" stroke-width="16"/><circle cx="100" cy="100" r="90" fill="none" stroke="#2BB5A0" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-left/30)}"/></svg><b>${Math.ceil(left)}</b></div>
+  <div class="steps">${STEPS.map((_,k)=>`<i class="${state!=='ready'&&k<=idx?'on':''}"></i>`).join('')}</div>
+  ${state==='done'?'<p class="done">30초 끝! 손이 깨끗해졌어요</p>':`<div class="stepcard"><svg viewBox="0 0 180 160" aria-hidden="true">${BUB}${s.svg}</svg><span>${state==='ready'?'시작을 누르면 5초마다 다음 순서로 넘어가요':(idx+1)+'. '+s.t}</span></div>`}
+  <div class="row">${state==='run'?'<button class="btn w" id="stop">멈추기</button>':`<button class="btn" id="start">${state==='done'?'다시 하기':'시작'}</button>`}</div>
+  <p class="note">급식 전에 써요. 순서마다 삑 소리가 나요.</p>`;
+ const q=id=>document.getElementById(id);
+ if(q('start')) q('start').onclick=()=>{if(state==='done'){left=30;} state='run'; beep(); let last=Date.now(), prevIdx=0; timer=setInterval(()=>{const now=Date.now(); left-=(now-last)/1000; last=now; const k=Math.floor((30-left)/PER); if(k!==prevIdx&&k<STEPS.length){prevIdx=k; beep();} if(left<=0){left=0; clearInterval(timer); state='done'; beep();} render();},200); render();};
+ if(q('stop')) q('stop').onclick=()=>{clearInterval(timer); state='ready'; left=30; render();};
+}
+render();
+</script>
+</body>
+</html>

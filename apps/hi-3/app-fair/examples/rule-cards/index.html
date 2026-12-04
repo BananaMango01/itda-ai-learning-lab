@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>놀이 규칙 쏙쏙 카드 (예시 앱)</title>
+<link rel="stylesheet" href="../../../../_shared/itda-base.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#FFF6E5;color:#2b2b3a;font-family:var(--font-body);display:flex;flex-direction:column;word-break:keep-all}
+.ex{background:#F28C28;color:#fff;font-weight:800;text-align:center;padding:6px;font-size:18px}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#FFD66B}
+header h1{margin:0;font-size:clamp(26px,3vw,48px)}
+header svg{width:48px;height:48px}
+main{flex:1;padding:20px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.btn{font:800 clamp(22px,2.2vw,34px) var(--font-body);border:0;border-radius:22px;padding:16px 28px;min-height:64px;background:#4C7BF3;color:#fff;box-shadow:0 6px 0 #2f55b8;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #2f55b8}
+.btn.g{background:#2BB5A0;box-shadow:0 6px 0 #1a7d6d}
+.btn.w{background:#fff;color:#2b2b3a;box-shadow:0 6px 0 #d7c9a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;width:min(1100px,100%)}
+.card{background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 #eadfc6;font-size:clamp(22px,1.8vw,30px);text-align:center}
+.card svg{width:120px;height:120px}
+.card .say{font-size:20px;padding:8px 16px;min-height:48px}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.order{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.order span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#4C7BF3;color:#fff;font-weight:800;font-size:34px;animation:pop .4s both}
+.order span:nth-child(1){background:#F28C28}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.pick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pick button{font:800 24px var(--font-body);min-width:64px;min-height:64px;border-radius:18px;border:3px solid #4C7BF3;background:#fff;color:#2b2b3a}
+.pick button[aria-pressed=true]{background:#4C7BF3;color:#fff}
+.saved{background:#fff;border-radius:18px;padding:12px 18px;font-size:22px}
+h2{margin:0;font-size:clamp(26px,2.4vw,40px)}
+</style>
+</head>
+<body>
+<div class="ex">예시 앱 · 우리들의 앱 박람회 연습용 (6학년이 캔바 코드로 만든 앱이라고 생각해 보세요)</div>
+<header><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" stroke="#1E4E8C" stroke-width="4"/><circle cx="22" cy="22" r="5" fill="#1E4E8C"/><circle cx="42" cy="22" r="5" fill="#F28C28"/><circle cx="32" cy="32" r="5" fill="#2BB5A0"/><circle cx="22" cy="42" r="5" fill="#F28C28"/><circle cx="42" cy="42" r="5" fill="#1E4E8C"/></svg><h1>놀이 규칙 쏙쏙 카드</h1></header>
+<main id="app"></main>
+<script>
+const RULES=[
+ {t:'줄을 서서 차례를 기다려요',svg:'<circle cx="25" cy="30" r="10" fill="#4C7BF3"/><rect x="15" y="42" width="20" height="40" rx="10" fill="#4C7BF3"/><circle cx="60" cy="30" r="10" fill="#2BB5A0"/><rect x="50" y="42" width="20" height="40" rx="10" fill="#2BB5A0"/><circle cx="95" cy="30" r="10" fill="#F28C28"/><rect x="85" y="42" width="20" height="40" rx="10" fill="#F28C28"/><path d="M10 100h100" stroke="#2b2b3a" stroke-width="4"/>'},
+ {t:'선을 밟으면 다음 친구 차례예요',svg:'<rect x="10" y="20" width="100" height="70" rx="6" fill="none" stroke="#2b2b3a" stroke-width="5"/><path d="M60 20v70" stroke="#2b2b3a" stroke-width="5"/><ellipse cx="60" cy="70" rx="14" ry="8" fill="#F28C28"/><path d="M40 105l40-0" stroke="#F28C28" stroke-width="6" stroke-linecap="round"/><path d="M72 99l8 6-8 6" fill="none" stroke="#F28C28" stroke-width="5"/>'},
+ {t:'다투지 말고 가위바위보로 정해요',svg:'<circle cx="35" cy="60" r="24" fill="#FFD66B" stroke="#2b2b3a" stroke-width="4"/><rect x="68" y="34" width="40" height="52" rx="10" fill="#fff" stroke="#2b2b3a" stroke-width="4"/><path d="M28 60h14M35 53v14" stroke="#2b2b3a" stroke-width="4"/><path d="M76 46h24M76 58h24M76 70h24" stroke="#2b2b3a" stroke-width="3"/>'}];
+const KEY='example-rule-cards';
+let n=4, order=null, screen='home';
+const say=t=>{try{const v=speechSynthesis.getVoices().find(x=>/^ko/i.test(x.lang)); if(!v) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.voice=v; speechSynthesis.speak(u);}catch(e){}};
+const hasVoice=()=>{try{return speechSynthesis.getVoices().some(x=>/^ko/i.test(x.lang));}catch(e){return false;}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null;}catch(e){return null;}}
+function render(){
+ const a=document.getElementById('app');
+ if(screen==='home'){const s=load(); a.innerHTML=`<h2>오늘 무슨 놀이를 할까요?</h2>
+   <div class="grid">${RULES.map(r=>`<div class="card"><svg viewBox="0 0 120 120" aria-hidden="true">${r.svg}</svg><b>${r.t}</b>${hasVoice()?`<button class="btn w say" data-say="${r.t}">읽어 주기</button>`:''}</div>`).join('')}</div>
+   <div class="row"><button class="btn g" id="go">순서 정하러 가기</button></div>${s?`<p class="saved">지난번 순서: ${s.order.map(x=>x+'번').join(' → ')} (${s.date})</p>`:''}`;}
+ if(screen==='order'){a.innerHTML=`<h2>몇 명이 놀아요?</h2><div class="pick">${[2,3,4,5,6].map(k=>`<button data-n="${k}" aria-pressed="${k===n}">${k}명</button>`).join('')}</div>
+   <div class="row"><button class="btn" id="draw">공평하게 순서 정하기</button></div>
+   ${order?`<h2>이 순서로 해요!</h2><div class="order">${order.map(x=>`<span>${x}</span>`).join('')}</div><p style="font-size:22px">번호는 자리 번호예요. 이름은 쓰지 않아요.</p>`:''}
+   <div class="row"><button class="btn w" id="home">처음으로</button></div>`;}
+ a.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+ a.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n; order=null; render();});
+ const q=id=>document.getElementById(id);
+ if(q('go')) q('go').onclick=()=>{screen='order'; render();};
+ if(q('home')) q('home').onclick=()=>{screen='home'; order=null; render();};
+ if(q('draw')) q('draw').onclick=()=>{const o=Array.from({length:n},(_,i)=>i+1); for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]];} order=o;
+   try{const d=new Date(); localStorage.setItem(KEY,JSON.stringify({order:o,date:`${d.getMonth()+1}월 ${d.getDate()}일`}));}catch(e){} render();};
+}
+render(); try{speechSynthesis.addEventListener('voiceschanged',render);}catch(e){}
+</script>
+</body>
+</html>
