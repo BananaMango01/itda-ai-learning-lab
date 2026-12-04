@@ -80,7 +80,7 @@ h1{font-size:clamp(48px,5.2vw,154px);line-height:1.1}
 .seals{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .seal{border:4px double var(--team);border-radius:50%;background:var(--paper);font-weight:900;padding:7px 15px;animation:stamp .5s both}
 .cards{width:84%;min-height:0;overflow:auto;display:grid;align-content:center;align-content:safe center;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;padding:8px}
-.postcard{position:relative;background:var(--paper);border:3px solid var(--team,var(--blue));border-radius:22px;padding:18px 37px 18px 12px;min-height:clamp(104px,14vh,240px);font-size:clamp(25px,2vw,60px);line-height:1.15;overflow-wrap:anywhere;box-shadow:4px 5px #66463870;animation:deal .55s var(--delay,0s) both}
+.postcard{position:relative;background:var(--paper);border:3px solid var(--team,var(--blue));border-radius:22px;padding:18px 37px 18px 12px;min-height:clamp(128px,15vh,240px);font-size:clamp(25px,2vw,60px);line-height:1.2;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;box-shadow:4px 5px #66463870;animation:deal .55s var(--delay,0s) both}
 .cards.few{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));max-width:84%}.cards.few .postcard{min-height:clamp(120px,24vh,440px);font-size:clamp(30px,3vw,96px);background:linear-gradient(155deg,#fffaf2,#f2dec1);border:6px double var(--team)}
 .postcard::after{content:"";position:absolute;right:7px;top:7px;width:22px;height:24px;background:var(--pink);border:3px dotted var(--paper)}
 @keyframes deal{from{transform:translate(var(--from,0),24vh) rotate(-13deg) scale(.55);opacity:0}}
@@ -555,9 +555,9 @@ function finish() {
   const shown = new Set();
   function showOnce(word,index) {
     const key = word.normalize('NFC').trim().replace(/\s+/g,' ');
-    if (shown.has(key)) return;
+    if (!key || shown.has(key)) return;
     shown.add(key);
-    addCard(cards,word,index);
+    addCard(cards,key,index);
   }
   for (const [index,team] of teams.entries()) {
     const seal = make('div','seal',names[index]+' · 멋진 응원 소인');
