@@ -449,6 +449,8 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
           <button class="itda-btn small" type="button" id="tMake">자료 코드 만들기</button>
           <button class="itda-btn orange small" type="button" id="tLoad">자료 코드 넣기</button>
         </div>
+        <button class="itda-btn small" type="button" id="tLink"><img class="itda-btn__icon" src="../../_shared/ui/icon-hand.webp" alt="">태블릿용 주소 복사</button>
+        <p class="small-note">식단을 고쳤다면 이 주소를 학급 알림에 붙여 넣어요. 모둠 태블릿에서 주소를 누르기만 하면 칠판과 같은 식단이 돼요. 기본 12월 예시 식단 그대로라면 할 필요가 없어요.</p>
         <button class="itda-btn itda-btn--light small" type="button" id="tDefault"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">12월 예시 식단으로 되돌리기</button>
         <p class="small-note">식단·원산지를 바꾸면 거리와 확인 번호도 바뀌어요. 활동지 정답도 함께 바꿔 주세요.</p>
         <p class="small-note" id="tSaveNote"></p>
@@ -1539,6 +1541,18 @@ $('tLLok').onclick = () => {
   S.lat = la; S.lon = lo; saveS(); renderTeacher(); toast('학교 위치를 바꿨어요');
 };
 $('tDefault').onclick = () => { S = structuredClone(DEFAULT); saveS(); renderTeacher(); toast('12월 예시 식단으로 되돌렸어요'); };
+// 태블릿용 주소: 지금 앱 주소 끝에 #자료 코드를 붙임 → 태블릿에서 열면 같은 식단으로 맞춰짐
+function tabletLink(){ return location.origin + location.pathname + '#' + makeCode(); }
+$('tLink').onclick = () => {
+  const url = tabletLink();
+  SND.click();
+  modal(box => box.append(h('h3', {}, '태블릿용 주소'), h('textarea', {class:'code-area', readonly:true, id:'linkOut', rows:'4'}, url),
+    h('p', {class:'small-note'}, '학급 알림(클래스팅·하이클래스 등)에 붙여 넣고, 모둠 태블릿에서 이 주소를 눌러 열어요. 주소가 길어도 괜찮아요.'),
+    h('div', {class:'row', style:'justify-content:center'},
+      h('button', {type:'button', class:'itda-btn small', id:'linkCopy', onclick(){ try { navigator.clipboard.writeText(url).then(() => toast('주소를 복사했어요'), () => fallbackCopy(url)); } catch(e){ fallbackCopy(url); } }}, '복사하기'),
+      h('button', {type:'button', class:'itda-btn itda-btn--light small', onclick: closeModal}, '닫기'))));
+  try { navigator.clipboard.writeText(url).then(() => toast('주소를 복사했어요'), () => {}); } catch(e){}
+};
 $('tMake').onclick = () => {
   const code = makeCode();
   modal(box => box.append(h('h3', {}, '자료 코드'), h('textarea', {class:'code-area', readonly:true, id:'codeOut', rows:'5'}, code),
@@ -1631,7 +1645,7 @@ loadS();
 (function fromHash(){ const t = decodeURIComponent(location.hash.slice(1)); if (!t) return; const o = parseCode(t); if (o){ S = o; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} setTimeout(() => toast('자료 코드대로 식단을 맞췄어요'), 400); } })();
 document.addEventListener('pointerdown', () => ac(), {once:true});
 if (new URLSearchParams(location.search).get('check')==='1') go('check'); else go('home');
-window.DBG = {items, graphs, answerCells, confirmCode, readConfirm, makeCode, parseCode, go, get W(){ return W; }, get S(){ return S; }, startWork, pictoCount, bearing, renderWork, BD};
+window.DBG = {tabletLink, items, graphs, answerCells, confirmCode, readConfirm, makeCode, parseCode, go, get W(){ return W; }, get S(){ return S; }, startWork, pictoCount, bearing, renderWork, BD};
 </script>
 </body>
 </html>
