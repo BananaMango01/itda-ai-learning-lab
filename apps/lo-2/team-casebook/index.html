@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>모둠 수사 수첩 | 시장 탐정단의 그래프 수사 일지 | 잇:다 AI 러닝랩</title>
-<link rel="icon" href="../../_shared/brand/itda-mark.webp">
+<link rel="icon" href="data:image/webp;base64,UklGRl4EAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSL0BAAABoLNt22G93tD9PDOxbdu2bdsdq6+MbScVOzupnLS2bdvJzFrv+97R3u9ExATg/2sYhqEicVH8U5NSoNzYJUsnloNIIoq8a76Q5KdZEElApMgpujiOYseNUPESDQ/xp3HWMh0xA4FXgDGMLZ1limn7oSTUR/SEizipsttV9AIjZiD0UJT+zhQXteHhtjcYuc1Qr+bGGUtakjbFA/BV1DcuzeVd3PFWlxi5nRAPQZ6XLmZGGbu/+Cn+5BSEHgiwlrF1xjJFY35UgvqolP/A2DlraSIugMJb0SemMSY2jnuzqPghQLsLxpD246wQgiRDtLbu6mJuhQgSDYKe5MkVXBaESFYkzx2SUW3RhBQl3jKVMj0QJCNBtl38bGL7tiI0kRDT+HWvu/+Ju7NnkgQUI7+a/Tv4cKPlMgR+Krk+kf2W82JTmo+9EHoFWER7qeh5/qw5hZZdEHoEGMQU2+Mj0zXwhulbrSD/S9HhXcyDWQo8dnFrGfgl4rdG0P8TYBP5JA+6M+Z4YB4thyL8P4rmL34OAyqnDAcizLnx8eIsAs8SVaDIfoevykKBbPBWQCAoM7QiBCJQL4ji3wIAgv8GAFZQOCB6AgAAMA0AnQEqIAAgAD5NHopEIqGhGAYAKATEtgBOmXG9rHAa9GAXUkEAzwDrAPQA8sf9jPgm/ar9tPZ1o6OO1WAoATvLnkcyz0d/y/cC/lH9a/3HXr9B39UGuf+JaBdgL1FrmO+PREQnbIJ9nn/J0mL/kuUAAP7/8Sz8QIh39xFxRnaX3rN4V+eiVxvPSyobRBy/5ozv/X4Az2f9Fcpm3ezjzaAvyuSbch8x+ykjtzYoUFkt14fgBS8g7dbYelFAQod5KTJ6nW4ptPRoJOkPfvtVfm+cx8FPBAz3VvG9vhf/h/CPBzR3gOnC+q3YDYBW9L6rPNAfxQKufnd63vXx1iDpb0iPSC26fUt1qP/qthzB5W4D5agxyVd9W+nYhIMG+IC/K1fv/p8NnoPnRWMd0h6iFH7XaSHtbMV6XC+Jb5hEwNt/ZJ9pmDE40s3++plZttzC/EZo0p0v3SbCVCsfJh0BtHaHfD5AOqR+xsmtZdDd2tfIq9fcaf4/h3gpE0l0838uS/hEav61Nhtb5a/+T6MDX7k0WU8QdrvOoDDZ8PyBz1xKRXKrGsfAkYUKxL4oHMBXQwBGufwX+4LnN1nyklXa1Wc3gWcV3kMY5AiXSN2co+Sex9BmlEVrKOWvzz4Z8ZvjIpEZ1+QT/qu+I6fJ87r9+H4/7XX9//mwoBqyueyBgP4asvPw/+kAIytl5+sv4eXVtW2n/AKocYTbBw2+DkLR/jfSNS2sk7V3cOS5g2UCiYdWIiGCtGuE43SX09rQ9iecsfCmAuPFYKoBnXHG/jcaQPjgTdgmxkOwq/4dOShZ551X3Rl2Skh2/K33fun6gMtpnZ08cEJ1MAAAAA==">
 <link rel="stylesheet" href="../../_shared/itda-base.css">
 <style>
 /* ================= 색과 기본 판 (증거 분류함·수사판과 같은 세트) ================= */
@@ -250,7 +250,7 @@ table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--f
 .skip{position:fixed;right:clamp(8px,1vw,40px);bottom:clamp(4px,.5vw,20px);z-index:40;appearance:none;border:2px dashed #b9a274;background:rgb(255 251 238/.92);color:#5b4a2e;border-radius:999px;padding:.1em .9em;min-height:48px;font-size:var(--fs-small);font-weight:600;cursor:pointer}
 .ph{display:grid;place-items:center;background:color-mix(in srgb,var(--brown) 30%,#fff);border-radius:999px;color:var(--ink);font-size:12px;font-weight:600}
 
-@media (max-width:1200px){
+@media (max-width:1000px){
   .result,.tblwrap,.gwrap{grid-template-columns:1fr}
 }
 @media (max-width:900px){ .start{grid-template-columns:1fr} }
@@ -272,6 +272,10 @@ table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--f
   .screen.enter,.stamp-wrap.thump,.receipt{animation:fade .4s both!important;animation-duration:.4s!important}
   @keyframes fade{from{opacity:0}}
 }
+
+/* 화면 안에 내용과 아래쪽 단추가 함께 들어가도록 맞춘다. */
+.screen,.page{padding-bottom:12px;min-height:0}
+.screen:has(.home){padding-bottom:12px}
 </style>
 </head>
 <body class="itda-app">
@@ -387,7 +391,7 @@ $('#skip').onclick=()=>{ SND.click(); skipFn&&skipFn(); };
 function stampStep(k){ S.done[k]=true; renderStamps(); const i=STEPS.findIndex(s=>s.k===k); const r=$('#stamps').children[i]; const sw=r&&r.querySelector('.stamp-wrap'); if(sw) sw.classList.add('thump'); later(thud, RM.matches?0:260); }
 function head(title, roleIdx){
   const roles=(roleIdx||[]).map(i=>ROLES[i]);
-  return `<div class="head"><h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-D.webp" alt="D 짓다 단계"><span class="itda-chip">6차시</span> ${title}</h2>
+  return `<div class="head"><h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-D.webp" alt="짓다 단계"><span class="itda-chip">6차시</span> ${title}</h2>
     ${S.group?`<span class="note">모둠 ${S.group} · 골목 ${S.alley}</span>`:''}</div>
     <div class="turnbar">${roles.length?`<span class="turn">${roles.map(r=>img(r.img)).join('')}지금은 ${roles.map(r=>r.n).join('·')} 담당 차례!</span>`:''}</div>`;
 }
@@ -537,7 +541,7 @@ function noteStep(){
   S.step=4; const top=ALLEY_TOP[S.alley];
   const el=h(`<section>${head('4단계 · 수사 쪽지',[0,1,2,3])}
     <div class="card notecard"><span class="clip"></span>
-      <p class="sent">우리 골목에서 가장 많은 것은 <span class="blank" id="b1">${S.top?KINDS[S.top].name:'　'}</span>${S.top&&jong(KINDS[S.top].name)?'이':'이'}에요.</p>
+      <p class="sent">우리 골목에서 가장 많은 것은 <span class="blank" id="b1">${S.top?KINDS[S.top].name:'　'}</span>이에요.</p>
       <div class="opts" id="o1">${KO.map(k=>`<button class="opt" type="button" data-k="${k}" style="--c:${KINDS[k].c}">${itemImg(BY_KIND[k][0])}${KINDS[k].name}</button>`).join('')}</div>
       <div id="s2" ${S.top?'':'hidden'}><p class="sent">그래서 우리는 <span class="blank" id="b2">${S.shop?KINDS[S.shop].shop:'　'}</span>를 열고 싶어요.</p>
         <div class="opts" id="o2">${KO.map(k=>`<button class="opt" type="button" data-k="${k}" style="--c:${KINDS[k].c}">${img('shop-'+(KO.indexOf(k)+1))}${KINDS[k].shop}</button>`).join('')}</div></div>
@@ -592,8 +596,51 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('selectstart',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{ if(e.touches.length>1) e.preventDefault(); },{passive:false});
+// 화면을 바꾸거나 내용이 늘어날 때, 맨 위 띠 아래에 한 화면으로 맞춘다.
+function fitScreen(){
+  const page=stage.firstElementChild;
+  if(!page) return;
+  const available=innerHeight-stage.getBoundingClientRect().top-window.scrollY;
+  const bottom=$('#skip').hidden?12:$('#skip').offsetHeight+14;
+  page.style.width='100vw';
+  page.style.zoom=1;
+  const scale=Math.floor(100*(available-bottom)/Math.max(1,page.offsetHeight))/100;
+  page.style.zoom=Math.min(1,Math.max(.4,scale));
+  page.style.marginInline='auto';
+}
+const fitObserver=new ResizeObserver(fitScreen);
+fitObserver.observe(stage);
+new MutationObserver(fitScreen).observe(stage,{childList:true,subtree:true});
+window.addEventListener('resize',fitScreen);
+
 window.__itda={get S(){return S}, ALLEYS, ALLEY_TOP, checkAlleys, alleyItems, codeOf};
-loadOrder().then(start);
+// 첫 화면을 열기 전에 다음 단계에서 쓸 그림과 글꼴도 불러온다.
+const preparedImages=[];
+async function prepare(){
+  await loadOrder();
+  const commonPictures=[
+    'basket-empty', 'item-apple', 'item-bracken', 'item-cabbage', 'item-croaker',
+    'item-hangwa', 'item-mackerel', 'item-pear', 'item-persimmon', 'item-radish',
+    'item-shrimp', 'item-sikhye', 'item-songpyeon', 'item-spinach', 'item-squid',
+    'item-tangerine', 'item-yakgwa', 'key', 'market-map', 'medal-bronze',
+    'medal-gold', 'medal-silver', 'momo-basic', 'momo-clap', 'momo-curious',
+    'momo-happy', 'role-basket', 'role-graph', 'role-read', 'role-table',
+    'shop-1', 'shop-2', 'shop-3', 'shop-4', 'shop-5',
+    'shop-6', 'stamp-count', 'stamp-crown', 'stamp-diff', 'stamp-done',
+    'stamp-same', 'stamp-sort', 'stamp-switch', 'stamp-trap',
+  ];
+  const sharedPictures=[
+    '../../_shared/brand/itda-D.webp', '../../_shared/brand/itda-lockup-light.webp', '../../_shared/ui/icon-check.webp', '../../_shared/ui/icon-home.webp',
+    '../../_shared/ui/icon-next.webp', '../../_shared/ui/icon-sound-off.webp', '../../_shared/ui/icon-sound-on.webp',
+  ];
+  const names=new Set([...commonPictures,...Object.keys(ADDED)]);
+  const pics=[...[...names].filter(name=>!(name in ADDED)||ADDED[name]).map(name=>A+name+'.webp'),...sharedPictures];
+  await Promise.allSettled([
+    ...pics.map(src=>{ const pic=new Image(); preparedImages.push(pic); pic.src=src; return pic.decode(); }),
+    ...['400 24px Pretendard','600 24px Pretendard','800 24px Pretendard','600 24px Paperlogy','800 24px Paperlogy','400 24px Jua'].map(font=>document.fonts.load(font)),
+  ]);
+}
+prepare().then(start);
 </script>
 </body>
 </html>
