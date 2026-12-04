@@ -244,7 +244,7 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
 .kp-keys button:active{transform:translateY(4px);box-shadow:0 2px 0 #c9dcb3}
 .kp-keys button.fn{background:#eaf3df;font-size:var(--fs-body)}
 .kp-err{color:#b3401c;font-weight:800;margin:0;min-height:1.4em;font-size:var(--fs-body)}
-.pic-grid{display:grid;grid-template-columns:repeat(4,clamp(110px,9vw,330px));gap:var(--sp-1)}
+.pic-grid{display:grid;grid-template-columns:repeat(6,clamp(96px,7.6vw,300px));gap:var(--sp-1)}
 .pic-grid button{background:#fff;border:0;border-radius:var(--r-m);box-shadow:0 4px 0 #d9e6c8;padding:6px;cursor:pointer;font-weight:800;font-size:var(--fs-body);color:var(--ink)}
 .pic-grid button img,.pic-grid button .ph,.check-grid .ph{width:100%;aspect-ratio:1;object-fit:contain}
 .home-foods .ph{height:100%;width:auto;margin:auto}
@@ -494,7 +494,7 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
         <h3>대결 방식(처음 고른 값)</h3>
         <div class="row" id="tMode"></div>
         <h3>자료 코드</h3>
-        <p class="small-note">웹앱 ② 「거리 막대 직접 그리기」와 같은 규칙이에요. 모둠 태블릿에도 이 코드를 넣으면 칠판과 같은 재료로 짐작해요.</p>
+        <p class="small-note">모둠 태블릿에도 이 코드를 넣으면 칠판과 같은 재료로 짐작해요. 웹앱 ② 「거리 막대 직접 그리기」는 모둠마다 다른 식단을 따로 쓰니 이 코드를 넣지 않아도 돼요.</p>
         <div class="row">
           <button class="itda-btn small" type="button" id="tMake">자료 코드 만들기</button>
           <button class="itda-btn orange small" type="button" id="tLoad">자료 코드 넣기</button>
@@ -533,7 +533,13 @@ const PICS = [null,
   ['바나나','food-banana'],['포도','food-grape'],['사과','food-apple'],['배추','food-cabbage'],
   ['고등어','food-mackerel'],['소고기','food-beef'],['돼지고기','food-pork'],['닭고기','food-chicken'],
   ['양파','food-onion'],['당근','food-carrot'],['두부','food-tofu'],['버섯','food-mushroom'],
-  ['명태','food-pollock']];
+  ['명태','food-pollock'],
+  // 18~36: 웹앱 ② 모둠 식단용으로 더한 번호(두 앱이 같은 번호를 씀)
+  ['시금치','food-spinach'],['단감','food-sweet-persimmon'],['미나리','food-minari'],['김','food-laver'],
+  ['키위','food-kiwi'],['오징어','food-squid'],['새우','food-shrimp'],['대파','food-green-onion'],
+  ['파인애플','food-pineapple'],['보리','food-barley'],['팥','food-red-bean'],['오리고기','food-duck'],
+  ['상추','food-lettuce'],['콩','food-soybean'],['파래','food-parae'],['옥수수','food-corn'],
+  ['연어','food-salmon'],['토마토','food-tomato'],['딸기','food-strawberry']];
 // 원산지 23곳: 번호 → [화면 이름, 위도, 경도, 구분]
 const ORIG = [null,
   ['부산 강서구',35.21,128.97,'국내'],['부산 기장군',35.24,129.22,'국내'],['경남 김해',35.23,128.89,'국내'],
@@ -544,7 +550,15 @@ const ORIG = [null,
   ['필리핀',14.60,121.00,'외국'],['칠레',-33.45,-70.67,'외국'],['미국(캘리포니아)',36.78,-119.42,'외국'],
   ['호주',-35.28,149.13,'외국'],['뉴질랜드',-41.29,174.78,'외국'],['노르웨이',59.91,10.75,'외국'],
   ['중국(산둥)',36.65,117.12,'외국'],['베트남',21.03,105.85,'외국'],['태국',13.76,100.50,'외국'],
-  ['러시아(극동)',43.12,131.89,'외국']];
+  ['러시아(극동)',43.12,131.89,'외국'],
+  // 25~35: 웹앱 ② 모둠 식단용으로 더한 번호(두 앱이 같은 번호를 씀)
+  ['경남 남해',34.84,127.89,'국내'],['경북 울릉',37.48,130.90,'국내'],['코스타리카',9.93,-84.09,'외국'],
+  ['중국(헤이룽장)',45.75,126.63,'외국'],['충북 음성',36.94,127.69,'국내'],['미국(아이오와)',41.59,-93.62,'외국'],
+  ['강원 홍천',37.69,127.89,'국내'],['브라질',-23.55,-46.63,'외국'],['부산 사하구',35.05,128.97,'국내'],
+  ['경북 청도',35.65,128.73,'국내'],['충남 부여',36.28,126.91,'국내']];
+// 지도 자료(1:50m) 해안선이 거칠어 바다에 찍히는 바닷가 원산지는 한반도 지도에서만 가장 가까운 해안 안쪽에 표시(거리 계산은 원래 좌표)
+const MAP_SHOW = {33:[35.113, 128.967]};   // 33 부산 사하구 (35.05, 128.97)
+const showLL = (L, it) => L.kind==='k' && MAP_SHOW[it.o] || [it.lat, it.lon];
 // 학교 위치 16곳(구청 근처 어림 좌표), 00 = 직접 입력
 const SCHOOLS = [['직접 입력',null,null],
   ['중구',35.106,129.032],['서구',35.098,129.024],['동구',35.13,129.04],['영도구',35.091,129.068],
@@ -632,7 +646,7 @@ function items(){
 const josa = w => { const c = w.charCodeAt(w.length-1) - 0xAC00; return c>=0 && c<11172 && c%28 ? '이' : '가'; };
 const kmText = it => it.known ? '약 ' + comma(it.km) + 'km' : '지역을 몰라요';
 
-/* ===== 자료 코드 (웹앱 ②와 같은 규칙) ===== */
+/* ===== 자료 코드 (FM 코드. 웹앱 ②도 읽을 수 있음 → 6모둠 모두 같은 재료 목록) ===== */
 function makeCode(o=S){
   let head = pad(o.school, 2);
   if (o.school===0) head += pad(Math.round(o.lat*100), 4) + pad(Math.round(o.lon*100), 5);
@@ -782,7 +796,7 @@ function svgFood(file, name){
   return g;
 }
 function originPin(L, it, color){
-  const [x,y] = L.proj(it.lat, it.lon);
+  const [x,y] = L.proj(...showLL(L, it));
   const k = L.kind==='k' ? 1 : .8;
   const g = s('g', {transform:`translate(${x} ${y}) scale(${k})`});
   g.innerHTML = `<circle r="8" fill="${color}" stroke="#fff" stroke-width="3"/>`;
@@ -792,7 +806,7 @@ function originPin(L, it, color){
 // 길 모양: 한반도는 곧은 길, 세계는 대권(지구 위 가장 짧은 길)을 따라 굽은 길
 function routeD(L, it){
   const [sla, slo] = schoolLL();
-  if (L.kind==='k'){ const a = L.proj(it.lat,it.lon), b = L.proj(sla,slo); return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`; }
+  if (L.kind==='k'){ const a = L.proj(...showLL(L, it)), b = L.proj(sla,slo); return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`; }
   const r = Math.PI/180, v = (la,lo) => [Math.cos(la*r)*Math.cos(lo*r), Math.cos(la*r)*Math.sin(lo*r), Math.sin(la*r)];
   const p = v(it.lat,it.lon), q = v(sla,slo);
   const om = Math.acos(Math.min(1, p[0]*q[0]+p[1]*q[1]+p[2]*q[2]));
@@ -875,7 +889,7 @@ const kindFor = list => list.some(it => it.known && it.km>600) ? 'w' : 'k';
 // 세계 지도에서 원산지 나라를 조금 진하게
 function markCountry(L, it){
   if (L.kind!=='w') return;
-  const iso = {15:'PHL',16:'CHL',17:'USA',18:'AUS',19:'NZL',20:'NOR',21:'CHN',22:'VNM',23:'THA',24:'RUS'}[it.o];
+  const iso = {15:'PHL',16:'CHL',17:'USA',18:'AUS',19:'NZL',20:'NOR',21:'CHN',22:'VNM',23:'THA',24:'RUS',27:'CRI',28:'CHN',30:'USA',32:'BRA'}[it.o];
   L.svg.querySelectorAll(`[data-iso="${iso}"]`).forEach(p => p.setAttribute('fill', '#FCE3BF'));
 }
 
@@ -1299,7 +1313,7 @@ function renderScale(){
   $('scInput').textContent = C.val ? C.val : '(　　)';
   $('scLay').hidden = C.laid; $('scBackStrip').hidden = !C.laid;
   if (C.it){
-    const [x,y] = L.proj(C.it.lat, C.it.lon);
+    const [x,y] = L.proj(...showLL(L, C.it));
     const g = s('g', {transform:`translate(${x} ${y})`}); g.innerHTML = '<circle r="8" fill="#4F8A3C" stroke="#fff" stroke-width="3"/>';
     g.append(svgFood(C.it.file, C.it.name));
     L.pins.append(g);
@@ -1424,7 +1438,7 @@ $('tMake').onclick = () => {
   const code = makeCode();
   modal(box => {
     box.append(h('h3', {}, '자료 코드'), h('p', {class:'code-big', style:'font-size:clamp(30px,3.2vw,130px)', id:'codeOut'}, code),
-      h('p', {class:'small-note'}, '웹앱 ② 「거리 막대 직접 그리기」의 [자료 코드 넣기]에 넣어요. 모둠 태블릿에서는 주소 끝에 #' + code + ' 를 붙여 열어도 돼요.'),
+      h('p', {class:'small-note'}, '모둠 태블릿에서는 주소 끝에 #' + code + ' 를 붙여 열면 칠판과 같은 재료가 돼요. 웹앱 ②에 넣으면 모둠별 식단 대신 6모둠 모두 이 재료 목록이 되니, 그렇게 쓰고 싶을 때만 넣어요.'),
       h('div', {class:'row', style:'justify-content:center'},
         h('button', {type:'button', class:'itda-btn small', onclick(){
           const done = () => toast('복사했어요');
