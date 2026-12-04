@@ -494,7 +494,7 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
         <h3>대결 방식(처음 고른 값)</h3>
         <div class="row" id="tMode"></div>
         <h3>자료 코드</h3>
-        <p class="small-note">웹앱 ② 「거리 막대 직접 그리기」와 같은 규칙이에요. 모둠 태블릿에도 이 코드를 넣으면 칠판과 같은 재료로 짐작해요.</p>
+        <p class="small-note">모둠 태블릿에도 이 코드를 넣으면 칠판과 같은 재료로 짐작해요. 웹앱 ② 「거리 막대 직접 그리기」는 모둠마다 다른 식단을 따로 쓰니 이 코드를 넣지 않아도 돼요.</p>
         <div class="row">
           <button class="itda-btn small" type="button" id="tMake">자료 코드 만들기</button>
           <button class="itda-btn orange small" type="button" id="tLoad">자료 코드 넣기</button>
@@ -632,7 +632,7 @@ function items(){
 const josa = w => { const c = w.charCodeAt(w.length-1) - 0xAC00; return c>=0 && c<11172 && c%28 ? '이' : '가'; };
 const kmText = it => it.known ? '약 ' + comma(it.km) + 'km' : '지역을 몰라요';
 
-/* ===== 자료 코드 (웹앱 ②와 같은 규칙) ===== */
+/* ===== 자료 코드 (FM 코드. 웹앱 ②도 읽을 수 있음 → 6모둠 모두 같은 재료 목록) ===== */
 function makeCode(o=S){
   let head = pad(o.school, 2);
   if (o.school===0) head += pad(Math.round(o.lat*100), 4) + pad(Math.round(o.lon*100), 5);
@@ -1424,7 +1424,7 @@ $('tMake').onclick = () => {
   const code = makeCode();
   modal(box => {
     box.append(h('h3', {}, '자료 코드'), h('p', {class:'code-big', style:'font-size:clamp(30px,3.2vw,130px)', id:'codeOut'}, code),
-      h('p', {class:'small-note'}, '웹앱 ② 「거리 막대 직접 그리기」의 [자료 코드 넣기]에 넣어요. 모둠 태블릿에서는 주소 끝에 #' + code + ' 를 붙여 열어도 돼요.'),
+      h('p', {class:'small-note'}, '모둠 태블릿에서는 주소 끝에 #' + code + ' 를 붙여 열면 칠판과 같은 재료가 돼요. 웹앱 ②에 넣으면 모둠별 식단 대신 6모둠 모두 이 재료 목록이 되니, 그렇게 쓰고 싶을 때만 넣어요.'),
       h('div', {class:'row', style:'justify-content:center'},
         h('button', {type:'button', class:'itda-btn small', onclick(){
           const done = () => toast('복사했어요');

@@ -1131,7 +1131,7 @@ function spread(labels, minY, maxY){
   for (const side of [-1, 1]){
     const L = labels.filter(l => l.side===side).sort((a,b) => a.y - b.y);
     for (let pass=0; pass<4; pass++){
-      for (let i=1; i<L.length; i++){ const a = L[i-1], b = L[i]; if (b.y < a.y + a.h + 4) b.y = a.y + a.h + 4; }
+      for (let i=1; i<L.length; i++){ const a = L[i-1], b = L[i]; if (b.y < a.y + a.h + 10) b.y = a.y + a.h + 10; }
       const last = L[L.length-1]; if (last && last.y + last.h > maxY){ const over = last.y + last.h - maxY; for (const l of L) l.y -= over; }
       for (let i=0; i<L.length; i++) if (L[i].y < minY) L[i].y = minY;
     }
@@ -1170,12 +1170,13 @@ function viewTarget(list, multi){
     const v = 10**(k+1);
     return {text:comma(v) + 'km', y:cy - rr(v) + 8, halfWidth:48 + k*12};
   });
+  const ringG = s('g');   // 고리 글자는 화살표 위에 그려서 가려지지 않게
   for (const ring of rings){
-    svg.append(stext({x:cx, y:ring.y, 'text-anchor':'middle', 'font-size':32, 'font-weight':800, fill:'#33602a', class:'halo'}, ring.text));
+    ringG.append(stext({x:cx, y:ring.y, 'text-anchor':'middle', 'font-size':32, 'font-weight':800, fill:'#33602a', class:'halo'}, ring.text));
   }
   svg.append(stext({x: cx + 100, y: 43, 'text-anchor':'middle', 'font-size':30, 'font-weight':800, fill:'#1F3D17'}, '북쪽'), s('path', {d:`M${cx + 55} 25 l-9 13 h18z`, fill:'#1F3D17'}));
   const layer = s('g'), top = s('g');
-  svg.append(layer);
+  svg.append(layer, ringG);
   svg.append(schoolSvg(cx, cy + 6, 1), stext({x:cx, y:cy + 50, 'text-anchor':'middle', 'font-size':30, 'font-weight':800, fill:'#1F3D17', class:'halo'}, '우리 학교'));
   svg.append(top);
   const steps = [];
@@ -1232,21 +1233,20 @@ function viewTarget(list, multi){
     const ride = s('image', {href: A + (it.abroad ? 'ride-ship' : 'ride-truck') + '.webp', width:54, height:36, x: sx + (x-sx)*.55 - 27, y: sy + (y-sy)*.55 - 26});
     layer.append(path);
     const side = x >= cx ? 1 : -1;
-    const lab = {it, x: side>0 ? Math.max(x+14, cx+100) : Math.min(x-14, cx-100), y: y - 44, w: 418, h: 88, side, px:x, py:y, col, extra:[head, ride]};
+    const lab = {it, x: side>0 ? Math.max(x+14, cx+100) : Math.min(x-14, cx-100), y: y - 42, w: 450, h: 84, side, px:x, py:y, col, extra:[head, ride]};
     labels.push(lab);
   }
   spread(labels, 8, VH - 8);
   for (const l of labels){
     const g = s('g', {class:'tlabel'});
-    if (Math.abs(l.y + 44 - l.py) > 8 || Math.abs(l.x - l.px) > 20) g.append(s('line', {x1:l.px, y1:l.py, x2:l.x, y2:l.y + 44, stroke:l.col, 'stroke-width':2, 'stroke-dasharray':'4 4'}));
+    if (Math.abs(l.y + 42 - l.py) > 8 || Math.abs(l.x - l.px) > 20) g.append(s('line', {x1:l.px, y1:l.py, x2:l.x, y2:l.y + 42, stroke:l.col, 'stroke-width':2, 'stroke-dasharray':'4 4'}));
     if (l.side<0 && l.x - l.w < 4) l.x = l.w + 4;
     if (l.side>0 && l.x + l.w > VW - 4) l.x = VW - 4 - l.w;
     const tx = l.side>0 ? l.x + 68 : l.x - 68, anchor = l.side>0 ? 'start' : 'end';
     g.append(s('rect', {x: l.side>0 ? l.x - 4 : l.x - l.w + 4, y: l.y - 2, width: l.w, height: l.h, rx:12, fill:'#fff', opacity:.86}));
-    g.append(foodImg(l.it.file, l.side>0 ? l.x : l.x - 62, l.y + 6, 62, l.it.name));
-    g.append(stext({x:tx, y:l.y + 27, 'text-anchor':anchor, 'font-size':32, 'font-weight':800, fill:'#1F3D17'}, `${l.it.name} · 약 ${comma(l.it.km)}km`));
-    g.append(stext({x:tx, y:l.y + 55, 'text-anchor':anchor, 'font-size':30, 'font-weight':700, fill:'#4b5a44'}, l.it.origin));
-    if (l.it.menu) g.append(stext({x:tx, y:l.y + 82, 'text-anchor':anchor, 'font-size':30, 'font-weight':600, fill:'#4b5a44'}, l.it.menu));
+    g.append(foodImg(l.it.file, l.side>0 ? l.x : l.x - 62, l.y + 11, 62, l.it.name));
+    g.append(stext({x:tx, y:l.y + 34, 'text-anchor':anchor, 'font-size':32, 'font-weight':800, fill:'#1F3D17'}, `${l.it.name} · 약 ${comma(l.it.km)}km`));
+    g.append(stext({x:tx, y:l.y + 70, 'text-anchor':anchor, 'font-size':26, 'font-weight':700, fill:'#4b5a44'}, l.it.origin + (l.it.menu ? ' · ' + l.it.menu : '')));
     top.append(g, ...l.extra);
     steps.push({path: layer.querySelector(`[data-name="${l.it.name}"]`), show:[g, ...l.extra]});
   }
