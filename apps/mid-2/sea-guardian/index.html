@@ -380,7 +380,7 @@ textarea:focus,input:focus{outline:4px solid var(--sc);outline-offset:2px}
       <div class="s5-left">
         <div class="head" style="background:rgb(255 255 255/.85);border-radius:var(--r-l);padding:4px 14px">
           <h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-A.webp" alt="A 잇다"><span class="itda-chip">10차시</span>오늘의 약속</h2>
-          <button class="itda-btn light small" id="btnSize" type="button" style="margin:4px 0">우리 반 25명</button>
+          <button class="itda-btn light small" id="btnSize" type="button" style="margin:4px 0">우리 반 22명</button>
         </div>
         <div class="count"><small>우리 반 약속</small><b id="cnt">0</b><small style="display:inline">개</small></div>
         <div class="bubbles" id="bubbles"></div>
@@ -840,7 +840,7 @@ onEnter[4] = () => { renderRelay(); renderCards(); };
 /* ================= 5단계 오늘의 약속 ================= */
 const PRESET = ['급식 시간에 빨대 쓰지 않기', '개인 컵 쓰기', '분리배출하기', '바닷가 쓰레기 되가져가기'];
 // 우리 반 인원 = 번호판 끝 번호 = 바다가 다 맑아지는 약속 수 (선생님이 10~30 사이로 정함)
-let classSize = +load(KEY.n, 25); if (!(classSize >= 10 && classSize <= 30)) classSize = 25;
+let classSize = +load(KEY.n, 22); if (!(classSize >= 10 && classSize <= 30)) classSize = 22;
 let promises = load(KEY.p, []); if (!Array.isArray(promises)) promises = [];
 // 같은 번호가 두 번 들어가 있으면 나중 것만 남김
 promises = promises.filter((P, i, a) => P && P.no && a.map(Q => Q && Q.no).lastIndexOf(P.no) === i);
