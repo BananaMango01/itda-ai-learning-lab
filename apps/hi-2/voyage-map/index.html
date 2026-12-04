@@ -198,12 +198,18 @@ button{font:inherit}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 
 /* ---------- 3단계 수평선 ---------- */
+/* Keep the painted horizon fixed through object-fit cropping and zoom. */
+#s3{--horizon:41.2%}
 #s3 .zoom{position:absolute;inset:0;overflow:hidden}
-#s3 .zoom img.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:83% 40%;transition:transform 5s cubic-bezier(.4,0,.2,1)}
-#s3.reveal .zoom img.sky{transform:translateX(var(--zx,0)) scale(1.7)}
-#s3 .rise{position:absolute;overflow:hidden;pointer-events:none}
-#s3 .rise img{position:absolute;left:0;bottom:-6%;width:100%;height:auto;transform:translateY(100%);opacity:0;transition:transform 3.2s 1.8s cubic-bezier(.2,.8,.2,1),opacity 2s 1.8s}
-#s3.reveal .rise img{transform:translateY(0);opacity:1}
+#s3 .zoom img.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:83% var(--horizon);transform-origin:83% var(--horizon);transition:transform 5s cubic-bezier(.4,0,.2,1)}
+#s3.reveal .zoom img.sky{transform:scale(1.12)}
+/* The visible foam ends at row 752 of the 900px transparent image. */
+#s3 .rise{position:absolute;left:75%;top:var(--horizon);width:42%;transform:translate(-50%,-83.56%);pointer-events:none}
+#s3 .rise img{display:block;width:100%;height:auto;transform-origin:50% 83.56%;
+  transform:scale(.92);opacity:0;filter:blur(3px);
+  transition:transform 3.2s 1.2s ease-out,opacity 3.2s 1.2s ease-out,filter 3.2s 1.2s ease-out}
+#s3.reveal .rise img{transform:scale(1);opacity:1;filter:none}
 #s3 .mist{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 30% at 80% 42%,rgb(255 255 255/.85),rgb(255 255 255/0) 70%);transition:opacity 4s 1s}
 #s3.reveal .mist{opacity:0}
 #s3 .text{position:absolute;left:clamp(12px,2vw,64px);top:clamp(12px,2vw,64px);width:min(44%,900px)}
@@ -338,6 +344,7 @@ button{font:inherit}
 }
 @media (prefers-reduced-motion:reduce){
   .ripples,.flock,.rays{display:none}
+  #s3 .zoom img.sky,#s3 .rise img,#s3 .mist{transition:none}
 }
 </style>
 </head>
@@ -552,11 +559,14 @@ function addStar(i, k = 1) { S.stars[i] += k; renderScore(i); play('pop'); }
 /* ================= 화면 이동 ================= */
 const enter = {};
 let leaveFn = null;
+let screenVisit = 0;
 function go(n) {
+  screenVisit++;
   if (leaveFn) { try { leaveFn(); } catch (e) {} leaveFn = null; }
   S.step = n; $$('.screen').forEach(s => s.classList.remove('on'));
   const scr = n === 0 ? $('#home') : $('#s' + n); scr.classList.add('on');
   $('#dock').innerHTML = ''; guide(true); $('#bubble').textContent = '';
+  clearTimeout(gullTimer); $('#gullImg').src = GULL.basic;
   $('#credit').hidden = !(n === 1 || n === 2 || n === 4 || n === 5);
   renderSteps();
   if (enter[n]) enter[n]();
@@ -698,6 +708,7 @@ enter[2] = () => {
   s2group(body);
 };
 function s2solo(body) {
+  const visit = screenVisit;
   const lay = el('div', { class: 'layout' }); body.append(lay);
   const side = el('div', { class: 'side layer-in' }), chart = el('div', { class: 'chart layer-in slow' }); lay.append(side, chart);
   const map = makeSeaMap(chart);
@@ -712,8 +723,13 @@ function s2solo(body) {
       map.routesG.innerHTML = ''; const R = DATA.map.routes[k];
       const r1 = sv('path', { class: 'route', d: toD(R.leg1) }), r2 = sv('path', { class: 'route', d: toD(R.leg2) }); map.routesG.append(r1, r2);
       play('horn'); say(`${HARBORS[k]} 항구를 거쳐 울릉도로 가요. 뿌우~!`);
-      await sailAlong(map, R.leg1, 3200, r1); play('wave'); await sleep(350);
-      await sailAlong(map, R.leg2, 3400, r2); play('horn');
+      await sailAlong(map, R.leg1, 3200, r1);
+      if (visit !== screenVisit) return;
+      play('wave'); await sleep(350);
+      if (visit !== screenVisit) return;
+      await sailAlong(map, R.leg2, 3400, r2);
+      if (visit !== screenVisit) return;
+      play('horn');
       say('울릉도에 닿았어요! 다른 항구로도 가 볼까요?', 'happy'); busy = false;
       if (!S.done.has(2)) { await finishStep(2); }
     };
@@ -809,11 +825,11 @@ function showS2Result() {
 
 /* ================= 3단계 ================= */
 enter[3] = () => {
+  const visit = screenVisit;
   const s = $('#s3'); s.classList.remove('reveal');
   const t = $('#s3text');
   t.innerHTML = `<h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-D.webp" alt="3단계"><span class="itda-chip">3단계</span>울릉도에서 독도로</h2>
     <p class="itda-strong" style="margin:.3em 0">독도는 울릉도에서 87.4km 떨어져 있어요. 맑은 날에는 울릉도에서 독도가 보여요.</p>`;
-  placeRise();
   if (S.mode === 'group') {
     t.querySelector('p').hidden = true;
     const v = el('div', { class: 'vote' }, `<p class="label">울릉도에서 독도가 보일까요? 모둠마다 O나 X를 눌러요.</p>`);
@@ -823,26 +839,19 @@ enter[3] = () => {
       v.append(row); }
     t.append(v);
     say('수평선 너머를 잘 보세요. 독도가 보일까요?');
-    dockBtn('확인하기', 'check', async b => { b.remove(); t.querySelector('p').hidden = false; v.remove(); await reveal();
+    dockBtn('확인하기', 'check', async b => { b.remove(); t.querySelector('p').hidden = false; v.remove(); if (!await reveal(visit)) return;
       if (!S.s3starred) { S.s3starred = true; for (let i = 0; i < S.n; i++) if (S.votes[i] === 'O') addStar(i); }
-      say('보여요! O를 고른 모둠이 별을 받아요.', 'happy'); await finishStep(3); nextBtn(3); });
+      say('보여요! O를 고른 모둠이 별을 받아요.', 'happy'); await finishStep(3); if (visit === screenVisit) nextBtn(3); });
   } else {
     say('수평선 너머를 바라볼까요?');
-    dockBtn('수평선 바라보기', 'next', async b => { b.remove(); await reveal(); say('맑은 날에는 울릉도에서 독도가 보여요!', 'happy'); await finishStep(3); nextBtn(3); });
+    dockBtn('수평선 바라보기', 'next', async b => { b.remove(); if (!await reveal(visit)) return; say('맑은 날에는 울릉도에서 독도가 보여요!', 'happy'); await finishStep(3); if (visit === screenVisit) nextBtn(3); });
   }
 };
-function placeRise() {
-  const st = $('#stage').getBoundingClientRect(); const w = st.width, h = st.height;
-  const sc = Math.max(w / 1920, h / 1080), ox = (w - 1920 * sc) / 2, oy = (h - 1080 * sc) / 2;
-  const px = 1588 * sc + ox, py = 440 * sc + oy;
-  const sky = $('#s3 .sky'); sky.style.transformOrigin = `${px}px ${py}px`;
-  const tx = w * (w / h < 1 ? .5 : .66);  // 확대한 뒤 독도가 올 자리
-  sky.style.setProperty('--zx', (tx - px) + 'px');
-  const rw = Math.min(w * (w / h < 1 ? .9 : .5), 1500); const r = $('#s3 .rise');
-  r.style.left = (tx - rw / 2) + 'px'; r.style.width = rw + 'px'; r.style.top = (py - rw * .375) + 'px'; r.style.height = (rw * .375 + 4) + 'px';
+async function reveal(visit) {
+  play('wave', 4); $('#s3').classList.add('reveal'); await sleep(reduced ? 300 : 5200);
+  if (visit !== screenVisit) return false;
+  play('fanfare'); return true;
 }
-async function reveal() { play('wave', 4); $('#s3').classList.add('reveal'); await sleep(reduced ? 300 : 5200); play('fanfare'); }
-window.addEventListener('resize', () => { if (S.step === 3) placeRise(); });
 
 /* ================= 독도 그림 (위에서 본 모습) ================= */
 const DK = () => DATA.dokdo;
@@ -963,6 +972,7 @@ function panZoom(tm, base) {
   return { zoomIn() { const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.3); }, zoomOut() { const r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.3); }, reset() { flyTo(base[0] + base[2] / 2, base[1] + base[3] / 2, base[2]); }, flyTo };
 }
 function s4solo(body) {
+  const visit = screenVisit;
   const box = el('div', { class: 'board with-panel' }); body.append(box);
   const tm = makeTopMap(box); decorate(tm);
   const pz = panZoom(tm, VB4);
@@ -977,7 +987,15 @@ function s4solo(body) {
   const els = addMarkers(tm, async (t, g) => {
     play('click'); const [x, y] = DK().terr[t.k]; pz.flyTo(x, y, 520);
     $('#desc').textContent = t.text;
-    if (!s4.found.has(t.k)) { s4.found.add(t.k); markFound(g, t); play('pop'); update(); if (s4.found.size === 8) { await sleep(900); pz.reset(); await bigSeal('독도<br>탐사', '독도 탐사 도장', true); say('지형 8곳을 다 찾았어요! 탐사 도장을 받았어요.', 'happy'); await finishStep(4); afterAll(); } }
+    if (s4.found.has(t.k)) return;
+    s4.found.add(t.k); markFound(g, t); play('pop'); update();
+    if (s4.found.size !== 8) return;
+    await sleep(900);
+    if (visit !== screenVisit) return;
+    pz.reset(); await bigSeal('독도<br>탐사', '독도 탐사 도장', true);
+    if (visit !== screenVisit) return;
+    say('지형 8곳을 다 찾았어요! 탐사 도장을 받았어요.', 'happy');
+    await finishStep(4); if (visit === screenVisit) afterAll();
   }, true);
   const update = () => { $('#cnt').textContent = s4.found.size; $('#bar').style.width = (s4.found.size / 8 * 100) + '%'; };
   const afterAll = () => { $('#after').innerHTML = `<p style="display:flex;gap:10px;align-items:center;margin-top:.4em"><span class="mini-seal"><img src="assets/seal-blank.webp" alt=""><b>독도<br>탐사</b></span><b>활동지 ② 독도 탐사 수첩 1번에 지형 이름과 동도·서도 가운데 어디에 있는지 적어요.</b></p>`; };
@@ -1175,7 +1193,7 @@ $('#startGroup').onclick = () => { play('horn'); S.mode = 'group'; setGroups(S.n
 $('#modeSolo').onclick = () => { play('click'); S.mode = 'solo'; setGroups(4); S.mode = 'solo'; go(1); };
 $('#btnHome').onclick = () => { play('click'); go(0); };
 $('#btnFull').onclick = () => { play('click'); try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} };
-document.addEventListener('fullscreenchange', () => { $('#btnFull span').textContent = document.fullscreenElement ? '작게 보기' : '크게 보기'; setTimeout(() => { if (S.step === 3) placeRise(); }, 200); });
+document.addEventListener('fullscreenchange', () => { $('#btnFull span').textContent = document.fullscreenElement ? '작게 보기' : '크게 보기'; });
 const syncSound = () => { $('#btnSound').setAttribute('aria-pressed', String(S.muted)); $('#btnSound img').src = UI + (S.muted ? 'icon-sound-off.webp' : 'icon-sound-on.webp'); $('#btnSound span').textContent = S.muted ? '소리 켜기' : '소리 끄기'; };
 $('#btnSound').onclick = () => { S.muted = !S.muted; store.set('muted', S.muted); syncSound(); if (!S.muted) play('click'); };
 if (DOKDO365_URL) { const m = $('#more'); m.href = DOKDO365_URL; m.hidden = false; }
