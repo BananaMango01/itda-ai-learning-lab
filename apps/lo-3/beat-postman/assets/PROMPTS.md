@@ -57,3 +57,7 @@ Original illustration for the Korean second-grade educational web game Porong’
 ## beat-drum.webp
 
 Original illustration for the Korean second-grade educational web game Porong’s World Post Office. Sophisticated warm retro children's picture-book color screenprint, tactile fine ink grain and warm cream paper, rounded friendly silhouettes, rich pastel sky-blue, postal red, deep blue, marigold and garden green. Clear at classroom viewing distance. No words, numerals, logos, flags, borders, stock icons, signatures or watermarks. One standalone full asset centered on true transparent background, generously padded, no cast floor shadow. Entire isolated small teal and gold double-headed toy drum with cream drumhead and two short raspberry-handled wooden drumsticks, front three-quarter view.
+
+## beat-music-background.webp — 인물 없는 배경 편집
+
+Edit this existing 16:9 children's book educational game background as a surgical inpainting edit, keeping its warm textured pastel risograph rendering, existing composition and every area unrelated to the edit. Remove the lower left animal mail carrier in red hat and blue jacket completely. Replace with cream envelopes, garden foliage and flowers. Preserve the musical instruments, wide empty courtyard, post office and bunting. The final result is a scenery-only background layer: absolutely no characters, humans, animals, birds, silhouettes, faces or mascots anywhere, since Porong is a separate sprite in the game. No text. Full bleed landscape 16:9, no frame or margins.

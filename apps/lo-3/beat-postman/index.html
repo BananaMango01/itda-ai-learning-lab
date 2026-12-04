@@ -52,6 +52,11 @@ h1,h2,h3,header,button,strong,b{font-family:var(--font-play);font-weight:400}
 .teacher-tip{margin:0;font-size:.85em;color:#6b4a46}
 @media(max-height:850px) and (orientation:landscape){.stage-prep{height:calc(100dvh - 120px)}}
 @media(max-width:900px){.teacher-body{width:min(92vw,820px)}.teacher-body .pair{grid-template-columns:1fr}}
+/* Keep the two four-beat lines and the bottom actions in view on a classroom display. */
+main.lyrics{gap:clamp(8px,1.1vh,20px);padding-block:clamp(8px,1.1vh,20px)}
+.lyrics .slot,.lyrics .word{min-height:clamp(56px,6.8vh,144px)}
+.lyrics .scorecard .team{padding-block:6px}
+.lyrics .actions .large{min-height:clamp(56px,7.2vh,120px)}
 </style>
 </head>
 <body>

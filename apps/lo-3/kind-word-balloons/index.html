@@ -80,7 +80,7 @@ h1{font-size:clamp(48px,5.2vw,154px);line-height:1.1}
 .seals{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .seal{border:4px double var(--team);border-radius:50%;background:var(--paper);font-weight:900;padding:7px 15px;animation:stamp .5s both}
 .cards{width:84%;min-height:0;overflow:auto;display:grid;align-content:center;align-content:safe center;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;padding:8px}
-.postcard{position:relative;background:var(--paper);border:3px solid var(--team,var(--blue));border-radius:22px;padding:12px 37px 12px 12px;min-height:clamp(64px,10vh,148px);font-size:clamp(25px,2vw,60px);line-height:1.15;overflow-wrap:anywhere;box-shadow:4px 5px #66463870;animation:deal .55s var(--delay,0s) both}
+.postcard{position:relative;background:var(--paper);border:3px solid var(--team,var(--blue));border-radius:22px;padding:18px 37px 18px 12px;min-height:clamp(104px,14vh,240px);font-size:clamp(25px,2vw,60px);line-height:1.15;overflow-wrap:anywhere;box-shadow:4px 5px #66463870;animation:deal .55s var(--delay,0s) both}
 .cards.few{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));max-width:84%}.cards.few .postcard{min-height:clamp(120px,24vh,440px);font-size:clamp(30px,3vw,96px);background:linear-gradient(155deg,#fffaf2,#f2dec1);border:6px double var(--team)}
 .postcard::after{content:"";position:absolute;right:7px;top:7px;width:22px;height:24px;background:var(--pink);border:3px dotted var(--paper)}
 @keyframes deal{from{transform:translate(var(--from,0),24vh) rotate(-13deg) scale(.55);opacity:0}}
@@ -552,14 +552,20 @@ function finish() {
   main.classList.add('results');
   scene.innerHTML = '<section class="end"><h1>세계 친구에게 건넬 마음 한 줄을 골라 보아요</h1><div class="seals"></div><div class="cards"></div><p>활동지 ③-5의 2번에 내 마음 한 줄을 써요.</p><div class="actions"><button class="big" data-action="start">한 판 더</button><button class="big" data-action="home">처음으로</button></div></section>';
   const cards = $('.cards');
+  const shown = new Set();
+  function showOnce(word,index) {
+    const key = word.normalize('NFC').trim().replace(/\s+/g,' ');
+    if (shown.has(key)) return;
+    shown.add(key);
+    addCard(cards,word,index);
+  }
   for (const [index,team] of teams.entries()) {
     const seal = make('div','seal',names[index]+' · 멋진 응원 소인');
     seal.style.setProperty('--team',teamColors[index]);
     $('.seals').append(seal);
-    const words = team.collected;
-    words.forEach(word => addCard(cards,word,index));
+    team.collected.forEach(word => showOnce(word,index));
   }
-  if (!cards.children.length) good.forEach(({word},index) => addCard(cards,word,index%2));
+  if (!shown.size) good.forEach(({word},index) => showOnce(word,index%2));
   cards.classList.toggle('few',cards.children.length <= 4);
   const mascot = make('div','end-mascot');
   mascot.setAttribute('aria-hidden','true');
