@@ -1170,14 +1170,18 @@ function viewTarget(list, multi){
     const v = 10**(k+1);
     return {text:comma(v) + 'km', y:cy - rr(v) + 8, halfWidth:48 + k*12};
   });
+  const ringLabels = s('g', {class:'target-ring-labels'});
   for (const ring of rings){
-    svg.append(stext({x:cx, y:ring.y, 'text-anchor':'middle', 'font-size':32, 'font-weight':800, fill:'#33602a', class:'halo'}, ring.text));
+    ringLabels.append(stext({x:cx, y:ring.y, 'text-anchor':'middle', 'font-size':32, 'font-weight':800, fill:'#33602a', class:'halo'}, ring.text));
   }
+  const overlapsRing = (left, top, width, height) => rings.some(({y, halfWidth}) =>
+    left < cx+halfWidth+5 && left+width > cx-halfWidth-5 && top < y+8 && top+height > y-32);
   svg.append(stext({x: cx + 100, y: 43, 'text-anchor':'middle', 'font-size':30, 'font-weight':800, fill:'#1F3D17'}, '북쪽'), s('path', {d:`M${cx + 55} 25 l-9 13 h18z`, fill:'#1F3D17'}));
   const layer = s('g'), top = s('g');
   svg.append(layer);
   svg.append(schoolSvg(cx, cy + 6, 1), stext({x:cx, y:cy + 50, 'text-anchor':'middle', 'font-size':30, 'font-weight':800, fill:'#1F3D17', class:'halo'}, '우리 학교'));
-  svg.append(top);
+  // 고리 숫자는 두 과녁에서 화살표와 그림 위에 그린다.
+  svg.append(top, ringLabels);
   const steps = [];
   if (multi){   // 모은 모둠 모두: 모둠 색깔 점 + 모둠 숫자
     const placed = [];
@@ -1187,7 +1191,7 @@ function viewTarget(list, multi){
       const gap = 46;
       const fits = (px, py) => px >= 23 && px <= VW-23 && py >= 23 && py <= VH-23
         && Math.hypot(px-cx, py-cy) >= 79
-        && rings.every(ring => Math.abs(px-cx) > ring.halfWidth + 22 || Math.abs(py-ring.y+10) > 37)
+        && !overlapsRing(px-22, py-22, 44, 44)
         && placed.every(([qx,qy]) => Math.hypot(px-qx, py-qy) >= gap-0.01);
       let px = x, py = y;
       for (let ring=1; ring<=6 && !fits(px, py); ring++){
@@ -1229,10 +1233,17 @@ function viewTarget(list, multi){
     const col = it.abroad ? '#3D7BD9' : '#4F8A3C';
     const path = s('path', {d:`M${sx.toFixed(1)} ${sy.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`, fill:'none', stroke:col, 'stroke-width':6, 'stroke-linecap':'round', class:'tarrow', 'data-name':it.name, 'data-ang':(a*180/Math.PI).toFixed(1), 'data-r':r.toFixed(1)});
     const head = s('path', {d:'M0 0 L-20 -10 L-20 10 Z', fill:col, transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-a*180/Math.PI).toFixed(1)})`});
-    const ride = s('image', {href: A + (it.abroad ? 'ride-ship' : 'ride-truck') + '.webp', width:54, height:36, x: sx + (x-sx)*.55 - 27, y: sy + (y-sy)*.55 - 26});
+    const extra = [head];
+    // 가운데에서 시작해 화살표를 따라 앞뒤로 빈 자리를 찾는다.
+    for (const t of [.55, .65, .45, .75, .35, .85, .25, .95, .15]){
+      const left = sx + (x-sx)*t - 27, upper = sy + (y-sy)*t - 26;
+      if (overlapsRing(left, upper, 54, 36)) continue;
+      extra.push(s('image', {href: A + (it.abroad ? 'ride-ship' : 'ride-truck') + '.webp', width:54, height:36, x:left, y:upper}));
+      break;
+    }
     layer.append(path);
     const side = x >= cx ? 1 : -1;
-    const lab = {it, x: side>0 ? Math.max(x+14, cx+100) : Math.min(x-14, cx-100), y: y - 44, w: 418, h: 88, side, px:x, py:y, col, extra:[head, ride]};
+    const lab = {it, x: side>0 ? Math.max(x+14, cx+100) : Math.min(x-14, cx-100), y: y - 44, w: 418, h: 88, side, px:x, py:y, col, extra};
     labels.push(lab);
   }
   spread(labels, 8, VH - 8);
