@@ -57,3 +57,7 @@ Original illustration for the Korean second-grade educational web game Porong’
 ## balloon-blue-postbag.webp
 
 Recolor only the red textile of this exact open satchel to a deep royal cobalt team blue, with navy shadows. Preserve the exact simple shape, front flap, single brass latch, wide open empty dark interior, stitching, side strap and orientation. Single object on genuine transparent background, no text.
+
+## balloon-sky-background.webp — 인물 없는 배경 편집
+
+Edit this existing 16:9 children's book educational game background as a surgical inpainting edit, keeping its warm textured pastel risograph rendering, existing composition and every area unrelated to the edit. Remove the foreground squirrel-postman and all foreground children across the lower strip. Fill seamlessly with flowerbeds, an airmail envelope or two, a winding garden path and low fence. Preserve the blue open sky and clouds, left post office, globe and little distant delivery truck. The final result is a scenery-only background layer: absolutely no characters, humans, animals, birds, silhouettes, faces or mascots anywhere, since Porong is a separate sprite in the game. No text. Full bleed landscape 16:9, no frame or margins.

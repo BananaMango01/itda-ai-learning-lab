@@ -52,6 +52,22 @@ h1,h2,h3,header,button,strong,b{font-family:var(--font-play);font-weight:400}
 .teacher-tip{margin:0;font-size:.85em;color:#6b4a46}
 @media(max-height:850px) and (orientation:landscape){.stage-prep{height:calc(100dvh - 120px)}}
 @media(max-width:900px){.teacher-body{width:min(92vw,820px)}.teacher-body .pair{grid-template-columns:1fr}}
+/* Keep the two four-beat lines and the bottom actions in view on a classroom display. */
+main.lyrics{gap:clamp(8px,1.1vh,20px);padding-block:clamp(8px,1.1vh,20px)}
+.lyrics .slot,.lyrics .word{min-height:clamp(56px,6.8vh,144px)}
+.lyrics .scorecard .team{padding-block:6px}
+.lyrics .actions .large{min-height:clamp(56px,7.2vh,120px)}
+@media(orientation:landscape){
+  body:has(main.lyrics){min-height:100dvh;display:flex;flex-direction:column}
+  main.lyrics{flex:1;min-height:0;gap:12px;padding:12px}
+  .lyrics .scorecard{gap:8px}
+  .lyrics .scorecard .team{padding:6px 12px}
+  .lyrics .slot,.lyrics .word{min-height:clamp(56px,6.25vh,132px);font-size:clamp(19px,1.55vw,58px);line-height:1.1}
+  .lyrics .slot{grid-template-rows:1em auto;align-content:center}
+  .lyrics .bin{padding:6px}
+  .lyrics .bin h2{line-height:1.1}
+  .lyrics .actions .large{min-height:clamp(56px,7.4vh,150px);font-size:clamp(28px,2.1vw,76px)}
+}
 </style>
 </head>
 <body>
