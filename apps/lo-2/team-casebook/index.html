@@ -393,7 +393,7 @@ function head(title, roleIdx){
   const roles=(roleIdx||[]).map(i=>ROLES[i]);
   return `<div class="head"><h2 class="itda-step-title"><img class="itda-badge" src="../../_shared/brand/itda-D.webp" alt="짓다 단계"><span class="itda-chip">6차시</span> ${title}</h2>
     ${S.group?`<span class="note">모둠 ${S.group} · 골목 ${S.alley}</span>`:''}</div>
-    <div class="turnbar">${roles.length?`<span class="turn">${roles.map(r=>img(r.img)).join('')}지금은 ${roles.map(r=>r.n).join('·')} 담당 차례!</span>`:''}</div>`;
+    <div class="turnbar">${roles.length?`<span class="turn">${roles.map(r=>img(r.img)).join('')}${roles.length===4?'지금은 모둠 모두 함께!':`지금은 ${roles.map(r=>r.n).join('·')} 담당 차례!`}</span>`:''}</div>`;
 }
 
 /* ===================== 시작: 모둠 → 골목 ===================== */

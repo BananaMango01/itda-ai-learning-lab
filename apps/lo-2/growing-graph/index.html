@@ -887,7 +887,7 @@ function aiTab(step){
   if(AIS===3){
     if(!allIn){ AIS=2; return aiTab(); }
     body=`${D.ai.changed?`<p class="changed" style="margin-bottom:.5em">선생님이 바꾼 그래프예요</p>`:''}<div class="cmp" id="cmp">${KO.map(k=>aiRow(k)).join('')}</div>
-      <div class="row" style="margin-top:.6em"><span class="note">활동지 ③-6 그래프 검사 기록지</span><button class="itda-btn" id="nx" type="button" style="margin-left:auto" ${allChecked?'':'disabled'}><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">4. 검사 완료</button></div>`;
+      <div class="row" style="margin-top:.6em"><span class="note">활동지 ③-6 인공지능 그래프 검사 기록지</span><button class="itda-btn" id="nx" type="button" style="margin-left:auto" ${allChecked?'':'disabled'}><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">4. 검사 완료</button></div>`;
   }
   if(AIS===4){
     if(!allChecked){ AIS=3; return aiTab(); }
