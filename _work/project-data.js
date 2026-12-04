@@ -194,7 +194,7 @@ const P=[
         {n:"③-10 발표회 평가지 (11차시 · 과정중심평가 3)",img:["materials/hi-1/sheets/p-15.jpg","materials/hi-1/sheets/p-16.jpg"],tImg:["materials/hi-1/teacher/p-17.jpg","materials/hi-1/teacher/p-18.jpg","materials/hi-1/teacher/p-19.jpg"]},
         {n:"③-11 가족 대비 약속 카드 (11차시)",img:["materials/hi-1/sheets/p-17.jpg"],tImg:["materials/hi-1/teacher/p-20.jpg"]},
         {n:"교사용 부록",sub:"선생님 한마디 맞춤형 피드백 문장 모음",img:["materials/hi-1/teacher/p-21.jpg","materials/hi-1/teacher/p-22.jpg"]}],"활동지 11개 · 학생용과 교사용 해설(예시 답안·지도 방법·피드백)을 나란히"],
-       ["수업용 웹앱","「태풍 대비 앱 공방」 준비 중"],
+       ["수업용 웹앱",[{n:"태풍 대비 앱 공방",sub:"6·7차시 · 모둠 크롬북 + 전자칠판 안내",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-1/app-workshop/"}]],
        ["수업 결과물",[
         {n:"바람 세기 체험기",sub:"풍속에 따라 달라지는 바람 세기",ext:"https://playentry.org/project/6af57b69c1955c91270e3219",shot:"materials/hi-1/shots/entry-wind.jpg",shotCap:"실제 실행 화면 · 풍속 24m/s로 올렸을 때",extMsg:"오늘 부산의 풍속을 불러오고, 풍속을 바꾸며 우산·나무·간판에 생기는 일을 살펴보는 엔트리 예제예요. '열기'를 누르면 엔트리에서 바로 실행돼요."},
         {n:"부산 일주일 바람 예보 그래프",sub:"부산 풍속·강수량 예보 읽기",ext:"https://playentry.org/project/6af57dee67a994bec4b75b96",shot:"materials/hi-1/shots/entry-forecast.jpg",shotCap:"실제 실행 화면 · 일주일 예보를 불러온 뒤",extMsg:"오늘부터 며칠 뒤까지 부산의 풍속(m/s)과 강수량(mm) 예보를 막대그래프로 보여 주는 엔트리 예제예요."},
