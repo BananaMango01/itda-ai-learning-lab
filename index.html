@@ -614,6 +614,30 @@ details li{display:grid;grid-template-columns:96px 1fr;gap:8px}
 .venn-legend div{font-size:clamp(15px,min(2.4vh,1.15vw),23px)}
 .venn-legend b{font-size:clamp(16px,min(2.6vh,1.25vw),25px)}
 .venn-legend{max-width:820px}
+
+/* 개발 웹앱·기타 탭: 한 화면에 모두 들어가게 작게 묶음 (--lk는 JS가 맞춤) */
+.lib-grid.one{--lk:15px}
+.lib-grid.one .lib-cols{gap:1.2vw}
+.lib-grid.one .lib-col{gap:1vh}
+.lib-grid.one .lib-pack .pk-head{flex-wrap:nowrap;padding:.5vh 10px;gap:8px}
+.lib-grid.one .lib-pack .pk-head strong{flex:1 1 auto;order:0;min-width:0;font-size:calc(var(--lk)*1.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-grid.one .lib-pack .st{font-size:calc(var(--lk)*.8);padding:1px 8px;white-space:nowrap}
+.lib-grid.one .lib-pack .pk-head b{font-size:calc(var(--lk)*.85);white-space:nowrap}
+.lib-grid.one .pk-items{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;padding:6px 8px 8px}
+.lib-grid.one .lib-tile{padding:3px;gap:3px}
+.lib-grid.one .lib-tile .th{aspect-ratio:auto;height:calc(var(--lk)*4)}
+.lib-grid.one .lib-tile .th span{font-size:calc(var(--lk)*1.3)}
+.lib-grid.one .lib-tile strong{font-size:var(--lk);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-grid.one .lib-tile .meta{font-size:calc(var(--lk)*.78);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.lib-grid.one .lib-common{margin-top:1vh}
+.lib-grid.one .lib-common .lib-colh{display:none}
+.lib-grid.one .lib-common .lib-none{font-size:calc(var(--lk)*.9)}
+@media (max-width:1199px){.lib-grid.one .pk-items{grid-template-columns:repeat(2,minmax(0,1fr))}.lib-grid.one .lib-tile .th{height:auto;aspect-ratio:16/10}}
+
+#lib.one-mode .lib-head .lede{display:none}
+#lib.one-mode .lib-tabs{margin:1.4vh 0 1.4vh}
+#lib.one-mode .lib-colh{font-size:clamp(14px,min(2vh,1vw),20px)}
+#lib.one-mode .lib-note{display:none}
 </style>
 </head>
 <body>
@@ -1442,7 +1466,9 @@ function fitStory(){const st=document.querySelector(".story"),tx=st&&st.firstEle
   fitVar(st,"fit","--tf",16,34,()=>secFits("story")&&tx.scrollWidth<=tx.clientWidth+1&&tx.getBoundingClientRect().height<=vc.getBoundingClientRect().height*0.85);}
 function fitGrid(){const g=document.getElementById("grid");if(!g)return;
   fitVar(g,"fit","--gf",13,26,()=>secFits("list")&&[...g.querySelectorAll(".mini")].every(m=>{const t=m.lastElementChild;return t.scrollHeight<=m.clientHeight+1&&t.scrollWidth<=t.clientWidth+1;}));}
-function fitAll(){fitHero();fitStory();fitGrid();fitSteps();fitLadder();fitFull();}
+function fitLib(){const g=document.getElementById("libGrid");if(!g)return;if(!g.classList.contains("one")){g.style.removeProperty("--lk");return;}fitVar(g,"one","--lk",10,24,()=>secFits("lib"),true);g.classList.add("one");}
+window.fitLib=fitLib;
+function fitAll(){fitLib();fitHero();fitStory();fitGrid();fitSteps();fitLadder();fitFull();}
 {let t;const run=()=>{clearTimeout(t);t=setTimeout(fitAll,90);};addEventListener("resize",run);ONE_MQ.addEventListener("change",run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);addEventListener("load",fitAll);setTimeout(fitAll,300);}
 
 /* 개발자료: 자료별로 모아 보기 */
@@ -1476,7 +1502,8 @@ function fitAll(){fitHero();fitStory();fitGrid();fitSteps();fitLadder();fitFull(
   function show(k){
     tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.k===k)));
     const T=LIBT.find(t=>t.k===k), list=D[k], isOne=(k==="app"||k==="etc");
-    grid.className="lib-grid";
+    grid.className="lib-grid"+(isOne?" one":"");
+    document.getElementById("lib").classList.toggle("one-mode",isOne);
     const thumbOf=(x)=>{const m=x.url&&x.url.match(/\/apps\/([^/]+)\/([^/]+)\//);if(m)return `materials/_lib/apps/${m[1]}-${m[2]}.jpg`;if(x.shot)return x.shot;return "";};
     const stationOf=p=>p.line?`${LINES[p.line].band} ${p.no}역${p.no===3?" ★동아리":""}`:"공통 · 열 번째 역";
     const block=(p,entries)=>{
@@ -1489,7 +1516,7 @@ function fitAll(){fitHero();fitStory();fitGrid();fitSteps();fitLadder();fitFull(
       }
       if(!entries.length) return "";
       return `<div class="lib-pack" style="--c:${c}"><div class="pk-head"><span class="st">${esc(stationOf(p))}</span><strong>${esc(p.name)}</strong><b>${entries.length}개</b></div>
-        <div class="pk-items">${entries.map(e=>{const x=e.one,t=thumbOf(x),i=list.indexOf(e);return `<button type="button" class="lib-tile" data-i="${i}">
+        <div class="pk-items" style="--n:${Math.min(5,Math.max(3,entries.length))}">${entries.map(e=>{const x=e.one,t=thumbOf(x),i=list.indexOf(e);return `<button type="button" class="lib-tile" data-i="${i}">
           <div class="th">${t?`<img src="${t}" alt="" loading="lazy">`:`<span>${k==="etc"?(x.kind==="미조우 챗봇"?"Chat":"Entry"):"App"}</span>`}</div>
           <div class="bd"><strong>${esc(x.n)}</strong><span class="meta">${esc(e.meta)}</span></div></button>`;}).join("")}</div></div>`;
     };
@@ -1497,9 +1524,10 @@ function fitAll(){fitHero();fitStory();fitGrid();fitSteps();fitLadder();fitFull(
     const cols=["lo","mid","hi"].map(lk=>{const L=LINES[lk];const ps=projs.filter(p=>p.line===lk);const inner=ps.map(p=>block(p,byP(p))).join("");
       return `<div class="lib-col" style="--c:${L.c}"><h3 class="lib-colh"><i></i>${L.band} · ${L.grade} · ${L.ladder}</h3>${inner||`<p class="lib-none">아직 없음</p>`}</div>`;}).join("");
     const eth=projs.find(p=>p.id==="ethics"), ethE=byP(eth);
-    const ethBlock=isOne?(ethE.length?block(eth,ethE):`<div class="lib-pack empty" style="--c:${colorOf(eth)}"><div class="pk-head"><span class="st">공통 · 열 번째 역</span><strong>${esc(eth.name)}</strong><b>준비 중</b></div></div>`):block(eth,ethE.length?ethE:[{p:eth,items:[],meta:"준비 중"}]);
+    const ethBlock=isOne?(ethE.length?block(eth,ethE):`<p class="lib-none">${esc(eth.name)} — 준비 중</p>`):block(eth,ethE.length?ethE:[{p:eth,items:[],meta:"준비 중"}]);
     grid.innerHTML=`<div class="lib-cols">${cols}</div><div class="lib-common" style="--c:${colorOf(eth)}"><h3 class="lib-colh"><i></i>공통 프로젝트 · 모든 노선을 감싸는 약속</h3>${ethBlock}</div>`;
     grid.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>{const e=list[Number(b.dataset.i)];if(!e||!e.items.length)return;openViewer([`${T.t} · ${e.p.name}`,e.items]);}));
+    if(window.fitLib){requestAnimationFrame(()=>fitLib());setTimeout(()=>fitLib(),400);}
   }
   tabs.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.k)));
   show("ppt");
