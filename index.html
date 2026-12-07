@@ -1106,7 +1106,7 @@ const NAMES={
 };
 P.forEach(p=>{p.name=NAMES[p.id][0];p.map=NAMES[p.id][1];});
 /* hi-3 내용은 project-data.js(결과보고서 기준)를 그대로 씀 */
-const ZEP={name:"우리들의 전시관",sub:"열 개 프로젝트의 작품과 웹앱이 모이는 ZEP 메타버스 전시관",url:""};
+const ZEP={name:"우리들의 전시관",sub:"열 개 프로젝트의 작품과 웹앱이 모이는 ZEP 메타버스 전시관",url:"https://zep.us/play/KRngmr"};
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const NS="http://www.w3.org/2000/svg";
@@ -1559,6 +1559,18 @@ function fitAll(){fitLib();fitHero();fitStory();fitGrid();fitSteps();fitLadder()
   addEventListener("resize",run); mq.addEventListener("change",run);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit); addEventListener("load",fit); fit();
 })();
+
+/* ZEP 전시관 바로가기 주소: #go=<프로젝트 id>[/slides|/sheets|/apps|/works] */
+function goHash(){
+  const m=location.hash.match(/^#go=([a-z0-9-]+)(?:\/(slides|sheets|apps|works))?/); if(!m) return;
+  const id=m[1], idx={slides:0,sheets:1,apps:2,works:3}[m[2]];
+  let res;
+  if(id==="common"){ openEthics(); res=ETHICS_RES; }
+  else { const p=P.find(x=>x.id===id); if(!p) return; openP(id); res=p.res; }
+  if(idx!==undefined){ const g=resGroups(res)[idx]; if(g&&g.g[1].length) openViewer(g.g); }
+}
+window.addEventListener("hashchange",goHash);
+setTimeout(goHash,300);
 </script>
 </body>
 </html>
