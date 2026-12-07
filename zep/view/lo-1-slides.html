@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수업 슬라이드 · 우리 반 목소리로 다시 쓰는 바다 그림책</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#14213a;color:#f3f1ea;font-family:Pretendard,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px 6px;flex-wrap:wrap}
+header .k{background:#f2b84b;color:#14213a;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+header h1{font-size:17px;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;gap:6px;align-items:center}
+button{font:inherit;cursor:pointer;border:1px solid #ffffff33;background:#ffffff14;color:#f3f1ea;border-radius:10px;padding:7px 12px;font-size:15px}
+button:hover{background:#ffffff26}button.on{background:#f3f1ea;color:#14213a;font-weight:700}
+.cnt{min-width:64px;text-align:center;font-weight:700;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:thin}
+nav button{flex:none;font-size:14px;padding:6px 11px;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 16px 14px;position:relative}
+main img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 30px #0006;background:#fff}
+.side{position:absolute;top:0;bottom:0;width:18%;cursor:pointer}.side.l{left:0}.side.r{right:0}
+.empty{font-size:20px;opacity:.8;text-align:center;line-height:1.6}
+</style></head><body>
+<header><span class="k">수업 슬라이드</span><h1>우리 반 목소리로 다시 쓰는 바다 그림책</h1>
+<div class="ctl"><span id="mode"></span><button id="pv" aria-label="이전">‹ 이전</button><span class="cnt" id="cnt"></span><button id="nx" aria-label="다음">다음 ›</button></div></header>
+<nav id="tabs"></nav>
+<main id="m"><div class="side l" id="sl"></div><img id="img" alt=""><div class="side r" id="sr"></div></main>
+<script>
+const D=[{"n": "01차시 · 글자 없는 그림책과 토토의 편지", "s": ["materials/lo-1/lessons/01/01.jpg", "materials/lo-1/lessons/01/02.jpg", "materials/lo-1/lessons/01/03.jpg", "materials/lo-1/lessons/01/04.jpg", "materials/lo-1/lessons/01/05.jpg", "materials/lo-1/lessons/01/06.jpg", "materials/lo-1/lessons/01/07.jpg", "materials/lo-1/lessons/01/08.jpg", "materials/lo-1/lessons/01/09.jpg", "materials/lo-1/lessons/01/10.jpg", "materials/lo-1/lessons/01/11.jpg", "materials/lo-1/lessons/01/12.jpg", "materials/lo-1/lessons/01/13.jpg", "materials/lo-1/lessons/01/14.jpg", "materials/lo-1/lessons/01/15.jpg"], "t": []}, {"n": "02차시 · 누가 무엇을 했나요? 장면 차례 퍼즐", "s": ["materials/lo-1/lessons/02/01.jpg", "materials/lo-1/lessons/02/02.jpg", "materials/lo-1/lessons/02/03.jpg", "materials/lo-1/lessons/02/04.jpg", "materials/lo-1/lessons/02/05.jpg", "materials/lo-1/lessons/02/06.jpg", "materials/lo-1/lessons/02/07.jpg", "materials/lo-1/lessons/02/08.jpg", "materials/lo-1/lessons/02/09.jpg", "materials/lo-1/lessons/02/10.jpg", "materials/lo-1/lessons/02/11.jpg", "materials/lo-1/lessons/02/12.jpg", "materials/lo-1/lessons/02/13.jpg", "materials/lo-1/lessons/02/14.jpg", "materials/lo-1/lessons/02/15.jpg"], "t": []}, {"n": "03차시 · 파도가 두고 간 것은 모두 선물일까?", "s": ["materials/lo-1/lessons/03/01.jpg", "materials/lo-1/lessons/03/02.jpg", "materials/lo-1/lessons/03/03.jpg", "materials/lo-1/lessons/03/04.jpg", "materials/lo-1/lessons/03/05.jpg", "materials/lo-1/lessons/03/06.jpg", "materials/lo-1/lessons/03/07.jpg", "materials/lo-1/lessons/03/08.jpg", "materials/lo-1/lessons/03/09.jpg", "materials/lo-1/lessons/03/10.jpg", "materials/lo-1/lessons/03/11.jpg", "materials/lo-1/lessons/03/12.jpg", "materials/lo-1/lessons/03/13.jpg", "materials/lo-1/lessons/03/14.jpg", "materials/lo-1/lessons/03/15.jpg"], "t": []}, {"n": "04차시 · 철썩철썩! 흉내말 주머니", "s": ["materials/lo-1/lessons/04/01.jpg", "materials/lo-1/lessons/04/02.jpg", "materials/lo-1/lessons/04/03.jpg", "materials/lo-1/lessons/04/04.jpg", "materials/lo-1/lessons/04/05.jpg", "materials/lo-1/lessons/04/06.jpg", "materials/lo-1/lessons/04/07.jpg", "materials/lo-1/lessons/04/08.jpg", "materials/lo-1/lessons/04/09.jpg", "materials/lo-1/lessons/04/10.jpg", "materials/lo-1/lessons/04/11.jpg", "materials/lo-1/lessons/04/12.jpg", "materials/lo-1/lessons/04/13.jpg", "materials/lo-1/lessons/04/14.jpg", "materials/lo-1/lessons/04/15.jpg"], "t": []}, {"n": "05차시 · AI 글에 빠진 마음 찾기", "s": ["materials/lo-1/lessons/05/01.jpg", "materials/lo-1/lessons/05/02.jpg", "materials/lo-1/lessons/05/03.jpg", "materials/lo-1/lessons/05/04.jpg", "materials/lo-1/lessons/05/05.jpg", "materials/lo-1/lessons/05/06.jpg", "materials/lo-1/lessons/05/07.jpg", "materials/lo-1/lessons/05/08.jpg", "materials/lo-1/lessons/05/09.jpg", "materials/lo-1/lessons/05/10.jpg", "materials/lo-1/lessons/05/11.jpg", "materials/lo-1/lessons/05/12.jpg", "materials/lo-1/lessons/05/13.jpg", "materials/lo-1/lessons/05/14.jpg", "materials/lo-1/lessons/05/15.jpg"], "t": []}, {"n": "06차시 · 말로 그림을 주문해요", "s": ["materials/lo-1/lessons/06/01.jpg", "materials/lo-1/lessons/06/02.jpg", "materials/lo-1/lessons/06/03.jpg", "materials/lo-1/lessons/06/04.jpg", "materials/lo-1/lessons/06/05.jpg", "materials/lo-1/lessons/06/06.jpg", "materials/lo-1/lessons/06/07.jpg", "materials/lo-1/lessons/06/08.jpg", "materials/lo-1/lessons/06/09.jpg", "materials/lo-1/lessons/06/10.jpg", "materials/lo-1/lessons/06/11.jpg", "materials/lo-1/lessons/06/12.jpg", "materials/lo-1/lessons/06/13.jpg", "materials/lo-1/lessons/06/14.jpg", "materials/lo-1/lessons/06/15.jpg"], "t": []}, {"n": "07차시 · 또박또박 목소리 실험실", "s": ["materials/lo-1/lessons/07/01.jpg", "materials/lo-1/lessons/07/02.jpg", "materials/lo-1/lessons/07/03.jpg", "materials/lo-1/lessons/07/04.jpg", "materials/lo-1/lessons/07/05.jpg", "materials/lo-1/lessons/07/06.jpg", "materials/lo-1/lessons/07/07.jpg", "materials/lo-1/lessons/07/08.jpg", "materials/lo-1/lessons/07/09.jpg", "materials/lo-1/lessons/07/10.jpg", "materials/lo-1/lessons/07/11.jpg", "materials/lo-1/lessons/07/12.jpg", "materials/lo-1/lessons/07/13.jpg", "materials/lo-1/lessons/07/14.jpg", "materials/lo-1/lessons/07/15.jpg"], "t": []}, {"n": "08차시 · 우리 반 그림책 녹음 스튜디오", "s": ["materials/lo-1/lessons/08/01.jpg", "materials/lo-1/lessons/08/02.jpg", "materials/lo-1/lessons/08/03.jpg", "materials/lo-1/lessons/08/04.jpg", "materials/lo-1/lessons/08/05.jpg", "materials/lo-1/lessons/08/06.jpg", "materials/lo-1/lessons/08/07.jpg", "materials/lo-1/lessons/08/08.jpg", "materials/lo-1/lessons/08/09.jpg", "materials/lo-1/lessons/08/10.jpg", "materials/lo-1/lessons/08/11.jpg", "materials/lo-1/lessons/08/12.jpg", "materials/lo-1/lessons/08/13.jpg", "materials/lo-1/lessons/08/14.jpg", "materials/lo-1/lessons/08/15.jpg"], "t": []}, {"n": "09차시 · 우리 그림책 영상 상영회", "s": ["materials/lo-1/lessons/09/01.jpg", "materials/lo-1/lessons/09/02.jpg", "materials/lo-1/lessons/09/03.jpg", "materials/lo-1/lessons/09/04.jpg", "materials/lo-1/lessons/09/05.jpg", "materials/lo-1/lessons/09/06.jpg", "materials/lo-1/lessons/09/07.jpg", "materials/lo-1/lessons/09/08.jpg", "materials/lo-1/lessons/09/09.jpg", "materials/lo-1/lessons/09/10.jpg", "materials/lo-1/lessons/09/11.jpg", "materials/lo-1/lessons/09/12.jpg", "materials/lo-1/lessons/09/13.jpg", "materials/lo-1/lessons/09/14.jpg", "materials/lo-1/lessons/09/15.jpg"], "t": []}, {"n": "10차시 · 바다에게 하는 약속", "s": ["materials/lo-1/lessons/10/01.jpg", "materials/lo-1/lessons/10/02.jpg", "materials/lo-1/lessons/10/03.jpg", "materials/lo-1/lessons/10/04.jpg", "materials/lo-1/lessons/10/05.jpg", "materials/lo-1/lessons/10/06.jpg", "materials/lo-1/lessons/10/07.jpg", "materials/lo-1/lessons/10/08.jpg", "materials/lo-1/lessons/10/09.jpg", "materials/lo-1/lessons/10/10.jpg", "materials/lo-1/lessons/10/11.jpg", "materials/lo-1/lessons/10/12.jpg", "materials/lo-1/lessons/10/13.jpg", "materials/lo-1/lessons/10/14.jpg", "materials/lo-1/lessons/10/15.jpg"], "t": []}];let it=0,pg=0,tch=false;
+const $=id=>document.getElementById(id);
+function pages(){const x=D[it];return tch&&x.t.length?x.t:x.s}
+function show(){
+  if(!D.length){$('m').innerHTML='<div class="empty">자료를 준비하고 있어요.<br>사이트에 올라오면 여기서 바로 볼 수 있어요.</div>';$('pv').hidden=$('nx').hidden=true;return}
+  const P=pages();pg=Math.max(0,Math.min(pg,P.length-1));
+  $('img').src='../../'+P[pg];$('img').alt=D[it].n+' '+(pg+1)+'쪽';
+  $('cnt').textContent=(pg+1)+' / '+P.length;
+  [...$('tabs').children].forEach((b,i)=>b.classList.toggle('on',i===it));
+  $('tabs').children[it]?.scrollIntoView({inline:'nearest',block:'nearest'});
+  const hasT=D[it].t.length>0;$('mode').innerHTML=hasT?`<button id="tg" class="${tch?'on':''}">${tch?'교사용 보는 중':'교사용 보기'}</button>`:'';
+  if(hasT)$('tg').onclick=()=>{tch=!tch;pg=0;show()};
+  const n=P[pg+1]||(D[it+1]&&D[it+1].s[0]);if(n){const im=new Image();im.src='../../'+n}
+}
+function step(d){const P=pages();pg+=d;if(pg>=P.length){if(it<D.length-1){it++;pg=0}else pg=P.length-1}else if(pg<0){if(it>0){it--;pg=pages().length-1}else pg=0}show()}
+$('tabs').innerHTML=D.map((x,i)=>`<button data-i="${i}" title="${x.n}">${x.n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){it=+b.dataset.i;pg=0;show()}};
+$('pv').onclick=$('sl').onclick=()=>step(-1);$('nx').onclick=$('sr').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+show();
+</script></body></html>

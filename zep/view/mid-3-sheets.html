@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학생 활동지 · 푸드 마일리지 탐사대: 우리 급식은 어디서 왔을까</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#14213a;color:#f3f1ea;font-family:Pretendard,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px 6px;flex-wrap:wrap}
+header .k{background:#f2b84b;color:#14213a;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+header h1{font-size:17px;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;gap:6px;align-items:center}
+button{font:inherit;cursor:pointer;border:1px solid #ffffff33;background:#ffffff14;color:#f3f1ea;border-radius:10px;padding:7px 12px;font-size:15px}
+button:hover{background:#ffffff26}button.on{background:#f3f1ea;color:#14213a;font-weight:700}
+.cnt{min-width:64px;text-align:center;font-weight:700;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:thin}
+nav button{flex:none;font-size:14px;padding:6px 11px;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 16px 14px;position:relative}
+main img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 30px #0006;background:#fff}
+.side{position:absolute;top:0;bottom:0;width:18%;cursor:pointer}.side.l{left:0}.side.r{right:0}
+.empty{font-size:20px;opacity:.8;text-align:center;line-height:1.6}
+</style></head><body>
+<header><span class="k">학생 활동지</span><h1>푸드 마일리지 탐사대: 우리 급식은 어디서 왔을까</h1>
+<div class="ctl"><span id="mode"></span><button id="pv" aria-label="이전">‹ 이전</button><span class="cnt" id="cnt"></span><button id="nx" aria-label="다음">다음 ›</button></div></header>
+<nav id="tabs"></nav>
+<main id="m"><div class="side l" id="sl"></div><img id="img" alt=""><div class="side r" id="sr"></div></main>
+<script>
+const D=[{"n": "③-1 식판 수수께끼 질문지 (1차시)", "s": ["materials/mid-3/sheets/p-01.jpg", "materials/mid-3/sheets/p-02.jpg"], "t": ["materials/mid-3/teacher/p-01.jpg", "materials/mid-3/teacher/p-02.jpg"]}, {"n": "③-2 재료 인터뷰 기록지 (2차시)", "s": ["materials/mid-3/sheets/p-03.jpg", "materials/mid-3/sheets/p-04.jpg"], "t": ["materials/mid-3/teacher/p-03.jpg", "materials/mid-3/teacher/p-04.jpg", "materials/mid-3/teacher/p-05.jpg"]}, {"n": "③-3 거리 재기 기록지 (3차시)", "s": ["materials/mid-3/sheets/p-05.jpg", "materials/mid-3/sheets/p-06.jpg"], "t": ["materials/mid-3/teacher/p-06.jpg", "materials/mid-3/teacher/p-07.jpg"]}, {"n": "③-4 영양 선생님 인터뷰지 (4차시)", "s": ["materials/mid-3/sheets/p-07.jpg"], "t": ["materials/mid-3/teacher/p-08.jpg"]}, {"n": "③-5 막대그래프 탐구지 (5차시)", "s": ["materials/mid-3/sheets/p-08.jpg", "materials/mid-3/sheets/p-09.jpg"], "t": ["materials/mid-3/teacher/p-09.jpg", "materials/mid-3/teacher/p-10.jpg", "materials/mid-3/teacher/p-11.jpg", "materials/mid-3/teacher/p-12.jpg"]}, {"n": "③-6 캠페인 기획안 (6차시)", "s": ["materials/mid-3/sheets/p-10.jpg", "materials/mid-3/sheets/p-11.jpg"], "t": ["materials/mid-3/teacher/p-13.jpg", "materials/mid-3/teacher/p-14.jpg", "materials/mid-3/teacher/p-15.jpg"]}, {"n": "③-7 카드뉴스 설계도 (7차시)", "s": ["materials/mid-3/sheets/p-12.jpg"], "t": ["materials/mid-3/teacher/p-16.jpg"]}, {"n": "③-8 카드뉴스 점검표 (8차시)", "s": ["materials/mid-3/sheets/p-13.jpg"], "t": ["materials/mid-3/teacher/p-17.jpg"]}, {"n": "③-9 캠페인 운영 기록지 (9차시)", "s": ["materials/mid-3/sheets/p-14.jpg", "materials/mid-3/sheets/p-15.jpg"], "t": ["materials/mid-3/teacher/p-18.jpg", "materials/mid-3/teacher/p-19.jpg", "materials/mid-3/teacher/p-20.jpg"]}, {"n": "③-10 장보기 약속 카드 (10차시)", "s": ["materials/mid-3/sheets/p-16.jpg"], "t": ["materials/mid-3/teacher/p-21.jpg"]}, {"n": "③-11 탐사 돌아보기 (11차시)", "s": ["materials/mid-3/sheets/p-17.jpg", "materials/mid-3/sheets/p-18.jpg"], "t": ["materials/mid-3/teacher/p-22.jpg", "materials/mid-3/teacher/p-23.jpg"]}, {"n": "교사용 부록", "s": ["materials/mid-3/teacher/p-24.jpg", "materials/mid-3/teacher/p-25.jpg"], "t": []}];let it=0,pg=0,tch=false;
+const $=id=>document.getElementById(id);
+function pages(){const x=D[it];return tch&&x.t.length?x.t:x.s}
+function show(){
+  if(!D.length){$('m').innerHTML='<div class="empty">자료를 준비하고 있어요.<br>사이트에 올라오면 여기서 바로 볼 수 있어요.</div>';$('pv').hidden=$('nx').hidden=true;return}
+  const P=pages();pg=Math.max(0,Math.min(pg,P.length-1));
+  $('img').src='../../'+P[pg];$('img').alt=D[it].n+' '+(pg+1)+'쪽';
+  $('cnt').textContent=(pg+1)+' / '+P.length;
+  [...$('tabs').children].forEach((b,i)=>b.classList.toggle('on',i===it));
+  $('tabs').children[it]?.scrollIntoView({inline:'nearest',block:'nearest'});
+  const hasT=D[it].t.length>0;$('mode').innerHTML=hasT?`<button id="tg" class="${tch?'on':''}">${tch?'교사용 보는 중':'교사용 보기'}</button>`:'';
+  if(hasT)$('tg').onclick=()=>{tch=!tch;pg=0;show()};
+  const n=P[pg+1]||(D[it+1]&&D[it+1].s[0]);if(n){const im=new Image();im.src='../../'+n}
+}
+function step(d){const P=pages();pg+=d;if(pg>=P.length){if(it<D.length-1){it++;pg=0}else pg=P.length-1}else if(pg<0){if(it>0){it--;pg=pages().length-1}else pg=0}show()}
+$('tabs').innerHTML=D.map((x,i)=>`<button data-i="${i}" title="${x.n}">${x.n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){it=+b.dataset.i;pg=0;show()}};
+$('pv').onclick=$('sl').onclick=()=>step(-1);$('nx').onclick=$('sr').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+show();
+</script></body></html>
