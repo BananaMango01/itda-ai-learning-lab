@@ -643,6 +643,16 @@ details li{display:grid;grid-template-columns:96px 1fr;gap:8px}
 header nav .nv > a,header nav a.nv{color:var(--nc);border:1.5px solid color-mix(in srgb,var(--nc) 60%,transparent);background:color-mix(in srgb,var(--nc) 12%,transparent);font-weight:700}
 header nav .nv > a:hover,header nav a.nv:hover{background:color-mix(in srgb,var(--nc) 26%,transparent);color:#fff}
 header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{background:var(--nc);border-color:var(--nc);color:#13213A}
+
+/* ZEP 전시관 입구 */
+header nav a.zep-nav{color:#13213A;background:#F2B33D;font-weight:700;border-radius:999px}
+header nav a.zep-nav:hover{background:#FFD27A;color:#13213A}
+.btn.zep{border-color:#F2B33D;color:#F2B33D}
+.btn.zep:hover{background:#F2B33D;color:#13213A}
+.close-zep{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700;font-size:clamp(14px,min(1.9vh,.95vw),19px)}
+.close-zep span{background:#13213A;color:#fff;padding:6px 14px;border-radius:999px}
+.close-zep:hover .close-art{transform:translateY(-3px)}
+.close-zep .close-art{transition:transform .2s}
 </style>
 </head>
 <body>
@@ -657,6 +667,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
       <div class="sub"><a href="#hall">① 프로젝트 구성도</a><a href="#list">② 프로젝트 목록</a></div></div>
     <a class="nv" style="--nc:#F2B33D" href="#lib" data-for="lib">개발자료</a>
     <a href="#close" data-for="close">성과와 제언</a>
+    <a class="zep-nav" data-zep href="#" target="_blank" rel="noopener">ZEP 전시관 ↗</a>
   </nav>
 </header>
 <nav class="dots" aria-label="화면 이동">
@@ -682,6 +693,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
         <div class="btns">
           <a class="btn solid" href="#story">잇:다 이야기</a>
           <a class="btn" href="#hall">프로젝트 전시관</a>
+          <a class="btn zep" data-zep href="#" target="_blank" rel="noopener">ZEP 전시관 입장 ↗</a>
         </div>
       </div>
       <div class="slot" data-src="assets/hero-islands.png" data-size="1920×1200 투명 배경"></div>
@@ -778,7 +790,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
     <div class="close-head">
       <div><span class="eyebrow">성과와 제언</span><h2 class="title">잇:다가 남긴 것, 이어 갈 길</h2>
         <p class="lede">아홉 개의 역과 그 모두를 감싼 약속 승차권, 열 개의 프로젝트를 지나 노선의 끝에 닿았습니다.<br>우리가 만든 것을 정리하고, 다른 학교 교실로 이어 가는 길을 제안합니다.</p></div>
-      <div class="slot light close-art" data-src="assets/zep-hall.png" data-size="1600×1000"></div>
+      <a class="close-zep" data-zep href="#" target="_blank" rel="noopener" aria-label="ZEP 전시관 입장(새 창)"><div class="slot light close-art" data-src="assets/zep-hall.png" data-size="1600×1000"></div><span>노선의 끝, ZEP 전시관 입장 ↗</span></a>
     </div>
     <div class="close-cols">
       <article style="--c:var(--lo)"><span class="ck">성과</span><h3>무엇을 만들었나</h3><ol>
@@ -1060,13 +1072,14 @@ function openP(id){
   full.querySelector("[data-close]").focus();
   if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>fitFull(),250);}
 }
+document.querySelectorAll("[data-zep]").forEach(a=>{if(ZEP.url)a.href=ZEP.url;else a.remove();});
 function openZep(){
   back=document.activeElement; full.style.setProperty("--c","var(--dawn)");
   full.innerHTML=`<div class="slot" data-src="assets/zep-hall.png" data-size="1600×1000"></div>
     <div class="full-side"><div class="full-top"><span class="line"><i></i>노선의 끝</span><div class="full-ctrl"><button type="button" data-close>닫기</button></div></div>
     <h2 id="fTitle">${ZEP.name}</h2><p class="sub">${ZEP.sub}</p>
     <p class="question">세 노선의 아이들이 만든 그림 편지와 그래프와 앱이 한 공간에 모입니다.<br>부스에 들어가면 작품을 보고, 웹앱을 바로 열어 볼 수 있습니다.</p>
-    <div class="res"><div class="res-list">${ZEP.url?`<a href="${ZEP.url}" target="_blank" rel="noopener"><small>ZEP</small>전시관 입장</a>`:`<span><small>ZEP · 준비 중</small>전시관 입장</span>`}</div></div></div>`;
+    <div class="res"><div class="res-list">${ZEP.url?`<a class="res-open res-slot" href="${ZEP.url}" target="_blank" rel="noopener"><small>ZEP · 새 창</small>전시관 입장하기<em class="res-note">${ZEP.url.replace("https://","")}</em></a>`:`<span><small>ZEP · 준비 중</small>전시관 입장</span>`}</div></div></div>`;
   fillSlots(full);
   full.querySelector("[data-close]").addEventListener("click",closeFull);
   full.classList.add("open"); document.body.style.overflow="hidden"; full.querySelector("[data-close]").focus(); if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>fitFull(),250);}
