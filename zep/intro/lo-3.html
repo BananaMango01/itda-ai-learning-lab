@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>세계 친구에게 띄우는 움직이는 그림 편지</title><style>
+@font-face{font-family:P;src:url(../../apps/_shared/fonts/pretendard-400.woff2)format("woff2");font-weight:400}
+@font-face{font-family:P;src:url(../../apps/_shared/fonts/pretendard-600.woff2)format("woff2");font-weight:600}
+@font-face{font-family:P;src:url(../../apps/_shared/fonts/pretendard-800.woff2)format("woff2");font-weight:800}
+@font-face{font-family:H;src:url(../../apps/_shared/fonts/paperlogy-800.woff2)format("woff2");font-weight:800}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#EEF2F7;font-family:P,system-ui,sans-serif;color:#1E2A40}
+#st{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:radial-gradient(circle at 18% 55%,#fff 0,#EAF1FA 45%,#E3EAF4 100%);overflow:hidden}
+.tabs{position:absolute;right:40px;top:28px;display:flex;gap:10px;z-index:2}
+.tabs button{font:700 22px P;border:2px solid #1E2A40;background:#fff;color:#1E2A40;border-radius:999px;padding:10px 24px;cursor:pointer}
+.tabs button.on{background:#1E2A40;color:#fff}
+.pg{position:absolute;inset:0;display:none}.pg.on{display:block}
+.pic{position:absolute;left:30px;top:150px;width:520px;height:600px;object-fit:contain}
+.R{position:absolute;left:590px;right:60px;top:96px;bottom:36px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.line{font:800 21px P;color:#4A5568;display:flex;align-items:center;gap:12px}.line i{width:44px;height:8px;border-radius:8px;background:var(--c)}
+h1{font:800 60px/1.18 H;margin:6px 0 0;letter-spacing:-1px}
+.sub{font:600 30px/1.5 P;color:#4A5568;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#fff;border-radius:999px;padding:8px 18px;font:600 22px P;box-shadow:0 1px 3px #0001}.chips span:first-child.star{background:var(--c);color:#fff}
+.q{border-left:8px solid var(--c);padding:6px 0 6px 20px;font:800 33px/1.45 P;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:4px}
+.two h4{font:800 25px P;color:#6B7690;margin:0 0 8px}.two p{font:500 27px/1.6 P;margin:0}
+.F{position:absolute;left:50px;right:50px;top:96px;bottom:36px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.F h1{font-size:50px}.F .q{font-size:32px}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+.st{background:#fff;border-radius:22px;padding:22px 24px;border-top:10px solid var(--k);box-shadow:0 4px 14px #0001;display:flex;flex-direction:column;gap:10px}
+.st b{font:800 40px H;display:flex;align-items:baseline;gap:10px}.st b em{font-style:normal;color:var(--k);font-size:62px}
+.st p{font:500 30px/1.55 P;margin:0}
+.eth{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.eth div{background:#fff;border-radius:22px;padding:26px;border-top:10px solid var(--k);box-shadow:0 4px 14px #0001}
+.eth b{font:800 34px H;display:block}.eth span{font:600 21px P;color:#6B7690;display:block;margin:10px 0 18px}.eth p{font:600 34px/1.6 P;margin:0}
+.mini{position:absolute;right:40px;bottom:24px;width:150px;opacity:.95}
+</style></head><body><div id="st" style="--c:#E8566A">
+<div class="tabs"><button data-p="about">프로젝트 소개</button><button data-p="flow">수업 흐름 (ITDA)</button></div>
+<section class="pg" id="about"><img class="pic" src="../../assets/thumbs/lo-3.png" alt=""><div class="R"><div class="line"><i></i>저학년 · 1~2학년 · 함께 보는 AI</div><h1>세계 친구에게 띄우는 움직이는 그림 편지</h1><p class="sub">말이 달라도 그림과 노래로 우리 반 마음을 세계 친구에게 잇다</p><div class="chips"><span class="star">★ 동아리 프로젝트</span><span class="">2학년 1학기 · 예술 동아리</span><span class="">창체(동아리), 통합, 국어</span><span class="">세계시민 · 함께 보는 AI</span><span class="">시수 10 = 창체 6, 즐거운 생활 2, 바른 생활 1, 국어 1</span></div><p class="q">말이 다른 친구와도 마음을 나눌 수 있을까?</p><div class="two"><div><h4>만드는 것</h4><p>움직이는 그림 편지 영상 · 우리 반 노래(선생님이 수노로 만든 AI 노래) · 세계 친구에게 보내는 소개 편지 · 그림 편지 장면 카드</p></div><div><h4>AI와 함께하는 방법</h4><p>학생은 AI를 직접 쓰지 않아요. 선생님이 애니메이티드 드로잉으로 학생 그림을 움직이면, AI가 찍은 관절 점을 반 전체가 함께 보고 고쳐요(7차시). 선생님이 수노로 만든 노래 두 가지를 노랫말 학습지와 견주어 듣고 반이 함께 골라요(8차시). 완성한 편지에는 &#x27;그림: 나 / 움직임·가락: AI / 노랫말: 우리 반&#x27;처럼 만든 이를 나누어 밝혀요.</p></div></div></div></section>
+<section class="pg" id="flow"><div class="F"><div class="line"><i></i>저학년 · 1~2학년 · 함께 보는 AI</div><h1>세계 친구에게 띄우는 움직이는 그림 편지</h1><p class="q">말이 다른 친구와도 마음을 나눌 수 있을까?</p><div class="track"><div class="st" style="--k:#E8566A"><b><em>I</em>묻다</b><p>부산세계시민축제 장면과 아기 철새 포롱의 부탁으로 문제를 만나고, 궁금해요 질문 카드를 써서 질문 우체통에 넣어요. (1차시)</p></div><div class="st" style="--k:#20A296"><b><em>T</em>찾다</b><p>세계의 인사와 노래를 따라 하고, 낯선 문화 장면의 까닭을 짐작하며 &#x27;다름&#x27;을 존중하는 말을 찾아요. (2·3차시)</p></div><div class="st" style="--k:#E0A21E"><b><em>D</em>짓다</b><p>나를 소개하는 편지와 마음 한 줄을 쓰고, 우리 반 노랫말을 지어요. 인사하는 내 캐릭터를 그려 AI가 움직이게 하고, AI 노래 두 가지를 노랫말과 견주어 골라 그림 편지 장면을 짜요. (4~9차시)</p></div><div class="st" style="--k:#7D8FE0"><b><em>A</em>잇다</b><p>시사회에서 그림 편지 영상을 함께 보고, 친구 편지에 소인 스티커와 칭찬 한 줄을 남긴 뒤 ZEP &#x27;포롱의 우체국&#x27;에 전시해요. (10차시)</p></div></div></div></section>
+</div><script>
+const st=document.getElementById('st');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}
+function shrink(box){let f=1;box.style.zoom=1;while(box.scrollHeight>box.clientHeight+2&&f>0.6){f-=0.04;box.style.zoom=f}}
+function show(p){document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id===p));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ document.querySelectorAll('#'+p+' .R, #'+p+' .F').forEach(shrink)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.p));
+addEventListener('resize',fit);addEventListener('hashchange',()=>show(location.hash==='#flow'?'flow':'about'));fit();show(location.hash==='#flow'?'flow':'about');document.fonts.ready.then(()=>show(document.querySelector('.pg.on').id));
+</script></body></html>

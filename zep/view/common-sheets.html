@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>학생 활동지 · 잇:다 노선의 약속 승차권</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>@font-face{font-family:Pretendard;src:url(../../apps/_shared/fonts/pretendard-600.woff2)format("woff2");font-weight:600}@font-face{font-family:Pretendard;src:url(../../apps/_shared/fonts/pretendard-800.woff2)format("woff2");font-weight:800}</style>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{background:#14213a;color:#f3f1ea;font-family:Pretendard,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -25,7 +25,7 @@ main img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box
 <nav id="tabs"></nav>
 <main id="m"><div class="side l" id="sl"></div><img id="img" alt=""><div class="side r" id="sr"></div></main>
 <script>
-const D=[];let it=0,pg=0,tch=false;
+const D=[{"n": "③-1 화면 속 세상 여행 지도 (저학년 1차시)", "s": ["materials/ethics/sheets/p-01.jpg"], "t": ["materials/ethics/teacher/p-02.jpg"]}, {"n": "③-2 개찰구 약속 카드 (저학년 2차시)", "s": ["materials/ethics/sheets/p-02.jpg"], "t": ["materials/ethics/teacher/p-03.jpg"]}, {"n": "③-3 우리 반 약속 승차권 (저학년 3차시)", "s": ["materials/ethics/sheets/p-03.jpg"], "t": ["materials/ethics/teacher/p-04.jpg"]}, {"n": "③-4 나의 디지털 발자국 지도 (중학년 1차시)", "s": ["materials/ethics/sheets/p-04.jpg"], "t": ["materials/ethics/teacher/p-05.jpg"]}, {"n": "③-5 생각 먼저 정거장 기록지 (중학년 2차시 · 과정중심평가 1)", "s": ["materials/ethics/sheets/p-05.jpg", "materials/ethics/sheets/p-06.jpg"], "t": ["materials/ethics/teacher/p-06.jpg", "materials/ethics/teacher/p-07.jpg", "materials/ethics/teacher/p-08.jpg"]}, {"n": "③-6 캠페인 포스터 설계도 (중학년 3차시)", "s": ["materials/ethics/sheets/p-07.jpg"], "t": ["materials/ethics/teacher/p-09.jpg"]}, {"n": "③-7 AI와 나, 어디까지? 질문 카드 (고학년 1차시)", "s": ["materials/ethics/sheets/p-08.jpg"], "t": ["materials/ethics/teacher/p-10.jpg"]}, {"n": "③-8 추천의 비밀 탐구지 (고학년 2차시)", "s": ["materials/ethics/sheets/p-09.jpg"], "t": ["materials/ethics/teacher/p-11.jpg"]}, {"n": "③-9 AI 맡김 판정 기록지 (고학년 3차시 · 과정중심평가 2)", "s": ["materials/ethics/sheets/p-10.jpg", "materials/ethics/sheets/p-11.jpg"], "t": ["materials/ethics/teacher/p-12.jpg", "materials/ethics/teacher/p-13.jpg", "materials/ethics/teacher/p-14.jpg"]}, {"n": "③-10 카드뉴스 설계도 (고학년 4차시)", "s": ["materials/ethics/sheets/p-12.jpg"], "t": ["materials/ethics/teacher/p-15.jpg"]}, {"n": "교사용 안내와 부록", "s": ["materials/ethics/teacher/p-01.jpg", "materials/ethics/teacher/p-16.jpg", "materials/ethics/teacher/p-17.jpg"], "t": []}];let it=0,pg=0,tch=false;
 const $=id=>document.getElementById(id);
 function pages(){const x=D[it];return tch&&x.t.length?x.t:x.s}
 function show(){
