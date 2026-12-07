@@ -383,7 +383,7 @@ header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;he
 .res-list span{color:#8A95A7}
 .res-list .res-open{text-decoration:none;box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 42px 10px 16px;border-radius:12px;background:#fff;font-size:15px;min-width:150px;position:relative;border:2px solid color-mix(in srgb,var(--c,#2BB3A6) 60%,#fff);color:var(--ink);font-weight:700;font-family:var(--sans);transition:background .15s,transform .15s}
 .res-list .res-open small{font-weight:400}
-.res-list .res-open .res-note{font-style:normal;font-weight:400;font-size:12.5px;color:#5b6472;margin-top:3px;max-width:260px;line-height:1.4}
+.res-list .res-open .res-note{font-style:normal;font-weight:400;font-size:12.5px;color:#5b6472;margin-top:3px;max-width:260px;line-height:1.4}.res-list .res-open.wide .res-note{max-width:none}
 .res-list .res-open::after{content:"↗";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--c,#2BB3A6)}
 .res-list .res-open:hover{background:color-mix(in srgb,var(--c,#2BB3A6) 12%,#fff);transform:translateY(-2px)}
 /* 자료 보기 창 */
@@ -1124,14 +1124,14 @@ function noteHtml(t){return String(t).split(/\s+·\s+/).map(seg=>(seg.match(/「
 function resBtn({sl,g,plan,sum},i){
   const items=g[1], cls=sl.wide?" wide":"";
   if(!items.length) return `<span class="res-slot${cls}"><small>${esc(sl.t)} · 준비 중</small>${plan.length?`<span class="res-note">${noteHtml(plan.join(" · "))}</span>`:"곧 올라와요"}</span>`;
-  const isImg=items.every(x=>x.img), cnt=isImg?items.reduce((a,x)=>a+x.img.length,0):items.length;
-  return `<button type="button" class="res-open res-slot${cls}" data-ri="${i}"><small>${cnt}${isImg?sl.unit:"개"}</small>${esc(sl.t)}<em class="res-note">${noteHtml(sum&&sum.length?sum.join(" · "):items.map(x=>x.n).join(" · "))}</em></button>`;
+  const isImg=items.every(x=>x.img), cnt=isImg&&!sl.wide?items.reduce((a,x)=>a+x.img.length,0):items.length;
+  return `<button type="button" class="res-open res-slot${cls}" data-ri="${i}"><small>${cnt}${isImg&&!sl.wide?sl.unit:"개"}</small>${esc(sl.t)}<em class="res-note">${noteHtml(sum&&sum.length?sum.join(" · "):items.map(x=>x.n).join(" · "))}</em></button>`;
 }
 function resBlock(res){const G=resGroups(res);return {html:`<div class="res"><h4>자료</h4><div class="res-list">${G.map(resBtn).join("")}</div></div>`,G};}
 function openViewer(g){
   vG=g; vBack=document.activeElement; vPage=0; vItem=0;
   const [t,items]=g, isImg=items.every(x=>x.img);
-  vPages=isImg?items.flatMap((x,k)=>x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map(src=>({src,k}))):[];
+  vPages=isImg?items.flatMap((x,k)=>x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map((src,i)=>({src,k,i}))):[];
   const hasPair=isImg&&items.some(x=>x.tImg);
   viewer.innerHTML=`<div class="v-top"><div class="v-title"><small>${esc(t)}</small><b id="vName"></b></div>
     <div class="v-ctrl">${isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
@@ -1146,9 +1146,9 @@ function openViewer(g){
   isImg?vGo(0):vWeb(0);
   viewer.classList.add("open"); viewer.querySelector("[data-vclose]").focus();
 }
-function vMark(k){
+function vMark(k,i){
   const x=vG[1][k]; vItem=k;
-  document.getElementById("vName").textContent=x.n+(x.sub?` (${x.sub})`:"");
+  document.getElementById("vName").textContent=(x.caps&&x.caps[i]!=null)?x.caps[i]:x.n+(x.sub?` (${x.sub})`:"");
   document.getElementById("vNote").textContent=x.note||"";
   viewer.querySelectorAll("[data-vt]").forEach(b=>{const on=Number(b.dataset.vt)===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
 }
@@ -1159,7 +1159,7 @@ function vGo(i){
     fS.hidden=!pg.src; fT.hidden=!pg.tsrc; if(pg.src)iS.src=pg.src; if(pg.tsrc)iT.src=pg.tsrc; pr.classList.toggle("solo",!(pg.src&&pg.tsrc));
     if(!pg.tsrc&&pg.src&&!vG[1][pg.k].tImg){fS.querySelector("figcaption").textContent=vG[1][pg.k].n;}else{fS.querySelector("figcaption").textContent="학생용";}}
   else iS.src=pg.src;
-  vMark(pg.k);
+  vMark(pg.k,pg.i);
   const c=document.getElementById("vCount"); if(c)c.textContent=`${vPage+1} / ${vPages.length}`;
   viewer.querySelectorAll("[data-vp]").forEach(b=>b.classList.toggle("on",Number(b.dataset.vp)===vPage));
   const on=viewer.querySelector("[data-vp].on"); if(on)on.scrollIntoView({block:"nearest",inline:"center"});

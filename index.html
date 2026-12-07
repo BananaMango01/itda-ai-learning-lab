@@ -383,7 +383,7 @@ header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;he
 .res-list span{color:#8A95A7}
 .res-list .res-open{text-decoration:none;box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 42px 10px 16px;border-radius:12px;background:#fff;font-size:15px;min-width:150px;position:relative;border:2px solid color-mix(in srgb,var(--c,#2BB3A6) 60%,#fff);color:var(--ink);font-weight:700;font-family:var(--sans);transition:background .15s,transform .15s}
 .res-list .res-open small{font-weight:400}
-.res-list .res-open .res-note{font-style:normal;font-weight:400;font-size:12.5px;color:#5b6472;margin-top:3px;max-width:260px;line-height:1.4}
+.res-list .res-open .res-note{font-style:normal;font-weight:400;font-size:12.5px;color:#5b6472;margin-top:3px;max-width:260px;line-height:1.4}.res-list .res-open.wide .res-note{max-width:none}
 .res-list .res-open::after{content:"↗";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--c,#2BB3A6)}
 .res-list .res-open:hover{background:color-mix(in srgb,var(--c,#2BB3A6) 12%,#fff);transform:translateY(-2px)}
 /* 자료 보기 창 */
@@ -1091,7 +1091,7 @@ const P=[
    {n:"⑪ 돌아보기와 나누기 (10차시)",sub:"학생용 앞뒷면 · 교사용 해설 · 채점 기준과 운영",img:["materials/hi-2/sheets/p-21.jpg","materials/hi-2/sheets/p-22.jpg"],tImg:["materials/hi-2/teacher/p-27.jpg","materials/hi-2/teacher/p-28.jpg","materials/hi-2/teacher/p-29.jpg"]},
    {n:"교사용 부록",sub:"선생님 한마디 맞춤형 피드백 문장 모음",img:["materials/hi-2/teacher/p-30.jpg","materials/hi-2/teacher/p-31.jpg"]}],"활동지 11개 · 학생용과 교사용 해설(예시 답안·지도 방법·피드백)을 나란히"],
        ["수업용 웹앱",[{n:"안용복의 뱃길 지도",sub:"2차시 · 전자칠판 모둠 대결 / 크롬북 혼자 둘러보기",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-2/voyage-map/"},{n:"안용복의 답장",sub:"7차시 수업 전 · 교사용 답장 카드 만들기",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-2/reply/"}]],
-       ["수업 결과물",[{n:"공익 광고 ① 87.4km, 가까운 우리 섬",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-01.jpg"]},{n:"공익 광고 ② 두 섬이 함께 지키는 바다",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-02.jpg"]},{n:"공익 광고 ③ 독도의 주인공들을 지켜 주세요",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-03.jpg"]},{n:"공익 광고 ④ 독도 바다는 보물 창고",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-04.jpg"]},{n:"공익 광고 ⑤ 한 사람의 용기가 바다를 지켰어요",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-05.jpg"]},{n:"공익 광고 ⑥ 옛 지도와 기록이 말해요",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-06.jpg"]},{n:"공익 광고 ⑦ 퍼 나르기 전에 확인하기!",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-07.jpg"]},{n:"공익 광고 ⑧ 깨끗한 독도 바다, 우리가 지켜요",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-08.jpg"]},{n:"공익 광고 ⑨ 10월 25일은 독도의 날",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-09.jpg"]},{n:"공익 광고 ⑩ 독도 바위의 이름을 불러 주세요",sub:"9차시 · 캔바",img:["materials/hi-2/works/ad-10.jpg"]},{n:"독도 안내 책 예시 (준비 중)",sub:"10차시 · 캔바 · 3권",img:["materials/hi-2/works/book-soon.jpg"],note:"캔바로 만든 독도 안내 책 예시 3권을 곧 올려요."},{n:"독도 4컷 만화 예시 (준비 중)",sub:"8차시 · 투닝 · 4편",img:["materials/hi-2/works/comic-soon.jpg"],note:"투닝으로 만든 독도 4컷 만화 예시 4편을 곧 올려요."}],"독도 공익 광고 예시 10장 · 독도 안내 책 3권(준비 중) · 독도 4컷 만화 4편(준비 중)"]]},
+       ["수업 결과물",[{n:"독도 공익 광고",sub:"9차시 · 캔바 · 10장",img:["materials/hi-2/works/ad-01.jpg","materials/hi-2/works/ad-02.jpg","materials/hi-2/works/ad-03.jpg","materials/hi-2/works/ad-04.jpg","materials/hi-2/works/ad-05.jpg","materials/hi-2/works/ad-06.jpg","materials/hi-2/works/ad-07.jpg","materials/hi-2/works/ad-08.jpg","materials/hi-2/works/ad-09.jpg","materials/hi-2/works/ad-10.jpg"],caps:["① 87.4km, 가까운 우리 섬","② 두 섬이 함께 지키는 바다","③ 독도의 주인공들을 지켜 주세요","④ 독도 바다는 보물 창고","⑤ 한 사람의 용기가 바다를 지켰어요","⑥ 옛 지도와 기록이 말해요","⑦ 퍼 나르기 전에 확인하기!","⑧ 깨끗한 독도 바다, 우리가 지켜요","⑨ 10월 25일은 독도의 날","⑩ 독도 바위의 이름을 불러 주세요"]},{n:"우리 반 독도 안내 책자",sub:"10차시 · 캔바 · 3권 · 준비 중",img:["materials/hi-2/works/book-soon.jpg"]},{n:"4컷 디지털 만화",sub:"8차시 · 투닝 · 4편 · 준비 중",img:["materials/hi-2/works/comic-soon.jpg"]}],"독도 공익 광고 · 우리 반 독도 안내 책자 · 4컷 디지털 만화"]]},
  {id:"hi-3",line:"hi",no:3,name:"생활 속 문제를 푸는 우리들의 앱 디자인 랩",sub:"학교 안의 불편을 찾아 다른 학년 친구들의 하루와 잇다",
   grade:"6학년 2학기 SW·AI 메이커스 동아리",subj:"창체(동아리 활동), 국어, 실과, 도덕",theme:"SW·AI 교육",hours:"시수 10 = 창체 6, 국어 2, 실과 1, 도덕 1",
   q:"내가 만든 앱은 누구의 어떤 하루를 바꿀 수 있을까? 쓰는 사람의 마음은 어떻게 알아낼 수 있을까?",
@@ -1396,14 +1396,14 @@ function noteHtml(t){return String(t).split(/\s+·\s+/).map(seg=>(seg.match(/「
 function resBtn({sl,g,plan,sum},i){
   const items=g[1], cls=sl.wide?" wide":"";
   if(!items.length) return `<span class="res-slot${cls}"><small>${esc(sl.t)} · 준비 중</small>${plan.length?`<span class="res-note">${noteHtml(plan.join(" · "))}</span>`:"곧 올라와요"}</span>`;
-  const isImg=items.every(x=>x.img), cnt=isImg?items.reduce((a,x)=>a+x.img.length,0):items.length;
-  return `<button type="button" class="res-open res-slot${cls}" data-ri="${i}"><small>${cnt}${isImg?sl.unit:"개"}</small>${esc(sl.t)}<em class="res-note">${noteHtml(sum&&sum.length?sum.join(" · "):items.map(x=>x.n).join(" · "))}</em></button>`;
+  const isImg=items.every(x=>x.img), cnt=isImg&&!sl.wide?items.reduce((a,x)=>a+x.img.length,0):items.length;
+  return `<button type="button" class="res-open res-slot${cls}" data-ri="${i}"><small>${cnt}${isImg&&!sl.wide?sl.unit:"개"}</small>${esc(sl.t)}<em class="res-note">${noteHtml(sum&&sum.length?sum.join(" · "):items.map(x=>x.n).join(" · "))}</em></button>`;
 }
 function resBlock(res){const G=resGroups(res);return {html:`<div class="res"><h4>자료</h4><div class="res-list">${G.map(resBtn).join("")}</div></div>`,G};}
 function openViewer(g){
   vG=g; vBack=document.activeElement; vPage=0; vItem=0;
   const [t,items]=g, isImg=items.every(x=>x.img);
-  vPages=isImg?items.flatMap((x,k)=>x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map(src=>({src,k}))):[];
+  vPages=isImg?items.flatMap((x,k)=>x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map((src,i)=>({src,k,i}))):[];
   const hasPair=isImg&&items.some(x=>x.tImg);
   viewer.innerHTML=`<div class="v-top"><div class="v-title"><small>${esc(t)}</small><b id="vName"></b></div>
     <div class="v-ctrl">${isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
@@ -1418,9 +1418,9 @@ function openViewer(g){
   isImg?vGo(0):vWeb(0);
   viewer.classList.add("open"); viewer.querySelector("[data-vclose]").focus();
 }
-function vMark(k){
+function vMark(k,i){
   const x=vG[1][k]; vItem=k;
-  document.getElementById("vName").textContent=x.n+(x.sub?` (${x.sub})`:"");
+  document.getElementById("vName").textContent=(x.caps&&x.caps[i]!=null)?x.caps[i]:x.n+(x.sub?` (${x.sub})`:"");
   document.getElementById("vNote").textContent=x.note||"";
   viewer.querySelectorAll("[data-vt]").forEach(b=>{const on=Number(b.dataset.vt)===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
 }
@@ -1431,7 +1431,7 @@ function vGo(i){
     fS.hidden=!pg.src; fT.hidden=!pg.tsrc; if(pg.src)iS.src=pg.src; if(pg.tsrc)iT.src=pg.tsrc; pr.classList.toggle("solo",!(pg.src&&pg.tsrc));
     if(!pg.tsrc&&pg.src&&!vG[1][pg.k].tImg){fS.querySelector("figcaption").textContent=vG[1][pg.k].n;}else{fS.querySelector("figcaption").textContent="학생용";}}
   else iS.src=pg.src;
-  vMark(pg.k);
+  vMark(pg.k,pg.i);
   const c=document.getElementById("vCount"); if(c)c.textContent=`${vPage+1} / ${vPages.length}`;
   viewer.querySelectorAll("[data-vp]").forEach(b=>b.classList.toggle("on",Number(b.dataset.vp)===vPage));
   const on=viewer.querySelector("[data-vp].on"); if(on)on.scrollIntoView({block:"nearest",inline:"center"});
