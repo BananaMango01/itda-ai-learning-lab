@@ -68,9 +68,10 @@ _shared/
 | 저학년 놀이 글자(단추·카드·풍선 글자) | `var(--font-play)` · `.itda-play` | Jua |
 | 옛 기록 느낌 (hi-2) | `var(--font-old)` · `.itda-old` | Gowun Batang 400·700 |
 | 저학년 부드러운 본문 | `var(--font-soft)` · `.itda-soft` | Gowun Dodum |
+| 고학년 놀이·실험 제목 (공통 프로젝트 6학년 앱) | `var(--font-bold)` · `.itda-bold` | Do Hyeon |
 
 - **한 화면에 글꼴은 2종까지.** 예: 제목 Paperlogy + 본문 Pretendard, 또는 놀이 글자 Jua + 본문 Gowun Dodum.
-- Jua와 Gowun Dodum은 굵기가 하나뿐입니다. `font-weight:400`으로 쓰세요. 더 굵게 지정하면 컴퓨터가 억지로 굵힌 글씨가 됩니다.
+- Jua·Gowun Dodum·Do Hyeon은 굵기가 하나뿐입니다. `font-weight:400`으로 쓰세요. 더 굵게 지정하면 컴퓨터가 억지로 굵힌 글씨가 됩니다.
 - 지마켓 산스(사이트 제목 글꼴)는 저장소에 넣지 않습니다. 필요하면 아래 간판 도구로 **그림으로 굳혀서** 씁니다.
 
 ## 3. 글자 크기 단계 (전자칠판 1920 기준)
@@ -118,7 +119,7 @@ _shared/
 1. `tools/make-title.html`을 브라우저로 엽니다(로컬 서버 또는 배포 주소 `…/apps/_shared/tools/make-title.html`).
 2. 다음을 정합니다.
    - 글자
-   - 글꼴: 지마켓 산스·Paperlogy·Jua·Gowun Batang
+   - 글꼴: 지마켓 산스·Paperlogy·Jua·Do Hyeon·Gowun Batang
    - 색: 줄 색 빨리 고르기 단추를 써도 됩니다.
    - 테두리 굵기, 입체 두께, 그림자 흐림
 3. **webp로 저장**을 누르고, 그 앱 `assets/`에 넣습니다.
@@ -146,11 +147,12 @@ _shared/
 | fonts/gowun-batang-400.woff2 | Gowun Batang Regular | 219KB |
 | fonts/gowun-batang-700.woff2 | Gowun Batang Bold | 185KB |
 | fonts/gowun-dodum-400.woff2 | Gowun Dodum | 168KB |
+| fonts/dohyeon-400.woff2 | Do Hyeon | 175KB |
 
 - 모두 SIL Open Font License(OFL) 1.1 무료 글꼴입니다. 라이선스 원문은 `fonts/OFL-*.txt`에 있습니다.
 - 받은 곳:
   - Pretendard: github.com/orioncactus/pretendard 1.3.9 릴리스
-  - Jua·Gowun: github.com/google/fonts ofl/
+  - Jua·Gowun·Do Hyeon: github.com/google/fonts ofl/
   - Paperlogy: 제작사 PT&(designptn.com)의 배포본을 눈누 저장소에서 받음. 글꼴 파일 안에 OFL 1.1이라고 적혀 있음.
 - 파일 크기를 줄이려고 **한글 2,350자(KS X 1001) + 영문·숫자·문장부호 + apps/ 안에 실제로 쓰인 글자**만 남겼습니다.
 - 드물게 쓰는 글자(예: 똠, 햏)가 네모로 보이면 `fonts/make-fonts.py` 맨 위 설명대로 다시 만듭니다. 새 앱 파일에 그 글자가 들어 있으면 다시 만들 때 저절로 포함됩니다.

@@ -3,7 +3,7 @@
 원본 글꼴(TTF/OTF)을 SRC 폴더에 두고:  python3 make-fonts.py SRC
   - Pretendard-Regular/SemiBold/ExtraBold.otf (github.com/orioncactus/pretendard 릴리스)
   - Paperlogy-6SemiBold, Paperlogy-8ExtraBold (공식 배포처 designptn.com · 눈누, OFL 1.1)
-  - Jua-Regular.ttf, GowunBatang-Regular.ttf, GowunBatang-Bold.ttf, GowunDodum-Regular.ttf (github.com/google/fonts ofl/)
+  - Jua-Regular.ttf, GowunBatang-Regular.ttf, GowunBatang-Bold.ttf, GowunDodum-Regular.ttf, DoHyeon-Regular.ttf (github.com/google/fonts ofl/)
 남기는 글자: 한글 2,350자(KS X 1001) + 영문·숫자·문장부호·기호 + apps/ 안 파일에 실제로 쓰인 모든 글자
 """
 import pathlib, subprocess, sys
@@ -15,7 +15,7 @@ FONTS = {
     "Pretendard-ExtraBold.otf": "pretendard-800", "Jua-Regular.ttf": "jua-400",
     "Paperlogy-6SemiBold.woff2": "paperlogy-600", "Paperlogy-8ExtraBold.woff2": "paperlogy-800",
     "GowunBatang-Regular.ttf": "gowun-batang-400", "GowunBatang-Bold.ttf": "gowun-batang-700",
-    "GowunDodum-Regular.ttf": "gowun-dodum-400",
+    "GowunDodum-Regular.ttf": "gowun-dodum-400", "DoHyeon-Regular.ttf": "dohyeon-400",
 }
 
 def charset():

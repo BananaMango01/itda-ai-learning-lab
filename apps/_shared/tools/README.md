@@ -15,7 +15,7 @@
    | 칸 | 설명 |
    |---|---|
    | 간판 글자 | 앱 이름이나 프로젝트 이름 (30자까지) |
-   | 글꼴 | 지마켓 산스 Bold / Paperlogy ExtraBold·SemiBold / Jua / Gowun Batang Bold |
+   | 글꼴 | 지마켓 산스 Bold / Paperlogy ExtraBold·SemiBold / Jua / Do Hyeon / Gowun Batang Bold |
    | 줄 색 빨리 고르기 | 저학년 #E8566A · 중학년 #2BB3A6 · 고학년 #F2B33D · 밤색 남색 #13213A · 글자색 #1C2433 |
    | 글자 색·테두리 색 | 직접 고르기 |
    | 테두리 굵기 / 입체 두께 / 그림자 흐림 | 0이면 없음 |
