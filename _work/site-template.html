@@ -62,7 +62,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;height:var(--head);padding:0 5.5
 .brand b{font-family:var(--display);font-weight:800;font-size:24px}
 .brand small{font-weight:500;font-size:13px;color:var(--on-night-soft)}
 header nav{display:flex;gap:6px;margin-left:auto}
-header nav a{font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--on-night-soft)}
+header nav a{font-weight:500;font-size:clamp(15px,min(2vh,.95vw),18px);padding:8px 14px;border-radius:999px;color:var(--on-night-soft)}
 header nav a:hover,header nav a[aria-current="true"]{color:#fff;background:#ffffff14}
 header nav{align-items:center}
 header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;height:36px;box-sizing:border-box;padding-top:0;padding-bottom:0}
@@ -678,7 +678,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
         <span class="motto">2026 부산광역시교육청 AI·디지털 교사 동아리 「잇:다 AI 러닝랩」</span>
         <h1>수업을 잇다,<br>미래를 깨우다</h1>
         <p class="lede">교육과정과 수업과 평가를 잇고, 교실과 부산을 잇고<br>그리고 선생님과 선생님을 잇습니다.</p>
-        <p class="lede" style="margin-top:2vh">저학년, 중학년, 고학년 교실에서 함께 설계한<br>아홉 개의 AI·디지털 프로젝트 수업을 소개합니다.</p>
+        <p class="lede" style="margin-top:2vh">저학년, 중학년, 고학년 교실에서 함께 설계한<br>열 개의 AI·디지털 프로젝트 수업을 소개합니다.</p>
         <div class="btns">
           <a class="btn solid" href="#story">잇:다 이야기</a>
           <a class="btn" href="#hall">프로젝트 전시관</a>
@@ -737,7 +737,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
   <section class="screen" id="hall">
     <div class="slot light corner hall-bg" data-src="assets/hall-bg.png" data-size="1920×1080"></div>
     <div class="hall-top">
-      <div><span class="eyebrow">프로젝트 · ① 프로젝트 구성도</span><h2 class="title">세 갈래 노선, 아홉 개의 역</h2></div>
+      <div><span class="eyebrow">프로젝트 · ① 프로젝트 구성도</span><h2 class="title">세 갈래 노선과 환승역, 열 개의 역</h2></div>
       <nav class="switch" aria-label="프로젝트 보기"><a href="#hall" aria-current="true">프로젝트 구성도</a><a href="#list">프로젝트 목록</a></nav>
     </div>
     <div class="hall-body" id="hallBody">
@@ -753,7 +753,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
   <section class="screen" id="list">
     <div class="slot light corner hall-bg" data-src="assets/hall-bg.png" data-size="1920×1080"></div>
     <div class="hall-top">
-      <div><span class="eyebrow">프로젝트 · ② 프로젝트 목록</span><h2 class="title">세 갈래 노선, 아홉 개의 역</h2></div>
+      <div><span class="eyebrow">프로젝트 · ② 프로젝트 목록</span><h2 class="title">세 갈래 노선과 환승역, 열 개의 역</h2></div>
       <nav class="switch" aria-label="프로젝트 보기"><a href="#hall">프로젝트 구성도</a><a href="#list" aria-current="true">프로젝트 목록</a></nav>
     </div>
     <div class="hall-body as-grid">
@@ -777,7 +777,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
   <section class="screen" id="close"><div class="slot screen-bg light" data-src="assets/bg-story.png" data-size="1920×1080"></div>
     <div class="close-head">
       <div><span class="eyebrow">성과와 제언</span><h2 class="title">잇:다가 남긴 것, 이어 갈 길</h2>
-        <p class="lede">아홉 개의 역과, 그 모두를 감싼 윤리 프로젝트를 지나 노선의 끝에 닿았습니다.<br>우리가 만든 것을 정리하고, 다른 학교 교실로 이어 가는 길을 제안합니다.</p></div>
+        <p class="lede">아홉 개의 역과 그 모두를 감싼 약속 승차권, 열 개의 프로젝트를 지나 노선의 끝에 닿았습니다.<br>우리가 만든 것을 정리하고, 다른 학교 교실로 이어 가는 길을 제안합니다.</p></div>
       <div class="slot light close-art" data-src="assets/zep-hall.png" data-size="1600×1000"></div>
     </div>
     <div class="close-cols">
@@ -859,7 +859,7 @@ const NAMES={
 };
 P.forEach(p=>{p.name=NAMES[p.id][0];p.map=NAMES[p.id][1];});
 /* hi-3 내용은 project-data.js(결과보고서 기준)를 그대로 씀 */
-const ZEP={name:"우리들의 전시관",sub:"아홉 개 프로젝트의 작품과 웹앱이 모이는 ZEP 메타버스 전시관",url:""};
+const ZEP={name:"우리들의 전시관",sub:"열 개 프로젝트의 작품과 웹앱이 모이는 ZEP 메타버스 전시관",url:""};
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const NS="http://www.w3.org/2000/svg";
