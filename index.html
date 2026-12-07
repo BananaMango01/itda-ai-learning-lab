@@ -374,7 +374,14 @@ header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;he
 .res{margin-top:auto;padding-top:2vh;border-top:1px solid #C5CFDB}
 .res-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .res-list .res-slot{min-width:0;width:100%;box-sizing:border-box}
-.res-list .res-slot.wide{grid-column:1/-1}
+.res-list .res-slot.wide{grid-column:1/-1;flex-direction:row;align-items:center;column-gap:12px;row-gap:2px;flex-wrap:nowrap;white-space:nowrap}
+.res-list .res-slot.wide small{order:-1;flex:none;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,#2BB3A6) 14%,#fff)}
+.res-list .res-slot.wide .res-note{margin-top:0!important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res-list .res-slot.wide .res-note *{white-space:nowrap!important}
+.res-list .res-open:not(.wide)::after{top:14px;transform:none}
+.res-list .res-slot:not(.wide) .res-note .ni{white-space:normal!important;word-break:keep-all}
+.res-list .res-slot.wide .res-note::before{content:"|";margin-right:12px;color:#c6ccd6}
+@media (max-width:640px){.res-list .res-slot.wide{flex-wrap:wrap;white-space:normal}.res-list .res-slot.wide .res-note{flex-basis:100%;white-space:normal}.res-list .res-slot.wide .res-note::before{content:none}}
 .res-list .res-note{word-break:keep-all}.res-list span.res-note,.res-list .res-note span{display:inline;padding:0;margin:0;background:none;border-radius:0;min-width:0;font-size:inherit;color:inherit}.res-list .res-note .ni{white-space:nowrap}.res-list .res-note .ni.l{white-space:normal}
 .res-list .res-open .res-note{max-width:none}
 @media (max-width:640px){.res-list{grid-template-columns:1fr}}
@@ -958,7 +965,7 @@ const P=[
        ["수업용 웹앱",[{n:"부산을 자랑해! 도감",sub:"조사할 때",url:"https://bejewelled-alfajores-71feff.netlify.app/",shot:"materials/_lib/apps/mid-1-busan-jarang.jpg"},
                       {n:"부산 보물찾기 탐방대",sub:"확인·퀴즈",url:"https://busantreasure.netlify.app/",shot:"materials/_lib/apps/mid-1-busan-treasure.jpg"},
                       {n:"꼬마 큐레이터의 단서 갈매기",sub:"5차시 챗봇 인터뷰",ext:"https://mizou.com/preview-bot?ID=168225",shot:"materials/mid-1/shots/chatbot-gull.jpg",shotCap:"실제 대화 · 챗봇 답에서 도감에 없는 말을 찾아 '어디서 확인해요?'라고 되묻기",extMsg:"미조우(Mizou)로 만든 부산 안내 챗봇이에요. 미조우 누리집에서 열려요. 학생은 수업 때 선생님이 New Session으로 만든 링크로 들어가요."}]],
-       ["수업 결과물",[{n:"발표 자료 예시 ① 초량 이바구길과 168계단",sub:"캔바",url:"https://www.canva.com/design/DAHYmiLpLt4/wdSePDIbhcyammkD6NrYmA/view?embed",note:"학생이 캔바로 만든 박람회 발표 슬라이드예요. 아래 단추로 넘겨 볼 수 있어요. 이름은 가렸습니다."},{n:"발표 자료 예시 ② 부산의 농산물",sub:"캔바",url:"https://www.canva.com/design/DAHYmmXfla0/f54_hwwCXknsfXw0cJaJ3Q/view?embed",note:"학생이 캔바로 만든 박람회 발표 슬라이드예요. 이름은 가렸습니다."},{n:"학생 발표 자료 모음",sub:"패들렛",ext:"https://padlet.com/t2433_5/breakout-room/kxPM2kBdEJoO4gbV-qg3ezd5gD6OEXwNP",shot:"materials/mid-1/shots/padlet.jpg",shotCap:"실제 화면 · 학생 이름은 가렸어요",extMsg:"학생들이 만든 박람회 발표 자료를 모은 패들렛이에요. 패들렛 누리집에서 열려요."}]]]},
+       ["수업 결과물",[{n:"발표 자료 예시 ① 초량 이바구길과 168계단",sub:"캔바",url:"https://www.canva.com/design/DAHYmiLpLt4/wdSePDIbhcyammkD6NrYmA/view?embed",note:"학생이 캔바로 만든 박람회 발표 슬라이드예요. 아래 단추로 넘겨 볼 수 있어요. 이름은 가렸습니다."},{n:"발표 자료 예시 ② 부산의 농산물",sub:"캔바",url:"https://www.canva.com/design/DAHYmmXfla0/f54_hwwCXknsfXw0cJaJ3Q/view?embed",note:"학생이 캔바로 만든 박람회 발표 슬라이드예요. 이름은 가렸습니다."},{n:"학생 발표 자료 모음",sub:"패들렛",ext:"https://padlet.com/t2433_5/breakout-room/kxPM2kBdEJoO4gbV-qg3ezd5gD6OEXwNP",shot:"materials/mid-1/shots/padlet.jpg",shotCap:"실제 화면 · 학생 이름은 가렸어요",extMsg:"학생들이 만든 박람회 발표 자료를 모은 패들렛이에요. 패들렛 누리집에서 열려요."}],"발표 자료 예시 2개(초량 이바구길·부산의 농산물) · 학생 발표 자료 모음"]]},
  {id:"mid-2",line:"mid",no:2,name:"그림책 한 권으로 시작하는 부산 바다 지킴이",sub:"그림책 속 바다와 부캉이가 헤엄쳐 온 부산 바다(북항)를 잇다",
   grade:"4학년 2학기",subj:"국어, 과학, 미술",theme:"생태전환교육",hours:"시수 10 = 국어 5, 과학 3, 미술 2",
   q:"그림책 속 바다의 일은 부캉이가 헤엄쳐 온 부산 바다에서도 일어나고 있을까?",
@@ -990,7 +997,7 @@ const P=[
        ["수업용 웹앱",[{n:"부캉이와 떠나는 바다 지킴이 탐사",sub:"2·3·6·8·10차시 · 전자칠판",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/mid-2/sea-guardian/"},{n:"북항에 온 상어 부캉이",sub:"4차시 · 미조우 챗봇",ext:"https://mizou.com/preview-bot?ID=168497",shot:"materials/mid-2/shots/chatbot-bukangi.jpg",shotCap:"실제 대화 · 친구가 한 말(5m)을 확인하고, 상상 이야기와 확인된 사실 나누기",extMsg:"미조우(Mizou)로 만든 부캉이 캐릭터 챗봇이에요. 미조우 누리집에서 열려요. 학생은 수업 때 선생님이 New Session으로 만든 링크로 들어가요."}]],
        ["수업 결과물",[{n:"캠페인 앱 ① 나만의 바다 되살리기",sub:"9차시 · 캔바 코드",img:["materials/mid-2/works/w-01.jpg"],note:"학생이 캔바 코드로 만든 앱 화면이에요. 만든 사람 표시는 가렸습니다."},
         {n:"캠페인 앱 ② 바다 다른 그림 찾기",sub:"9차시 · 캔바 코드",img:["materials/mid-2/works/w-02.jpg"],note:"학생이 캔바 코드로 만든 앱 화면이에요. 만든 사람 표시는 가렸습니다."},
-        {n:"다국어 편지책 표지",sub:"7차시 · 북크리에이터",img:["materials/mid-2/works/w-03.jpg"],note:"반 전체가 함께 만든 바다 친구 편지책의 표지예요."}]]]},
+        {n:"다국어 편지책 표지",sub:"7차시 · 북크리에이터",img:["materials/mid-2/works/w-03.jpg"],note:"반 전체가 함께 만든 바다 친구 편지책의 표지예요."}],"캔바 코드 캠페인 앱 2개 · 다국어 편지책 표지"]]},
  {id:"mid-3",line:"mid",no:3,name:"푸드 마일리지 탐사대: 우리 급식은 어디서 왔을까",sub:"우리 식판과 재료가 자란 들판·바다를 잇다",
   grade:"4학년 1학기 그린에코 동아리",subj:"창체(동아리 활동), 사회, 수학, 미술",theme:"생태전환교육",hours:"11차시 (창체 6, 사회 2, 수학 1, 미술 2)",
   q:"우리 식판 위 음식은 어디서 왔고, 그 길이 멀고 가까운 것은 왜 중요할까?",
@@ -1343,7 +1350,7 @@ function openP(id){
   full.querySelector("[data-close]").addEventListener("click",closeFull);
   full.classList.add("open"); document.body.style.overflow="hidden";
   full.querySelector("[data-close]").focus();
-  if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>fitFull(),250);}
+  if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>{fitFull();fitWide();},250);}
 }
 document.querySelectorAll("[data-zep]").forEach(a=>{if(ZEP.url)a.href=ZEP.url;else a.remove();});
 function openZep(){
@@ -1355,7 +1362,7 @@ function openZep(){
     <div class="res"><div class="res-list">${ZEP.url?`<a class="res-open res-slot" href="${ZEP.url}" target="_blank" rel="noopener"><small>ZEP · 새 창</small>전시관 입장하기<em class="res-note">${ZEP.url.replace("https://","")}</em></a>`:`<span><small>ZEP · 준비 중</small>전시관 입장</span>`}</div></div></div>`;
   fillSlots(full);
   full.querySelector("[data-close]").addEventListener("click",closeFull);
-  full.classList.add("open"); document.body.style.overflow="hidden"; full.querySelector("[data-close]").focus(); if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>fitFull(),250);}
+  full.classList.add("open"); document.body.style.overflow="hidden"; full.querySelector("[data-close]").focus(); if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>{fitFull();fitWide();},250);}
 }
 const ETHICS_RES=(typeof ETHICS!=="undefined"&&ETHICS.res)||[["수업 자료","학년군별 약속 승차권 안내 자료"]];
 function openEthics(){
@@ -1368,7 +1375,7 @@ function openEthics(){
   {const RG=resGroups(ETHICS_RES); full.querySelectorAll("[data-ri]").forEach(b=>b.addEventListener("click",()=>openViewer(RG[Number(b.dataset.ri)].g)));}
   fillSlots(full);
   full.querySelector("[data-close]").addEventListener("click",closeFull);
-  full.classList.add("open"); document.body.style.overflow="hidden"; full.querySelector("[data-close]").focus(); if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>fitFull(),250);}
+  full.classList.add("open"); document.body.style.overflow="hidden"; full.querySelector("[data-close]").focus(); if(window.fitFull){requestAnimationFrame(()=>fitFull());setTimeout(()=>{fitFull();fitWide();},250);}
 }
 function closeFull(){full.classList.remove("open");document.body.style.overflow="";if(back)back.focus();}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&full.classList.contains("open")&&!viewer.classList.contains("open"))closeFull();});
@@ -1518,7 +1525,8 @@ function fitGrid(){const g=document.getElementById("grid");if(!g)return;
   fitVar(g,"fit","--gf",13,26,()=>secFits("list")&&[...g.querySelectorAll(".mini")].every(m=>{const t=m.lastElementChild;return t.scrollHeight<=m.clientHeight+1&&t.scrollWidth<=t.clientWidth+1;}));}
 function fitLib(){const g=document.getElementById("libGrid");if(!g)return;if(!g.classList.contains("one")){g.style.removeProperty("--lk");return;}fitVar(g,"one","--lk",10,24,()=>secFits("lib"),true);g.classList.add("one");}
 window.fitLib=fitLib;
-function fitAll(){fitLib();fitHero();fitStory();fitGrid();fitSteps();fitLadder();fitFull();}
+function fitWide(){document.querySelectorAll("#full .res-slot.wide .res-note").forEach(n=>{n.style.fontSize="";if(innerWidth<=640)return;let f=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth+1&&f>10.5){f-=.5;n.style.fontSize=f+"px";}});}
+function fitAll(){fitLib();fitHero();fitStory();fitGrid();fitSteps();fitLadder();fitFull();fitWide();}
 {let t;const run=()=>{clearTimeout(t);t=setTimeout(fitAll,90);};addEventListener("resize",run);ONE_MQ.addEventListener("change",run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);addEventListener("load",fitAll);setTimeout(fitAll,300);}
 
 /* 개발자료: 자료별로 모아 보기 */
