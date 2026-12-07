@@ -15,6 +15,7 @@
 @font-face{font-family:"Gowun Batang";src:url("fonts/gowun-batang-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Gowun Batang";src:url("fonts/gowun-batang-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Gowun Dodum";src:url("fonts/gowun-dodum-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Do Hyeon";src:url("fonts/dohyeon-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 
 /* ---------- 2. 변수 ---------- */
 :root{
@@ -24,6 +25,7 @@
   --font-play:"Jua",var(--font-body);          /* 저학년 놀이 글자 */
   --font-old:"Gowun Batang",serif;             /* 옛 기록 느낌 (hi-2) */
   --font-soft:"Gowun Dodum",var(--font-body);  /* 저학년 부드러운 본문 */
+  --font-bold:"Do Hyeon",var(--font-body);     /* 고학년 놀이·실험 제목 (공통 프로젝트 6학년 앱) */
 
   /* 사이트와 같은 색 */
   --itda-lo:#E8566A;    /* 저학년 줄 */
@@ -100,6 +102,7 @@
 .itda-play{font-family:var(--font-play);font-weight:400}
 .itda-old{font-family:var(--font-old)}
 .itda-soft{font-family:var(--font-soft);font-weight:400}
+.itda-bold{font-family:var(--font-bold);font-weight:400}
 .itda-num{font-variant-numeric:tabular-nums}
 
 /* 차시·단계 소제목: [ITDA 점토 글자 배지] [2차시 칩] 제목
