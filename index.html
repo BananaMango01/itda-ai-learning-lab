@@ -405,7 +405,7 @@ header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;he
 .v-pair figure.t figcaption{background:#F6D58E;color:#1C2433}
 .v-pair img{flex:1;min-height:0}
 @media (max-width:760px){.v-pair{grid-template-columns:1fr;overflow-y:auto}}
-.v-body iframe{width:100%;height:100%;border:0;border-radius:10px;background:#fff}
+.v-body iframe{width:100%;height:100%;border:0;border-radius:10px;background:#fff}.v-links{display:flex;flex-direction:column;gap:10px;width:100%;height:100%}.v-links iframe{flex:1;min-height:0}.v-lbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.v-lbtns button{font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}.v-lbtns button.on{background:#fff;color:var(--ink)}
 .v-strip{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;margin-top:8px}
 .v-strip button{flex:0 0 auto;border:2px solid transparent;border-radius:6px;padding:0;background:none;cursor:pointer;opacity:.55}
 .v-strip button.on{border-color:var(--dawn);opacity:1}
@@ -1091,7 +1091,7 @@ const P=[
    {n:"⑪ 돌아보기와 나누기 (10차시)",sub:"학생용 앞뒷면 · 교사용 해설 · 채점 기준과 운영",img:["materials/hi-2/sheets/p-21.jpg","materials/hi-2/sheets/p-22.jpg"],tImg:["materials/hi-2/teacher/p-27.jpg","materials/hi-2/teacher/p-28.jpg","materials/hi-2/teacher/p-29.jpg"]},
    {n:"교사용 부록",sub:"선생님 한마디 맞춤형 피드백 문장 모음",img:["materials/hi-2/teacher/p-30.jpg","materials/hi-2/teacher/p-31.jpg"]}],"활동지 11개 · 학생용과 교사용 해설(예시 답안·지도 방법·피드백)을 나란히"],
        ["수업용 웹앱",[{n:"안용복의 뱃길 지도",sub:"2차시 · 전자칠판 모둠 대결 / 크롬북 혼자 둘러보기",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-2/voyage-map/"},{n:"안용복의 답장",sub:"7차시 수업 전 · 교사용 답장 카드 만들기",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-2/reply/"}]],
-       ["수업 결과물",[{n:"독도 공익 광고",sub:"9차시 · 캔바 · 10장",img:["materials/hi-2/works/ad-01.jpg","materials/hi-2/works/ad-02.jpg","materials/hi-2/works/ad-03.jpg","materials/hi-2/works/ad-04.jpg","materials/hi-2/works/ad-05.jpg","materials/hi-2/works/ad-06.jpg","materials/hi-2/works/ad-07.jpg","materials/hi-2/works/ad-08.jpg","materials/hi-2/works/ad-09.jpg","materials/hi-2/works/ad-10.jpg"],caps:["① 87.4km, 가까운 우리 섬","② 두 섬이 함께 지키는 바다","③ 독도의 주인공들을 지켜 주세요","④ 독도 바다는 보물 창고","⑤ 한 사람의 용기가 바다를 지켰어요","⑥ 옛 지도와 기록이 말해요","⑦ 퍼 나르기 전에 확인하기!","⑧ 깨끗한 독도 바다, 우리가 지켜요","⑨ 10월 25일은 독도의 날","⑩ 독도 바위의 이름을 불러 주세요"]},{n:"우리 반 독도 안내 책자",sub:"10차시 · 캔바 · 3권 · 준비 중",img:["materials/hi-2/works/book-soon.jpg"]},{n:"4컷 디지털 만화",sub:"8차시 · 투닝 · 4편 · 준비 중",img:["materials/hi-2/works/comic-soon.jpg"]}],"독도 공익 광고 · 우리 반 독도 안내 책자 · 4컷 디지털 만화"]]},
+       ["수업 결과물",[{n:"독도 공익 광고",sub:"9차시 · 캔바 · 10장",img:["materials/hi-2/works/ad-01.jpg","materials/hi-2/works/ad-02.jpg","materials/hi-2/works/ad-03.jpg","materials/hi-2/works/ad-04.jpg","materials/hi-2/works/ad-05.jpg","materials/hi-2/works/ad-06.jpg","materials/hi-2/works/ad-07.jpg","materials/hi-2/works/ad-08.jpg","materials/hi-2/works/ad-09.jpg","materials/hi-2/works/ad-10.jpg"],caps:["① 87.4km, 가까운 우리 섬","② 두 섬이 함께 지키는 바다","③ 독도의 주인공들을 지켜 주세요","④ 독도 바다는 보물 창고","⑤ 한 사람의 용기가 바다를 지켰어요","⑥ 옛 지도와 기록이 말해요","⑦ 퍼 나르기 전에 확인하기!","⑧ 깨끗한 독도 바다, 우리가 지켜요","⑨ 10월 25일은 독도의 날","⑩ 독도 바위의 이름을 불러 주세요"]},{n:"우리 반 독도 안내 책자",sub:"10차시 · 캔바 · 3권",links:[{n:"① 이웃에게",url:"https://www.canva.com/design/DAHdDRVu_4A/WfNo4jWn6w_596VfujAGpg/view?embed"},{n:"② 1~4학년 동생에게",url:"https://www.canva.com/design/DAHdDp33kEY/ohxp2vTVtpfB2iPWaSxA7A/view?embed"},{n:"③ 부산에 온 관광객에게",url:"https://www.canva.com/design/DAHdDvZrpEM/45QDuXAx4uw1lQqw0xLCSw/view?embed"}]},{n:"4컷 디지털 만화",sub:"8차시 · 투닝 · 4편 · 준비 중",img:["materials/hi-2/works/comic-soon.jpg"]}],"독도 공익 광고 · 우리 반 독도 안내 책자 · 4컷 디지털 만화"]]},
  {id:"hi-3",line:"hi",no:3,name:"생활 속 문제를 푸는 우리들의 앱 디자인 랩",sub:"학교 안의 불편을 찾아 다른 학년 친구들의 하루와 잇다",
   grade:"6학년 2학기 SW·AI 메이커스 동아리",subj:"창체(동아리 활동), 국어, 실과, 도덕",theme:"SW·AI 교육",hours:"시수 10 = 창체 6, 국어 2, 실과 1, 도덕 1",
   q:"내가 만든 앱은 누구의 어떤 하루를 바꿀 수 있을까? 쓰는 사람의 마음은 어떻게 알아낼 수 있을까?",
@@ -1402,20 +1402,20 @@ function resBtn({sl,g,plan,sum},i){
 function resBlock(res){const G=resGroups(res);return {html:`<div class="res"><h4>자료</h4><div class="res-list">${G.map(resBtn).join("")}</div></div>`,G};}
 function openViewer(g){
   vG=g; vBack=document.activeElement; vPage=0; vItem=0;
-  const [t,items]=g, isImg=items.every(x=>x.img);
-  vPages=isImg?items.flatMap((x,k)=>x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map((src,i)=>({src,k,i}))):[];
+  const [t,items]=g, isImg=items.every(x=>x.img), mixed=!isImg&&items.some(x=>x.img);
+  vPages=(isImg||mixed)?items.flatMap((x,k)=>!x.img?[]:x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map((src,i)=>({src,k,i}))):[];
   const hasPair=isImg&&items.some(x=>x.tImg);
   viewer.innerHTML=`<div class="v-top"><div class="v-title"><small>${esc(t)}</small><b id="vName"></b></div>
-    <div class="v-ctrl">${isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
+    <div class="v-ctrl">${mixed?`<button type="button" class="v-btn v-img" data-v="-1">‹ 이전</button><span class="v-count v-img" id="vCount"></span><button type="button" class="v-btn v-img" data-v="1">다음 ›</button><a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`:isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
     ${items.length>1?`<div class="v-tabs" role="tablist">${items.map((x,k)=>`<button type="button" role="tab" data-vt="${k}">${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</button>`).join("")}</div>`:""}
     <div class="v-body" id="vBody">${isImg?(hasPair?`<div class="v-pair" id="vPair"><figure id="vFigS"><figcaption>학생용</figcaption><img id="vImg" alt="" draggable="false"></figure><figure class="t" id="vFigT"><figcaption>교사용 해설 (예시 답안·지도 방법·피드백)</figcaption><img id="vImgT" alt="" draggable="false"></figure></div>`:`<img id="vImg" alt="" draggable="false">`):""}</div>
-    ${isImg&&vPages.length>2?`<div class="v-strip">${vPages.map((pg,i)=>`<button type="button" data-vp="${i}" aria-label="${i+1}쪽"><img src="${pg.src||pg.tsrc}" alt="" draggable="false" loading="lazy"></button>`).join("")}</div>`:""}
+    ${(isImg||mixed)&&vPages.length>2?`<div class="v-strip">${vPages.map((pg,i)=>`<button type="button" data-vp="${i}" aria-label="${i+1}쪽"><img src="${pg.src||pg.tsrc}" alt="" draggable="false" loading="lazy"></button>`).join("")}</div>`:""}
     <p class="v-note" id="vNote"></p>`;
   viewer.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>vGo(vPage+Number(b.dataset.v))));
   viewer.querySelectorAll("[data-vp]").forEach(b=>b.addEventListener("click",()=>vGo(Number(b.dataset.vp))));
-  viewer.querySelectorAll("[data-vt]").forEach(b=>b.addEventListener("click",()=>{const k=Number(b.dataset.vt); isImg?vGo(vPages.findIndex(pg=>pg.k===k)):vWeb(k);}));
+  viewer.querySelectorAll("[data-vt]").forEach(b=>b.addEventListener("click",()=>{const k=Number(b.dataset.vt); (isImg||(mixed&&items[k].img))?vGo(vPages.findIndex(pg=>pg.k===k)):vWeb(k);}));
   viewer.querySelector("[data-vclose]").addEventListener("click",closeViewer);
-  isImg?vGo(0):vWeb(0);
+  viewer.classList.toggle("mixed",mixed); isImg?vGo(0):(mixed&&items[0].img?vGo(0):vWeb(0));
   viewer.classList.add("open"); viewer.querySelector("[data-vclose]").focus();
 }
 function vMark(k,i){
@@ -1426,6 +1426,8 @@ function vMark(k,i){
 }
 function vGo(i){
   if(!vPages.length)return; vPage=(i+vPages.length)%vPages.length;
+  if(!document.getElementById("vImg")){document.getElementById("vBody").innerHTML=`<img id="vImg" alt="" draggable="false">`;}
+  viewer.querySelectorAll(".v-img").forEach(e=>e.style.display="");const vo=document.getElementById("vOut");if(vo&&viewer.classList.contains("mixed"))vo.style.display="none";const vs=viewer.querySelector(".v-strip");if(vs)vs.style.display="";
   const pg=vPages[vPage], iS=document.getElementById("vImg"), iT=document.getElementById("vImgT");
   if(iT){const fS=document.getElementById("vFigS"),fT=document.getElementById("vFigT"),pr=document.getElementById("vPair");
     fS.hidden=!pg.src; fT.hidden=!pg.tsrc; if(pg.src)iS.src=pg.src; if(pg.tsrc)iT.src=pg.tsrc; pr.classList.toggle("solo",!(pg.src&&pg.tsrc));
@@ -1438,6 +1440,10 @@ function vGo(i){
 }
 function vWeb(k){
   const x=vG[1][k], body=document.getElementById("vBody"), out=document.getElementById("vOut"); vMark(k);
+  viewer.querySelectorAll(".v-img").forEach(e=>e.style.display="none");const vs=viewer.querySelector(".v-strip");if(vs)vs.style.display="none";viewer.querySelectorAll("[data-vp]").forEach(b=>b.classList.remove("on"));
+  if(x.links){ const show=j=>{const L=x.links[j];document.getElementById("vFrame").src=L.url;out.href=L.url.replace(/\?embed$/,"");out.style.display="";body.querySelectorAll("[data-vl]").forEach(b=>b.classList.toggle("on",Number(b.dataset.vl)===j));};
+    body.innerHTML=`<div class="v-links"><div class="v-lbtns">${x.links.map((L,j)=>`<button type="button" data-vl="${j}">${esc(L.n)}</button>`).join("")}</div><iframe id="vFrame" title="${esc(x.n)}" loading="lazy" allow="fullscreen"></iframe></div>`;
+    body.querySelectorAll("[data-vl]").forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.vl)))); show(0); return; }
   if(x.ext){ const box=`<div class="v-ext"><b>${esc(x.n)}</b><p>${esc(x.extMsg||"이 자료는 다른 누리집에서 열려요.")}</p><a class="v-btn v-close" href="${x.ext}" target="_blank" rel="noopener">열기 ↗</a></div>`;
     body.innerHTML=x.shot?`<div class="v-shot"><figure><img src="${x.shot}" alt="${esc(x.n)} 화면" draggable="false"><figcaption>${esc(x.shotCap||"실제 화면")}</figcaption></figure>${box}</div>`:box; out.href=x.ext; out.style.display="none"; }
   else { body.innerHTML=`<iframe src="${x.url}" title="${esc(x.n)}" loading="lazy" allow="fullscreen"></iframe>`; out.href=x.url; out.style.display="";

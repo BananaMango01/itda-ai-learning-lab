@@ -405,7 +405,7 @@ header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;he
 .v-pair figure.t figcaption{background:#F6D58E;color:#1C2433}
 .v-pair img{flex:1;min-height:0}
 @media (max-width:760px){.v-pair{grid-template-columns:1fr;overflow-y:auto}}
-.v-body iframe{width:100%;height:100%;border:0;border-radius:10px;background:#fff}
+.v-body iframe{width:100%;height:100%;border:0;border-radius:10px;background:#fff}.v-links{display:flex;flex-direction:column;gap:10px;width:100%;height:100%}.v-links iframe{flex:1;min-height:0}.v-lbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.v-lbtns button{font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}.v-lbtns button.on{background:#fff;color:var(--ink)}
 .v-strip{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;margin-top:8px}
 .v-strip button{flex:0 0 auto;border:2px solid transparent;border-radius:6px;padding:0;background:none;cursor:pointer;opacity:.55}
 .v-strip button.on{border-color:var(--dawn);opacity:1}
@@ -1130,20 +1130,20 @@ function resBtn({sl,g,plan,sum},i){
 function resBlock(res){const G=resGroups(res);return {html:`<div class="res"><h4>자료</h4><div class="res-list">${G.map(resBtn).join("")}</div></div>`,G};}
 function openViewer(g){
   vG=g; vBack=document.activeElement; vPage=0; vItem=0;
-  const [t,items]=g, isImg=items.every(x=>x.img);
-  vPages=isImg?items.flatMap((x,k)=>x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map((src,i)=>({src,k,i}))):[];
+  const [t,items]=g, isImg=items.every(x=>x.img), mixed=!isImg&&items.some(x=>x.img);
+  vPages=(isImg||mixed)?items.flatMap((x,k)=>!x.img?[]:x.tImg?Array.from({length:Math.max(x.img.length,x.tImg.length)},(_,i)=>({src:x.img[i]||"",tsrc:x.tImg[i]||"",k})):x.img.map((src,i)=>({src,k,i}))):[];
   const hasPair=isImg&&items.some(x=>x.tImg);
   viewer.innerHTML=`<div class="v-top"><div class="v-title"><small>${esc(t)}</small><b id="vName"></b></div>
-    <div class="v-ctrl">${isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
+    <div class="v-ctrl">${mixed?`<button type="button" class="v-btn v-img" data-v="-1">‹ 이전</button><span class="v-count v-img" id="vCount"></span><button type="button" class="v-btn v-img" data-v="1">다음 ›</button><a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`:isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
     ${items.length>1?`<div class="v-tabs" role="tablist">${items.map((x,k)=>`<button type="button" role="tab" data-vt="${k}">${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</button>`).join("")}</div>`:""}
     <div class="v-body" id="vBody">${isImg?(hasPair?`<div class="v-pair" id="vPair"><figure id="vFigS"><figcaption>학생용</figcaption><img id="vImg" alt="" draggable="false"></figure><figure class="t" id="vFigT"><figcaption>교사용 해설 (예시 답안·지도 방법·피드백)</figcaption><img id="vImgT" alt="" draggable="false"></figure></div>`:`<img id="vImg" alt="" draggable="false">`):""}</div>
-    ${isImg&&vPages.length>2?`<div class="v-strip">${vPages.map((pg,i)=>`<button type="button" data-vp="${i}" aria-label="${i+1}쪽"><img src="${pg.src||pg.tsrc}" alt="" draggable="false" loading="lazy"></button>`).join("")}</div>`:""}
+    ${(isImg||mixed)&&vPages.length>2?`<div class="v-strip">${vPages.map((pg,i)=>`<button type="button" data-vp="${i}" aria-label="${i+1}쪽"><img src="${pg.src||pg.tsrc}" alt="" draggable="false" loading="lazy"></button>`).join("")}</div>`:""}
     <p class="v-note" id="vNote"></p>`;
   viewer.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>vGo(vPage+Number(b.dataset.v))));
   viewer.querySelectorAll("[data-vp]").forEach(b=>b.addEventListener("click",()=>vGo(Number(b.dataset.vp))));
-  viewer.querySelectorAll("[data-vt]").forEach(b=>b.addEventListener("click",()=>{const k=Number(b.dataset.vt); isImg?vGo(vPages.findIndex(pg=>pg.k===k)):vWeb(k);}));
+  viewer.querySelectorAll("[data-vt]").forEach(b=>b.addEventListener("click",()=>{const k=Number(b.dataset.vt); (isImg||(mixed&&items[k].img))?vGo(vPages.findIndex(pg=>pg.k===k)):vWeb(k);}));
   viewer.querySelector("[data-vclose]").addEventListener("click",closeViewer);
-  isImg?vGo(0):vWeb(0);
+  viewer.classList.toggle("mixed",mixed); isImg?vGo(0):(mixed&&items[0].img?vGo(0):vWeb(0));
   viewer.classList.add("open"); viewer.querySelector("[data-vclose]").focus();
 }
 function vMark(k,i){
@@ -1154,6 +1154,8 @@ function vMark(k,i){
 }
 function vGo(i){
   if(!vPages.length)return; vPage=(i+vPages.length)%vPages.length;
+  if(!document.getElementById("vImg")){document.getElementById("vBody").innerHTML=`<img id="vImg" alt="" draggable="false">`;}
+  viewer.querySelectorAll(".v-img").forEach(e=>e.style.display="");const vo=document.getElementById("vOut");if(vo&&viewer.classList.contains("mixed"))vo.style.display="none";const vs=viewer.querySelector(".v-strip");if(vs)vs.style.display="";
   const pg=vPages[vPage], iS=document.getElementById("vImg"), iT=document.getElementById("vImgT");
   if(iT){const fS=document.getElementById("vFigS"),fT=document.getElementById("vFigT"),pr=document.getElementById("vPair");
     fS.hidden=!pg.src; fT.hidden=!pg.tsrc; if(pg.src)iS.src=pg.src; if(pg.tsrc)iT.src=pg.tsrc; pr.classList.toggle("solo",!(pg.src&&pg.tsrc));
@@ -1166,6 +1168,10 @@ function vGo(i){
 }
 function vWeb(k){
   const x=vG[1][k], body=document.getElementById("vBody"), out=document.getElementById("vOut"); vMark(k);
+  viewer.querySelectorAll(".v-img").forEach(e=>e.style.display="none");const vs=viewer.querySelector(".v-strip");if(vs)vs.style.display="none";viewer.querySelectorAll("[data-vp]").forEach(b=>b.classList.remove("on"));
+  if(x.links){ const show=j=>{const L=x.links[j];document.getElementById("vFrame").src=L.url;out.href=L.url.replace(/\?embed$/,"");out.style.display="";body.querySelectorAll("[data-vl]").forEach(b=>b.classList.toggle("on",Number(b.dataset.vl)===j));};
+    body.innerHTML=`<div class="v-links"><div class="v-lbtns">${x.links.map((L,j)=>`<button type="button" data-vl="${j}">${esc(L.n)}</button>`).join("")}</div><iframe id="vFrame" title="${esc(x.n)}" loading="lazy" allow="fullscreen"></iframe></div>`;
+    body.querySelectorAll("[data-vl]").forEach(b=>b.addEventListener("click",()=>show(Number(b.dataset.vl)))); show(0); return; }
   if(x.ext){ const box=`<div class="v-ext"><b>${esc(x.n)}</b><p>${esc(x.extMsg||"이 자료는 다른 누리집에서 열려요.")}</p><a class="v-btn v-close" href="${x.ext}" target="_blank" rel="noopener">열기 ↗</a></div>`;
     body.innerHTML=x.shot?`<div class="v-shot"><figure><img src="${x.shot}" alt="${esc(x.n)} 화면" draggable="false"><figcaption>${esc(x.shotCap||"실제 화면")}</figcaption></figure>${box}</div>`:box; out.href=x.ext; out.style.display="none"; }
   else { body.innerHTML=`<iframe src="${x.url}" title="${esc(x.n)}" loading="lazy" allow="fullscreen"></iframe>`; out.href=x.url; out.style.display="";
