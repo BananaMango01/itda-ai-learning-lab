@@ -23,7 +23,7 @@
 :root{
   --night:#13213A; --night-2:#1B2D4C; --mist:#EDF1F5; --mist-2:#DFE6EE;
   --ink:#1C2433; --ink-soft:#4B566A; --on-night:#EEF2F8; --on-night-soft:#BAC6DA;
-  --lo:#E8566A; --mid:#2BB3A6; --hi:#F2B33D; --dawn:#F6D58E;
+  --lo:#E8566A; --mid:#2BB3A6; --hi:#F2B33D; --dawn:#F6D58E; --eth:#7B5CD6;
   --display:"GmarketSans","Gowun Dodum",sans-serif;
   --venn:"Paperlogy","GmarketSans",sans-serif;
   --latin:"Fredoka","GmarketSans",sans-serif;
@@ -313,10 +313,10 @@ header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;he
 .legend{display:grid;gap:8px;font-size:13px;color:var(--ink-soft)}
 .legend div{display:flex;align-items:center;gap:10px}
 .legend i{flex:none;width:28px;height:6px;border-radius:3px;background:var(--c)}
-.grid-band{display:none;position:relative;height:100%;border:2.5px dashed #D9A93A;border-radius:28px;background:#F6D58E33;padding:34px 18px 16px;margin-top:14px}
+.grid-band{display:none;position:relative;height:100%;border:2.5px dashed #7B5CD6;border-radius:28px;background:#7B5CD614;padding:34px 18px 16px;margin-top:14px}
 .hall-body.as-grid .grid-band{display:block}
-.band-pill{position:absolute;top:-28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;border:2.5px solid #D9A93A;background:#fff;border-radius:999px;padding:5px 20px 5px 6px;font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);white-space:nowrap;text-align:left;line-height:1.25}
-.band-pill i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#F6D58E;border:3px solid #D9A93A;display:grid;place-items:center;color:#E8566A;font-size:17px}
+.band-pill{position:absolute;top:-28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;border:2.5px solid #7B5CD6;background:#fff;border-radius:999px;padding:5px 20px 5px 6px;font-family:var(--display);font-weight:700;font-size:17px;color:var(--ink);white-space:nowrap;text-align:left;line-height:1.25}
+.band-pill i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#E9E2FB;border:3px solid #7B5CD6;display:grid;place-items:center;color:#E8566A;font-size:17px}
 .band-pill small{display:block;font-size:11.5px;color:#A0700A}
 .band-pill em{font-style:normal;font-size:13px;color:#A0700A;margin-left:8px}
 .band-pill:hover{background:#FFF4D6}
@@ -585,7 +585,7 @@ details li{display:grid;grid-template-columns:96px 1fr;gap:8px}
 .lib-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:12px;padding:6px;transition:background .15s}
 .lib-tile:hover,.lib-tile:focus-visible{background:color-mix(in srgb,var(--c) 10%,#fff)}
 .lib-tile strong{font-family:var(--display);font-weight:700;font-size:clamp(14px,min(2vh,.95vw),19px);line-height:1.35;color:var(--ink)}
-.lib-common{margin-top:2vh}
+.lib-common{margin-top:2vh;background:#F4F0FD;border:2px solid var(--eth);border-radius:16px;padding:1.2vh 1vw}
 .lib-common .lib-proj,.lib-common .lib-pack{max-width:calc((100% - 3.2vw)/3)}
 .lib-none{margin:0;color:var(--ink-soft);font-size:15px}
 @media (max-width:1199px){.lib-cols{grid-template-columns:1fr}.lib-common .lib-proj,.lib-common .lib-pack{max-width:none}}
@@ -629,7 +629,7 @@ details li{display:grid;grid-template-columns:96px 1fr;gap:8px}
 .lib-grid.one .lib-tile .th span{font-size:calc(var(--lk)*1.3)}
 .lib-grid.one .lib-tile strong{font-size:var(--lk);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lib-grid.one .lib-tile .meta{font-size:calc(var(--lk)*.78);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.lib-grid.one .lib-common{margin-top:1vh}
+.lib-grid.one .lib-common{margin-top:1vh;padding:.8vh .8vw}
 .lib-grid.one .lib-common .lib-colh{display:none}
 .lib-grid.one .lib-common .lib-none{font-size:calc(var(--lk)*.9)}
 @media (max-width:1199px){.lib-grid.one .pk-items{grid-template-columns:repeat(2,minmax(0,1fr))}.lib-grid.one .lib-tile .th{height:auto;aspect-ratio:16/10}}
@@ -647,6 +647,7 @@ header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{bac
 /* ZEP 전시관 입구 */
 header nav a.zep-nav{color:#13213A;background:#F2B33D;font-weight:700;border-radius:999px}
 header nav a.zep-nav:hover{background:#FFD27A;color:#13213A}
+@media (max-width:640px){header nav{flex-wrap:wrap;justify-content:flex-end;row-gap:4px;min-width:0}header nav > a,.dd > a{height:30px}header nav a{padding:4px 8px;font-size:12.5px}.brand{white-space:nowrap;flex-shrink:0}.dd .sub,.dd:hover .sub,.dd:focus-within .sub{left:auto;right:0;transform:none}.wordmark{flex-wrap:wrap}.wordmark .big.clay img{height:58px}#story svg{max-width:100%;overflow:hidden}.band-pill{max-width:86vw;font-size:13px;padding:4px 12px}.band-pill span{min-width:0}.band-pill small{white-space:normal;display:block}.band-pill em{flex-shrink:0}.promises{grid-template-columns:1fr;grid-column:1/-1}.promises span{flex-wrap:wrap}.ladder .rowlab{min-width:0}nav.switch{flex-wrap:wrap;max-width:100%}nav.switch a{white-space:nowrap}}
 .btn.zep{border-color:#F2B33D;color:#F2B33D}
 .btn.zep:hover{background:#F2B33D;color:#13213A}
 .close-zep{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700;font-size:clamp(14px,min(1.9vh,.95vw),19px)}
@@ -963,7 +964,7 @@ const LEGEND=`<div class="legend">
   <div style="--c:var(--mid)"><i></i>중학년 · 대화하는 AI</div>
   <div style="--c:var(--hi)"><i></i>고학년 · 만드는 AI</div>
   <div><svg width="28" height="24" viewBox="0 0 28 24"><circle cx="14" cy="12" r="10" fill="#8D9AB0"/><path d="M14 5.5l1.9 4 4.3.5-3.2 2.9.9 4.3L14 15l-3.9 2.2.9-4.3-3.2-2.9 4.3-.5z" fill="#fff"/></svg>별 표시 역은 동아리 프로젝트</div>
-  <div><svg width="28" height="24" viewBox="0 0 28 24"><rect x="1" y="3" width="26" height="18" rx="9" fill="#F6D58E" opacity=".45" stroke="#D9A93A" stroke-dasharray="3 2"/></svg>모든 노선을 감싸는 약속(AI 윤리)</div>
+  <div><svg width="28" height="24" viewBox="0 0 28 24"><rect x="1" y="3" width="26" height="18" rx="9" fill="#E9E2FB" opacity=".45" stroke="#7B5CD6" stroke-dasharray="3 2"/></svg>모든 노선을 감싸는 약속(AI 윤리)</div>
 </div>`;
 function showPeek(p){
   const L=LINES[p.line];
@@ -979,10 +980,10 @@ function showPeek(p){
   const Y={lo:425,mid:300,hi:175}, XS=[245,450,655], END={x:930,y:300};
   // 모든 노선을 감싸는 약속 띠
   const band=mk(svg,"g",{class:"mark",tabindex:0,role:"button","aria-label":"공통 프로젝트 잇:다 노선의 약속 승차권(AI 윤리와 디지털 시민성) 열기"});
-  mk(svg,"rect",{x:112,y:42,width:760,height:440,rx:60,fill:"#F6D58E","fill-opacity":.22,stroke:"#D9A93A","stroke-width":2.5,"stroke-dasharray":"8 7"},band);
+  mk(svg,"rect",{x:112,y:42,width:760,height:440,rx:60,fill:"#E9E2FB","fill-opacity":.22,stroke:"#7B5CD6","stroke-width":2.5,"stroke-dasharray":"8 7"},band);
   const pill=mk(svg,"g",{},band);
-  mk(svg,"rect",{x:268,y:13,width:448,height:58,rx:29,fill:"#fff",stroke:"#D9A93A","stroke-width":2.5},pill);
-  mk(svg,"circle",{cx:300,cy:42,r:20,fill:"#F6D58E",stroke:"#D9A93A","stroke-width":3},pill);
+  mk(svg,"rect",{x:268,y:13,width:448,height:58,rx:29,fill:"#fff",stroke:"#7B5CD6","stroke-width":2.5},pill);
+  mk(svg,"circle",{cx:300,cy:42,r:20,fill:"#E9E2FB",stroke:"#7B5CD6","stroke-width":3},pill);
   mk(svg,"path",{d:"M300 52 l-10 -9 c-5 -6 3 -13 10 -5 c7 -8 15 -1 10 5z",fill:"#E8566A"},pill);
   tx(svg,pill,330,35,"공통 프로젝트 · 열 번째 역 · 생각은 내가, AI는 도구로",{"font-size":12.5,fill:"#A0700A","text-anchor":"start","font-weight":700});
   tx(svg,pill,330,60,"잇:다 노선의 약속 승차권",{"font-size":20,fill:"#1C2433",class:"hd","font-weight":700,"text-anchor":"start"});
@@ -1086,7 +1087,7 @@ function openZep(){
 }
 const ETHICS_RES=(typeof ETHICS!=="undefined"&&ETHICS.res)||[["수업 자료","학년군별 약속 승차권 안내 자료"]];
 function openEthics(){
-  back=document.activeElement; full.style.setProperty("--c","#D9A93A");
+  back=document.activeElement; full.style.setProperty("--c","#7B5CD6");
   full.innerHTML=`<div class="slot" data-src="assets/ethics.png" data-size="1600×1000"></div>
     <div class="full-side"><div class="full-top"><span class="line"><i></i>공통 프로젝트 · 모든 노선을 감싸는 열 번째 역</span><div class="full-ctrl"><button type="button" data-close>닫기</button></div></div>
     <h2 id="fTitle">잇:다 노선의 약속 승차권</h2><p class="sub">생각은 내가, AI는 도구로. 아홉 개 프로젝트 모두를 감싸는 AI 윤리·디지털 시민성 공통 프로젝트입니다. 저·중·고 학년군별 안내 자료(약속 승차권)로 운영합니다. 프로젝트마다 하나 이상의 윤리 활동이 들어 있고, 학년군마다 지켜야 할 약속이 있습니다.</p><div class="chips"><span>전 학년</span><span>모든 프로젝트에 윤리 활동 1개 이상</span><span>AI 윤리 · 디지털 시민성</span><span>학년군별 안내 자료</span></div>
@@ -1246,7 +1247,7 @@ function fitAll(){fitLib();fitHero();fitStory();fitGrid();fitSteps();fitLadder()
 (function(){
   const LIBT=[{k:"ppt",t:"수업자료(PPT)",u:"장"},{k:"stu",t:"학생용 활동지",u:"개"},{k:"tea",t:"교사용 활동지",u:"개"},{k:"app",t:"개발 웹앱",u:"개"},{k:"etc",t:"기타(챗봇·예제)",u:"개"}];
   const projs=[...P,{id:"ethics",name:"잇:다 노선의 약속 승차권",line:null,res:(typeof ETHICS_RES!=="undefined"?ETHICS_RES:[])}];
-  const colorOf=p=>p.line&&LINES[p.line]?LINES[p.line].c:"var(--dawn)";
+  const colorOf=p=>p.line&&LINES[p.line]?LINES[p.line].c:"var(--eth)";
   const bandOf=p=>p.line&&LINES[p.line]?LINES[p.line].band:"공통";
   const D={ppt:[],stu:[],tea:[],app:[],etc:[]};
   projs.forEach(p=>{
