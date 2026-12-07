@@ -638,6 +638,11 @@ details li{display:grid;grid-template-columns:96px 1fr;gap:8px}
 #lib.one-mode .lib-tabs{margin:1.4vh 0 1.4vh}
 #lib.one-mode .lib-colh{font-size:clamp(14px,min(2vh,1vw),20px)}
 #lib.one-mode .lib-note{display:none}
+
+/* 위 메뉴: 수업 모델·프로젝트·개발자료를 서로 다른 색으로 강조 */
+header nav .nv > a,header nav a.nv{color:var(--nc);border:1.5px solid color-mix(in srgb,var(--nc) 60%,transparent);background:color-mix(in srgb,var(--nc) 12%,transparent);font-weight:700}
+header nav .nv > a:hover,header nav a.nv:hover{background:color-mix(in srgb,var(--nc) 26%,transparent);color:#fff}
+header nav .nv > a[aria-current="true"],header nav a.nv[aria-current="true"]{background:var(--nc);border-color:var(--nc);color:#13213A}
 </style>
 </head>
 <body>
@@ -646,11 +651,11 @@ details li{display:grid;grid-template-columns:96px 1fr;gap:8px}
   <a class="brand" href="#top"><b>잇:다</b><small>AI 러닝랩</small></a>
   <nav aria-label="주요 메뉴">
     <a href="#story" data-for="story">동아리 소개</a>
-    <div class="dd"><a href="#model" data-for="model ladder">수업 모델</a>
+    <div class="dd nv" style="--nc:#F0707F"><a href="#model" data-for="model ladder">수업 모델</a>
       <div class="sub"><a href="#model">① ITDA 수업 단계</a><a href="#ladder">② 학년군별 AI 활용 단계</a></div></div>
-    <div class="dd"><a href="#hall" data-for="hall list">프로젝트</a>
+    <div class="dd nv" style="--nc:#3CC4B6"><a href="#hall" data-for="hall list">프로젝트</a>
       <div class="sub"><a href="#hall">① 프로젝트 구성도</a><a href="#list">② 프로젝트 목록</a></div></div>
-    <a href="#lib" data-for="lib">개발자료</a>
+    <a class="nv" style="--nc:#F2B33D" href="#lib" data-for="lib">개발자료</a>
     <a href="#close" data-for="close">성과와 제언</a>
   </nav>
 </header>
