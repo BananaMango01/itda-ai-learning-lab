@@ -449,6 +449,8 @@ select.big,input.big{font-size:var(--fs-body);min-height:64px;border-radius:var(
           <button class="itda-btn small" type="button" id="tMake">자료 코드 만들기</button>
           <button class="itda-btn orange small" type="button" id="tLoad">자료 코드 넣기</button>
         </div>
+        <button class="itda-btn small" type="button" id="tLink"><img class="itda-btn__icon" src="../../_shared/ui/icon-hand.webp" alt="">태블릿용 주소 복사</button>
+        <p class="small-note">식단을 고쳤다면 이 주소를 학급 알림에 붙여 넣어요. 모둠 태블릿에서 주소를 누르기만 하면 칠판과 같은 식단이 돼요. 기본 12월 예시 식단 그대로라면 할 필요가 없어요.</p>
         <button class="itda-btn itda-btn--light small" type="button" id="tDefault"><img class="itda-btn__icon" src="../../_shared/ui/icon-restart.webp" alt="">12월 예시 식단으로 되돌리기</button>
         <p class="small-note">식단·원산지를 바꾸면 거리와 확인 번호도 바뀌어요. 활동지 정답도 함께 바꿔 주세요.</p>
         <p class="small-note" id="tSaveNote"></p>
@@ -1131,7 +1133,7 @@ function spread(labels, minY, maxY){
   for (const side of [-1, 1]){
     const L = labels.filter(l => l.side===side).sort((a,b) => a.y - b.y);
     for (let pass=0; pass<4; pass++){
-      for (let i=1; i<L.length; i++){ const a = L[i-1], b = L[i]; if (b.y < a.y + a.h + 4) b.y = a.y + a.h + 4; }
+      for (let i=1; i<L.length; i++){ const a = L[i-1], b = L[i]; if (b.y < a.y + a.h + 10) b.y = a.y + a.h + 10; }
       const last = L[L.length-1]; if (last && last.y + last.h > maxY){ const over = last.y + last.h - maxY; for (const l of L) l.y -= over; }
       for (let i=0; i<L.length; i++) if (L[i].y < minY) L[i].y = minY;
     }
@@ -1243,21 +1245,20 @@ function viewTarget(list, multi){
     }
     layer.append(path);
     const side = x >= cx ? 1 : -1;
-    const lab = {it, x: side>0 ? Math.max(x+14, cx+100) : Math.min(x-14, cx-100), y: y - 44, w: 418, h: 88, side, px:x, py:y, col, extra};
+    const lab = {it, x: side>0 ? Math.max(x+14, cx+100) : Math.min(x-14, cx-100), y: y - 42, w: 450, h: 84, side, px:x, py:y, col, extra};
     labels.push(lab);
   }
   spread(labels, 8, VH - 8);
   for (const l of labels){
     const g = s('g', {class:'tlabel'});
-    if (Math.abs(l.y + 44 - l.py) > 8 || Math.abs(l.x - l.px) > 20) g.append(s('line', {x1:l.px, y1:l.py, x2:l.x, y2:l.y + 44, stroke:l.col, 'stroke-width':2, 'stroke-dasharray':'4 4'}));
+    if (Math.abs(l.y + 42 - l.py) > 8 || Math.abs(l.x - l.px) > 20) g.append(s('line', {x1:l.px, y1:l.py, x2:l.x, y2:l.y + 42, stroke:l.col, 'stroke-width':2, 'stroke-dasharray':'4 4'}));
     if (l.side<0 && l.x - l.w < 4) l.x = l.w + 4;
     if (l.side>0 && l.x + l.w > VW - 4) l.x = VW - 4 - l.w;
     const tx = l.side>0 ? l.x + 68 : l.x - 68, anchor = l.side>0 ? 'start' : 'end';
     g.append(s('rect', {x: l.side>0 ? l.x - 4 : l.x - l.w + 4, y: l.y - 2, width: l.w, height: l.h, rx:12, fill:'#fff', opacity:.86}));
-    g.append(foodImg(l.it.file, l.side>0 ? l.x : l.x - 62, l.y + 6, 62, l.it.name));
-    g.append(stext({x:tx, y:l.y + 27, 'text-anchor':anchor, 'font-size':32, 'font-weight':800, fill:'#1F3D17'}, `${l.it.name} · 약 ${comma(l.it.km)}km`));
-    g.append(stext({x:tx, y:l.y + 55, 'text-anchor':anchor, 'font-size':30, 'font-weight':700, fill:'#4b5a44'}, l.it.origin));
-    if (l.it.menu) g.append(stext({x:tx, y:l.y + 82, 'text-anchor':anchor, 'font-size':30, 'font-weight':600, fill:'#4b5a44'}, l.it.menu));
+    g.append(foodImg(l.it.file, l.side>0 ? l.x : l.x - 62, l.y + 11, 62, l.it.name));
+    g.append(stext({x:tx, y:l.y + 34, 'text-anchor':anchor, 'font-size':32, 'font-weight':800, fill:'#1F3D17'}, `${l.it.name} · 약 ${comma(l.it.km)}km`));
+    g.append(stext({x:tx, y:l.y + 70, 'text-anchor':anchor, 'font-size':26, 'font-weight':700, fill:'#4b5a44'}, l.it.origin + (l.it.menu ? ' · ' + l.it.menu : '')));
     top.append(g, ...l.extra);
     steps.push({path: layer.querySelector(`[data-name="${l.it.name}"]`), show:[g, ...l.extra]});
   }
@@ -1550,6 +1551,18 @@ $('tLLok').onclick = () => {
   S.lat = la; S.lon = lo; saveS(); renderTeacher(); toast('학교 위치를 바꿨어요');
 };
 $('tDefault').onclick = () => { S = structuredClone(DEFAULT); saveS(); renderTeacher(); toast('12월 예시 식단으로 되돌렸어요'); };
+// 태블릿용 주소: 지금 앱 주소 끝에 #자료 코드를 붙임 → 태블릿에서 열면 같은 식단으로 맞춰짐
+function tabletLink(){ return location.origin + location.pathname + '#' + makeCode(); }
+$('tLink').onclick = () => {
+  const url = tabletLink();
+  SND.click();
+  modal(box => box.append(h('h3', {}, '태블릿용 주소'), h('textarea', {class:'code-area', readonly:true, id:'linkOut', rows:'4'}, url),
+    h('p', {class:'small-note'}, '학급 알림(클래스팅·하이클래스 등)에 붙여 넣고, 모둠 태블릿에서 이 주소를 눌러 열어요. 주소가 길어도 괜찮아요.'),
+    h('div', {class:'row', style:'justify-content:center'},
+      h('button', {type:'button', class:'itda-btn small', id:'linkCopy', onclick(){ try { navigator.clipboard.writeText(url).then(() => toast('주소를 복사했어요'), () => fallbackCopy(url)); } catch(e){ fallbackCopy(url); } }}, '복사하기'),
+      h('button', {type:'button', class:'itda-btn itda-btn--light small', onclick: closeModal}, '닫기'))));
+  try { navigator.clipboard.writeText(url).then(() => toast('주소를 복사했어요'), () => {}); } catch(e){}
+};
 $('tMake').onclick = () => {
   const code = makeCode();
   modal(box => box.append(h('h3', {}, '자료 코드'), h('textarea', {class:'code-area', readonly:true, id:'codeOut', rows:'5'}, code),
@@ -1642,7 +1655,7 @@ loadS();
 (function fromHash(){ const t = decodeURIComponent(location.hash.slice(1)); if (!t) return; const o = parseCode(t); if (o){ S = o; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} setTimeout(() => toast('자료 코드대로 식단을 맞췄어요'), 400); } })();
 document.addEventListener('pointerdown', () => ac(), {once:true});
 if (new URLSearchParams(location.search).get('check')==='1') go('check'); else go('home');
-window.DBG = {items, graphs, answerCells, confirmCode, readConfirm, makeCode, parseCode, go, get W(){ return W; }, get S(){ return S; }, startWork, pictoCount, bearing, renderWork, BD};
+window.DBG = {tabletLink, items, graphs, answerCells, confirmCode, readConfirm, makeCode, parseCode, go, get W(){ return W; }, get S(){ return S; }, startWork, pictoCount, bearing, renderWork, BD};
 </script>
 </body>
 </html>
