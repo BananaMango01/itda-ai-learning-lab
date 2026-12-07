@@ -245,3 +245,28 @@ const P=[
        ["수업용 웹앱",[{n:"불편 아이디어 은행",sub:"2·3차시 · 전자칠판 카드 모으기와 스티커 투표",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/idea-bank/"},{n:"앱 디자인 랩의 테스트 사용자",sub:"3차시 · 미조우 챗봇",ext:"https://mizou.com/preview-bot?ID=172476",shot:"materials/hi-3/shots/chatbot-tester.jpg",shotCap:"실제 대화 · 닫힌 질문 → 열린 질문 → 진짜 2학년에게 확인하기",extMsg:"미조우(Mizou)로 만든 면담 연습 챗봇이에요. 가상의 2학년·4학년 사용자가 닫힌 질문에는 짧게, 열린 질문에는 길게 답해요. 미조우 누리집에서 열려요. 학생은 수업 때 선생님이 New Session으로 만든 링크로 들어가요."},{n:"앱 디자인 랩 연구 일지",sub:"6~10차시 · 모둠 크롬북 버전 기록",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/lab-log/"},{n:"사용자 테스트 피드백 보드",sub:"7~9차시 · 협력 학급 써 보기와 결과 암호",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/feedback-board/"},{n:"우리들의 앱 박람회",sub:"10차시 · 전자칠판 발표 부스와 시상식",url:"https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/app-fair/"}]],
        ["수업 결과물",[]]]}
 ];
+
+const ETHICS={res:[
+       ["수업 자료",[{n:"저학년 01차시 · 화면 속 세상 여행",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/01/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"저학년 02차시 · 개찰구 놀이",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/02/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"저학년 03차시 · 우리 반 약속 승차권",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/03/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"중학년 01차시 · 나의 디지털 발자국",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/04/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"중학년 02차시 · 생각 먼저 정거장",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/05/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"중학년 03차시 · 약속 승차권 포스터",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/06/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"고학년 01차시 · AI와 나, 어디까지?",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/07/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"고학년 02차시 · 추천의 비밀 실험실",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/08/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"고학년 03차시 · AI 맡김 판정소",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/09/${String(k+1).padStart(2,"0")}.jpg`)},
+        {n:"고학년 04차시 · 규칙을 카드뉴스로",sub:"수업용 슬라이드 15장",img:Array.from({length:15},(_,k)=>`materials/ethics/lessons/10/${String(k+1).padStart(2,"0")}.jpg`)}],"저·중·고 10차시 수업용 슬라이드(차시마다 15장)"],
+       ["학생 활동지",[{n:"③-1 화면 속 세상 여행 지도 (저학년 1차시)",img:["materials/ethics/sheets/p-01.jpg"],tImg:["materials/ethics/teacher/p-02.jpg"]},
+        {n:"③-2 개찰구 약속 카드 (저학년 2차시)",img:["materials/ethics/sheets/p-02.jpg"],tImg:["materials/ethics/teacher/p-03.jpg"]},
+        {n:"③-3 우리 반 약속 승차권 (저학년 3차시)",img:["materials/ethics/sheets/p-03.jpg"],tImg:["materials/ethics/teacher/p-04.jpg"]},
+        {n:"③-4 나의 디지털 발자국 지도 (중학년 1차시)",img:["materials/ethics/sheets/p-04.jpg"],tImg:["materials/ethics/teacher/p-05.jpg"]},
+        {n:"③-5 생각 먼저 정거장 기록지 (중학년 2차시 · 과정중심평가 1)",img:["materials/ethics/sheets/p-05.jpg","materials/ethics/sheets/p-06.jpg"],tImg:["materials/ethics/teacher/p-06.jpg","materials/ethics/teacher/p-07.jpg","materials/ethics/teacher/p-08.jpg"]},
+        {n:"③-6 캠페인 포스터 설계도 (중학년 3차시)",img:["materials/ethics/sheets/p-07.jpg"],tImg:["materials/ethics/teacher/p-09.jpg"]},
+        {n:"③-7 AI와 나, 어디까지? 질문 카드 (고학년 1차시)",img:["materials/ethics/sheets/p-08.jpg"],tImg:["materials/ethics/teacher/p-10.jpg"]},
+        {n:"③-8 추천의 비밀 탐구지 (고학년 2차시)",img:["materials/ethics/sheets/p-09.jpg"],tImg:["materials/ethics/teacher/p-11.jpg"]},
+        {n:"③-9 AI 맡김 판정 기록지 (고학년 3차시 · 과정중심평가 2)",img:["materials/ethics/sheets/p-10.jpg","materials/ethics/sheets/p-11.jpg"],tImg:["materials/ethics/teacher/p-12.jpg","materials/ethics/teacher/p-13.jpg","materials/ethics/teacher/p-14.jpg"]},
+        {n:"③-10 카드뉴스 설계도 (고학년 4차시)",img:["materials/ethics/sheets/p-12.jpg"],tImg:["materials/ethics/teacher/p-15.jpg"]},
+        {n:"교사용 안내와 부록",sub:"교사용 활동지 쓰는 법 · 선생님 한마디 맞춤형 피드백 문장 모음",img:["materials/ethics/teacher/p-01.jpg","materials/ethics/teacher/p-16.jpg","materials/ethics/teacher/p-17.jpg"]}],"활동지 10개 · 학생용과 교사용 해설(예시 답안·지도 방법·피드백)을 나란히"],
+       ["수업용 웹앱",[{n:"생각 먼저 정거장",sub:"중학년 2차시 · 미조우 챗봇",ext:"https://mizou.com/preview-bot?ID=173276",shot:"materials/ethics/shots/chatbot-think-first.jpg",shotCap:"실제 대화 · 이음이 말 속에 일부러 섞은 틀린 문장을 찾아 짚기",extMsg:"미조우(Mizou)로 만든 AI 안내원 이음이 챗봇이에요. 모둠이 해결 방안을 먼저 말해야 의견을 말하고, 의견 속에 틀린 문장 하나를 일부러 섞어요. 미조우 누리집에서 열려요. 학생은 수업 때 선생님이 New Session으로 만든 링크로 들어가요."}],"「개찰구 놀이」 · 「추천의 비밀 실험실」 · 「AI 맡김 판정소」 준비 중"],
+       ["수업 결과물",[]]]};
