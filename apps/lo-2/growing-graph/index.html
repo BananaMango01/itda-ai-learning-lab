@@ -247,7 +247,7 @@ table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--f
 .q .itda-btn{min-height:64px;font-size:var(--fs-body);margin:0}
 .warn{background:#FFE9E6;border:3px solid var(--I);border-radius:var(--r-m);padding:.2em .7em;font-weight:800;font-size:var(--fs-small)}
 
-/* 인공지능 그래프 검사 */
+/* AI 그래프 검사 */
 .steps{display:flex;gap:clamp(6px,.6vw,20px);flex-wrap:wrap;margin-bottom:.4em}
 .step{appearance:none;cursor:pointer;display:flex;align-items:center;gap:.35em;min-height:64px;padding:.1em .8em .1em .3em;border:3px solid var(--brown);border-radius:999px;background:#fff;font-weight:800;font-size:var(--fs-small)}
 .step b{width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:#e3cf9c;color:var(--ink)}
@@ -616,7 +616,7 @@ const TABS=[
   {id:'lock',name:'자물쇠',when:'1차시',icon:'lock-closed',c:'#E2574C'},
   {id:'ev',name:'증거 모으기',when:'3차시',icon:'basket-full',c:'#E8A317'},
   {id:'graph',name:'그래프',when:'4차시',icon:'role-graph',c:'#2A9D8F'},
-  {id:'ai',name:'인공지능 그래프 검사',when:'5차시',icon:'stamp-diff',c:'#4D6BFF'},
+  {id:'ai',name:'AI 그래프 검사',when:'5차시',icon:'stamp-diff',c:'#4D6BFF'},
   {id:'case',name:'수사 번호',when:'6차시',icon:'market-map',c:'#8D5B3E'},
   {id:'mini',name:'꼬마 시장',when:'9차시',icon:'shop-1',c:'#B07A3B'},
   {id:'set',name:'설정',when:'선생님',icon:null,c:'#5b5d70'}
@@ -692,7 +692,7 @@ function lockStep(){
   } else {
     const src = D.useTeacher&&D.teacherImg ? D.teacherImg : A+'market-alley.webp';
     const apples = D.useTeacher&&D.teacherImg ? D.teacherApples : DEFAULT_APPLES;
-    const pic=`<div class="alley"><img src="${src}" alt="시장 골목 그림" draggable="false">${D.aiMark?'<span class="aimark">인공지능이 만든 그림</span>':''}</div>`;
+    const pic=`<div class="alley"><img src="${src}" alt="시장 골목 그림" draggable="false">${D.aiMark?'<span class="aimark">AI가 만든 그림</span>':''}</div>`;
     let ask='';
     if(i===3) ask=`<h1>무엇이 보여요?</h1><p style="margin:0">보이는 것을 말해 보아요. 다 말하면 선생님이 [다음]을 눌러요.</p><button class="itda-btn" id="nx" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">다음</button>`;
     if(i===4) ask=`<h1>사과는 몇 개 있어요?</h1><div class="numpad" style="width:100%">${Array.from({length:apples>10?21:11},(_,n)=>`<button class="nbtn" type="button" data-n="${n}">${n}</button>`).join('')}</div>`;
@@ -737,7 +737,7 @@ function openLetter(){
         <p>"아니야, 시장에는 생선이 제일 많아!"</p>
         <p>누구 말이 맞을까요? <span class="hl">짐작하지 말고 증거를 모아 세어 주세요.</span></p>
         <p>알아낸 것은 그래프 간판으로 꾸며 꼬마 시장에서 알려 주세요.</p>
-        <p>그리고 인공지능 탐정도 그래프를 그려 준대요. 그런데 그 그래프, 믿어도 될까요?</p>
+        <p>그리고 AI 탐정도 그래프를 그려 준대요. 그런데 그 그래프, 믿어도 될까요?</p>
         <p class="small">선생님이 쓴 이야기 편지예요.</p><p class="from">시장 탐정단 본부</p></div></div>`);
   LK.i=6; show(el, ()=>lockDone());
   cornerMomo('curious','짐작이 달라요! 탐정처럼 세어서 알아봐요!');
@@ -854,14 +854,14 @@ function graphQs(t){
 function bindQs(box){ box.querySelectorAll('.q').forEach(q=>q.querySelector('button').onclick=e=>{ const a=q.querySelector('.ans'); a.hidden=false; a.classList.add('pop'); e.currentTarget.remove(); SND.sparkle(); }); }
 
 /* =====================================================================
-   5차시 인공지능 그래프 검사 (활동지 ③-6 순서)
+   5차시 AI 그래프 검사 (활동지 ③-6 순서)
    ===================================================================== */
 let AIS=1;
 function aiTab(step){
   if(needData('ai')) return;
   if(step) AIS=step;
   if(!D.ai.vals) { D.ai.vals={fruit:null,veg:null,sea:null,snack:null}; }
-  const stepNames=['우리 그래프 다시 보기','인공지능 그래프 수 넣기','한 줄씩 같이 세기','검사 완료'];
+  const stepNames=['우리 그래프 다시 보기','AI 그래프 수 넣기','한 줄씩 같이 세기','검사 완료'];
   const allIn=KO.every(k=>D.ai.vals[k]!=null), allChecked=KO.every(k=>D.ai.checks[k]);
   const steps=`<div class="steps">${stepNames.map((s,i)=>`<button class="step ${AIS===i+1?'on':''} ${(i===1&&allIn)||(i===2&&allChecked)||(i===3&&D.ai.done)?'done':''}" type="button" data-s="${i+1}"><b>${i+1}</b>${s}</button>`).join('')}</div>`;
   let body='';
@@ -872,29 +872,29 @@ function aiTab(step){
           <p style="margin:0;font-size:var(--fs-body)">빨간 선 위로 올라온 줄만 반짝여요. <b>${D.ai.t}개는 들어가지 않아요.</b></p>
           <div class="row"><span style="font-weight:800">기준 수</span><span class="seg"><button type="button" id="tm" aria-label="기준 수 줄이기">−</button><button type="button" class="on" style="pointer-events:none">${D.ai.t}</button><button type="button" id="tp" aria-label="기준 수 늘리기">+</button></span></div>
           <p id="above" style="margin:0;font-size:var(--fs-strong);font-weight:800"></p></div>
-        <button class="itda-btn" id="nx" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">2. 인공지능 그래프 수 넣기</button>
+        <button class="itda-btn" id="nx" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">2. AI 그래프 수 넣기</button>
       </div></div>`;
   }
   if(AIS===2){
     const same=allIn&&KO.every(k=>D.ai.vals[k]===D.ev[k]);
-    body=`<p class="note" style="margin-bottom:.6em">선생님이 다른 창의 생성형 인공지능이 그린 그래프를 보고, 종류마다 ○ 수를 넣어요.</p>
+    body=`<p class="note" style="margin-bottom:.6em">선생님이 다른 창의 생성형 AI가 그린 그래프를 보고, 종류마다 ○ 수를 넣어요.</p>
       ${D.ai.changed?`<p class="changed">선생님이 바꾼 그래프예요 (${KINDS[D.ai.changed].name})</p>`:''}
-      <div class="ai-in">${KO.map(k=>`<div class="card" style="--c:${KINDS[k].c}"><span class="clip"></span>${itemImg(KIND_PICS[k][0])}<span style="color:${KINDS[k].c}">${KINDS[k].name}</span><button class="field ${D.ai.vals[k]!=null?'filled':''}" type="button" data-k="${k}" aria-label="인공지능 그래프 ${KINDS[k].name} 수">${D.ai.vals[k]??'?'}</button></div>`).join('')}</div>
+      <div class="ai-in">${KO.map(k=>`<div class="card" style="--c:${KINDS[k].c}"><span class="clip"></span>${itemImg(KIND_PICS[k][0])}<span style="color:${KINDS[k].c}">${KINDS[k].name}</span><button class="field ${D.ai.vals[k]!=null?'filled':''}" type="button" data-k="${k}" aria-label="AI 그래프 ${KINDS[k].name} 수">${D.ai.vals[k]??'?'}</button></div>`).join('')}</div>
       <div class="row" style="margin-top:.8em">
         <button class="itda-btn btn-paper" id="tchg" type="button" ${same&&!D.ai.changed?'':'disabled'}><img class="itda-btn__icon" src="../../_shared/ui/icon-settings.webp" alt="">선생님이 한 칸 바꾸기</button>
-        <span style="font-size:var(--fs-small)">인공지능 그래프가 모두 맞았을 때 한 종류를 1 바꿔, 검사할 거리를 만들어요.</span>
+        <span style="font-size:var(--fs-small)">AI 그래프가 모두 맞았을 때 한 종류를 1 바꿔, 검사할 거리를 만들어요.</span>
         <button class="itda-btn" id="nx" type="button" style="margin-left:auto" ${allIn?'':'disabled'}><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">3. 같이 세기</button></div>`;
   }
   if(AIS===3){
     if(!allIn){ AIS=2; return aiTab(); }
     body=`${D.ai.changed?`<p class="changed" style="margin-bottom:.5em">선생님이 바꾼 그래프예요</p>`:''}<div class="cmp" id="cmp">${KO.map(k=>aiRow(k)).join('')}</div>
-      <div class="row" style="margin-top:.6em"><span class="note">활동지 ③-6 인공지능 그래프 검사 기록지</span><button class="itda-btn" id="nx" type="button" style="margin-left:auto" ${allChecked?'':'disabled'}><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">4. 검사 완료</button></div>`;
+      <div class="row" style="margin-top:.6em"><span class="note">활동지 ③-6 AI 그래프 검사 기록지</span><button class="itda-btn" id="nx" type="button" style="margin-left:auto" ${allChecked?'':'disabled'}><img class="itda-btn__icon" src="../../_shared/ui/icon-next.webp" alt="">4. 검사 완료</button></div>`;
   }
   if(AIS===4){
     if(!allChecked){ AIS=3; return aiTab(); }
     body=aiDoneHTML();
   }
-  const el=pageEl(`${head('ai','인공지능 그래프 검사')}${steps}${body}`);
+  const el=pageEl(`${head('ai','AI 그래프 검사')}${steps}${body}`);
   show(el, ()=>{ if(AIS<4){ aiSkip(); } else go('case'); });
   el.querySelectorAll('.step').forEach(b=>b.onclick=()=>{ SND.click(); aiTab(+b.dataset.s); });
   const nx=el.querySelector('#nx'); if(nx) nx.onclick=()=>{ SND.click(); if(AIS===3){ D.ai.done=true; save(); } aiTab(AIS+1); };
@@ -908,8 +908,8 @@ function aiTab(step){
     el.querySelector('#tp').onclick=()=>{ if(D.ai.t<30){ D.ai.t++; save(); aiTab(); } };
   }
   if(AIS===2){
-    cornerMomo('basic','인공지능 그래프의 ○를 하나씩 세어 넣어요.');
-    el.querySelectorAll('.field[data-k]').forEach(f=>f.onclick=async()=>{ const k=f.dataset.k; const v=await keypad(`인공지능 그래프 · ${KINDS[k].name} ○ 수`, D.ai.vals[k], 99); if(v!=null){ D.ai.vals[k]=v; D.ai.checks={}; D.ai.done=false; save(); aiTab(); } });
+    cornerMomo('basic','AI 그래프의 ○를 하나씩 세어 넣어요.');
+    el.querySelectorAll('.field[data-k]').forEach(f=>f.onclick=async()=>{ const k=f.dataset.k; const v=await keypad(`AI 그래프 · ${KINDS[k].name} ○ 수`, D.ai.vals[k], 99); if(v!=null){ D.ai.vals[k]=v; D.ai.checks={}; D.ai.done=false; save(); aiTab(); } });
     el.querySelector('#tchg').onclick=()=>{
       const k=KO[rnd(0,3)]; const d = D.ai.vals[k]>0 && Math.random()<.5 ? -1 : 1; D.ai.vals[k]+=d; D.ai.changed=k; D.ai.checks={}; D.ai.done=false; save(); thud(); aiTab(); };
   }
@@ -930,12 +930,12 @@ function aiRow(k){
   return `<div class="crow" data-k="${k}" style="--c:${KINDS[k].c};--lc:${R>14?`calc(clamp(36px,2.3vw,96px) * ${(14/R).toFixed(3)})`:'clamp(36px,2.3vw,96px)'}">
     <span class="kn"><i></i>${KINDS[k].name}</span>
     <div class="lines"><div class="line"><em>우리 표</em><span class="cells">${cells(ours,'o')}</span><span class="cnt" data-w="o">${ck?ours:''}</span></div>
-      <div class="line"><em>인공지능 그래프</em><span class="cells">${cells(ai,'a')}</span><span class="cnt" data-w="a">${ck?ai:''}</span></div></div>
+      <div class="line"><em>AI 그래프</em><span class="cells">${cells(ai,'a')}</span><span class="cnt" data-w="a">${ck?ai:''}</span></div></div>
     <div class="acts">${ck?`<span class="verd">${stampHTML(ck==='same'?'stamp-same':'stamp-diff', ck==='same'?'T':'A','',false)}</span>`:`
       <button class="itda-btn btn-paper" data-a="count" type="button"><img class="itda-btn__icon" src="../../_shared/ui/icon-hand.webp" alt="">같이 세기</button>
       <button class="itda-btn btn-same" data-a="same" type="button" disabled>✔ 같아요</button>
       <button class="itda-btn btn-diff" data-a="diff" type="button" disabled>🔍 달라요</button>`}</div>
-    ${ck==='diff'?`<p class="bigsent">인공지능 그래프에는 ${iga(KINDS[k].name)} ${ai}개, 우리 표에는 ${ours}개예요.</p>`:''}
+    ${ck==='diff'?`<p class="bigsent">AI 그래프에는 ${iga(KINDS[k].name)} ${ai}개, 우리 표에는 ${ours}개예요.</p>`:''}
   </div>`;
 }
 function bindAiRows(el){
@@ -968,7 +968,7 @@ function aiDoneHTML(){
     <div class="done-stamp">${stampHTML('stamp-done','I','검사 완료')}</div>
     <div style="display:grid;gap:.4em"><p style="margin:0;font-size:var(--fs-screen);font-family:var(--font-title);font-weight:800">탐정 약속</p>
       <p style="margin:0;font-size:var(--fs-strong);font-weight:800"><span class="hl">숫자는 내 눈으로 세어 확인해요.</span></p>
-      <p style="margin:0;font-size:var(--fs-body)">${diffs.length?`인공지능 그래프에서 다른 곳: ${diffs.map(k=>KINDS[k].name).join(', ')}`:'인공지능 그래프가 우리 표와 모두 같았어요.'}</p></div></div>
+      <p style="margin:0;font-size:var(--fs-body)">${diffs.length?`AI 그래프에서 다른 곳: ${diffs.map(k=>KINDS[k].name).join(', ')}`:'AI 그래프가 우리 표와 모두 같았어요.'}</p></div></div>
     <h3 style="margin:.6em 0 .3em;font-size:var(--fs-strong)">확인 퀴즈</h3>
     <div class="qs" id="quiz">
       <div class="q" data-q="1"><span>1. 가장 많은 것은?</span><span class="row" style="margin-left:auto;gap:.3em">${KO.map(k=>`<button class="itda-btn btn-paper" type="button" data-v="${k}">${KINDS[k].name}</button>`).join('')}</span></div>
@@ -1093,13 +1093,13 @@ function setTab(){
       <div class="card"><span class="clip"></span><h3>시장 이름</h3><input type="text" id="mn" maxlength="16" value="${esc(D.marketName)}" aria-label="시장 이름">
         <h3>시장 골목 그림 (자물쇠 4~6)</h3>
         <p>선생님이 고른 그림은 이 기기 안에서만 읽어요. 고르지 않으면 앱에 들어 있는 기본 그림(사과 ${DEFAULT_APPLES}개)을 써요.</p>
-        <div class="alley prev">${D.useTeacher&&D.teacherImg?`<img src="${D.teacherImg}" alt="선생님 그림">`:`<img src="${A}market-alley.webp" alt="기본 그림">`}${D.aiMark?'<span class="aimark">인공지능이 만든 그림</span>':''}</div>
+        <div class="alley prev">${D.useTeacher&&D.teacherImg?`<img src="${D.teacherImg}" alt="선생님 그림">`:`<img src="${A}market-alley.webp" alt="기본 그림">`}${D.aiMark?'<span class="aimark">AI가 만든 그림</span>':''}</div>
         <div class="row"><label class="itda-btn filebtn"><img class="itda-btn__icon" src="../../_shared/ui/icon-star.webp" alt="">그림 고르기<input type="file" accept="image/*" id="file" aria-label="시장 골목 그림 파일 고르기"></label>
           <button class="itda-btn btn-paper" id="def" type="button">기본 그림 쓰기</button></div>
         <div class="row" style="font-weight:800">선생님 그림의 정답 사과 수 <button class="field filled" id="apl" type="button">${D.teacherApples}</button></div>
       </div>
       <div class="card"><span class="clip"></span><h3>표시와 소리</h3>
-        <button class="toggle" id="tAi" type="button" aria-pressed="${D.aiMark}"><i></i>'인공지능이 만든 그림' 표시</button>
+        <button class="toggle" id="tAi" type="button" aria-pressed="${D.aiMark}"><i></i>'AI가 만든 그림' 표시</button>
         <button class="toggle" id="tSnd" type="button" aria-pressed="${D.sound}"><i></i>소리</button>
         <h3 style="margin-top:.6em">기록</h3>
         <p>지금 기록: 증거 ${sum(D.ev)}개 · 수사 번호 ${Object.keys(D.cases.groups).length}모둠 · 꼬마 시장 가게 ${Object.keys(D.mini.shops).length}곳</p>
@@ -1119,7 +1119,7 @@ function setTab(){
   el.querySelector('#tAi').onclick=()=>{ D.aiMark=!D.aiMark; save(); SND.click(); setTab(); };
   el.querySelector('#tSnd').onclick=()=>{ D.sound=!D.sound; save(); syncSound(); setTab(); };
   el.querySelector('#wipe').onclick=()=>{
-    const o=overlay(`<h2>모든 기록을 지울까요?</h2><p>증거 모으기, 그래프, 인공지능 그래프 검사, 수사 번호, 꼬마 시장 기록이 모두 지워져요.</p><div class="row" style="justify-content:center"><button class="itda-btn btn-paper" data-a="no" type="button">그만두기</button><button class="itda-btn btn-danger" data-a="yes" type="button">지우기</button></div>`);
+    const o=overlay(`<h2>모든 기록을 지울까요?</h2><p>증거 모으기, 그래프, AI 그래프 검사, 수사 번호, 꼬마 시장 기록이 모두 지워져요.</p><div class="row" style="justify-content:center"><button class="itda-btn btn-paper" data-a="no" type="button">그만두기</button><button class="itda-btn btn-danger" data-a="yes" type="button">지우기</button></div>`);
     o.querySelector('[data-a=no]').onclick=closeOverlay;
     o.querySelector('[data-a=yes]').onclick=()=>{
       const o2=overlay(`<h2>정말 지울까요? (한 번 더 확인)</h2><p>지운 기록은 되살릴 수 없어요.</p><div class="row" style="justify-content:center"><button class="itda-btn btn-paper" data-a="no" type="button">그만두기</button><button class="itda-btn btn-danger" data-a="yes" type="button">네, 모두 지워요</button></div>`);
