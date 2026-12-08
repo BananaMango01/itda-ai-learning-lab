@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>니하오 헬로 반갑다 친구야 · 우리 반 노래</title><style>
+@font-face{font-family:"Jua";src:url("../../../apps/_shared/fonts/jua-400.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";src:url("../../../apps/_shared/fonts/pretendard-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Pretendard";src:url("../../../apps/_shared/fonts/pretendard-800.woff2") format("woff2");font-weight:800}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Pretendard,system-ui,sans-serif;background:#fbf5ea;color:#2b2b2b;display:flex;gap:22px;padding:22px;
+background-image:repeating-linear-gradient(135deg,#e2574c 0 14px,#fbf5ea 14px 28px,#2f5fb3 28px 42px,#fbf5ea 42px 56px);background-size:100% 10px;background-repeat:no-repeat;background-position:top}
+.left{flex:0 0 40%;overflow:auto;display:flex;flex-direction:column;gap:16px;min-width:300px}
+.card{background:#fff;border:2px solid #2b2b2b;border-radius:18px;padding:20px}
+.tag{display:inline-block;font:400 18px Jua;color:#fff;background:#3f8f5e;border-radius:999px;padding:4px 14px}
+h1{font:400 clamp(26px,3vw,40px)/1.25 Jua;margin:10px 0 4px}
+.mood{color:#666;margin:0 0 14px;font-size:17px}
+audio{width:100%;height:56px}
+.maker{border:3px dashed #e2574c;background:#fff4f2;border-radius:18px;padding:16px 18px}
+.maker b{display:block;font:400 24px Jua;color:#c9342a;margin-bottom:6px}
+.maker p{margin:4px 0;font-size:18px;line-height:1.5}
+.credit{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:18px}
+.credit dt{font-weight:800;color:#2f5fb3}.credit dd{margin:0}
+.other{font-size:16px;color:#2f5fb3}
+.sheet{flex:1;background:#fff;border:2px solid #2b2b2b;border-radius:18px;padding:22px 26px;overflow:auto;position:relative}
+.sheet h2{font:400 30px Jua;margin:0 0 2px}.sheet h2 em{font-style:normal;color:#e2574c}
+.from{color:#777;font-size:16px;margin:0 0 14px;border-bottom:1px dashed #9db0d6;padding-bottom:10px}
+.blk{margin:0 0 12px}.blk h3{display:inline-block;font:400 17px Jua;color:#fff;background:#2f5fb3;border-radius:8px;padding:2px 10px;margin:0 0 4px}
+.blk p{font:400 clamp(22px,2.3vw,30px)/1.55 Jua;margin:0;padding-left:6px;border-bottom:1px solid #e7dcc6}
+@media (max-width:820px){html,body{height:auto}body{flex-direction:column}.left{flex:none;overflow:visible}.sheet{overflow:visible}}
+</style></head><body>
+<div class="left">
+ <div class="card"><span class="tag">우리 반 노래</span><h1>니하오 헬로 반갑다 친구야</h1><p class="mood">밝고 통통 튀는 4박자 · 피아노와 실로폰</p>
+ <audio controls preload="metadata" src="song1.mp3"></audio></div>
+ <div class="maker"><b>노래는 선생님이 AI로 만들었어요</b>
+ <p>가락과 목소리는 <strong>선생님이 수노(Suno)</strong>로 만들었어요. 학생은 AI를 직접 쓰지 않았어요.</p>
+ <p>노랫말은 우리 반이 6차시 「우리 반 노랫말 짓기」에서 함께 지었어요.</p></div>
+ <div class="card"><dl class="credit"><dt>노랫말</dt><dd>우리 반 (2학년 1반)</dd><dt>노래 만들기</dt><dd>선생님 · AI로 만든 노래 (사용 서비스: 수노)</dd><dt>쓰임</dt><dd>8차시 「AI 노래 귀 기울여 듣기」에서 두 노래를 듣고 반이 함께 골라요.</dd></dl>
+ <p class="other">다른 노래: <a href="song2.html">올라 니하오 보고 싶었어</a></p></div>
+</div>
+<main class="sheet"><h2>우리 반 <em>노랫말</em> 가사지</h2><p class="from">학생 활동지 ③-6 「우리 반 노랫말 짓기」에서 모은 인사말 · 같이 놀자 · 마음 한 줄로 지은 노랫말</p><section class="blk"><h3>여는 노래</h3><p>안녕 안녕 우리는</p><p>2학년 1반 뽀로로 친구들</p><p>세계 친구 만나러</p><p>노래 편지 띄워요</p></section><section class="blk"><h3>1절</h3><p>니하오 헬로 반갑다 친구야</p><p>우리 같이 연날리기 하자</p></section><section class="blk"><h3>2절</h3><p>올라 나마스테 만나서 기뻐</p><p>우리 같이 줄넘기 하자</p></section><section class="blk"><h3>3절</h3><p>안녕 헬로 고마워 친구야</p><p>우리 같이 술래잡기 하자</p></section><section class="blk"><h3>닫는 노래</h3><p>말은 달라도 마음은 하나</p><p>우리는 모두 친구야</p></section></main>
+</body></html>
