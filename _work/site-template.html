@@ -421,6 +421,7 @@ header nav > a,.dd > a{display:inline-flex;align-items:center;line-height:1.2;he
 .v-tabs button{border:1.5px solid #ffffff44;background:#ffffff10;color:#fff;border-radius:12px;padding:7px 14px;font-family:var(--display);font-size:15px;cursor:pointer;text-align:left;line-height:1.25}
 .v-tabs button small{display:block;font-family:var(--sans);font-size:12px;color:#BAC6DA}
 .v-tabs button.on{background:#fff;color:var(--ink);border-color:#fff}.v-tabs button.on small{color:#5b6472}
+.v-tabs .v-grp{flex-basis:100%;margin:6px 0 -2px;font-family:var(--display);font-size:14px;color:#FFD66B;letter-spacing:.02em}.v-tabs .v-grp:first-child{margin-top:0}
 .v-ext{background:#fff;color:var(--ink);border-radius:16px;padding:32px 36px;max-width:520px;text-align:center}
 .v-ext b{display:block;font-family:var(--display);font-size:22px;margin-bottom:10px}.v-ext p{margin:0 0 18px;line-height:1.6}
 .v-ext .v-btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border:0;padding:10px 22px}
@@ -1110,6 +1111,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&full.classList.cont
 
 /* 자료 보기 창: 사이트 안에서만 보기(내려받기 단추 없음) */
 const viewer=document.getElementById("viewer"); let vG=null, vPages=[], vPage=0, vItem=0, vBack=null;
+/* 묶음 제목: 항목에 grp(예: "엔트리")를 달면 보기 창 단추 줄에서 grp가 바뀌는 곳마다 제목 줄이 생김. grp 없는 프로젝트는 그대로. */
 /* 자료 묶음: [종류, [{n, sub, img|url|ext, note, tImg, shot, shotCap}, ...]] — 같은 성격 자료는 한 단추로. tImg(교사용 쪽)가 있으면 학생용(img)과 나란히 보여 줌. ext(새 창 링크)에 shot(실제 화면 그림)이 있으면 왼쪽에 그림, 오른쪽에 설명·열기 */
 /* 자료 칸은 모든 프로젝트 공통: 윗줄 [교사] 수업 자료 · [학생] 활동지 · 수업용 웹앱 및 챗봇 / 아랫줄 학생 결과물 */
 const RES_SLOTS=[
@@ -1142,7 +1144,7 @@ function openViewer(g){
   const hasPair=isImg&&items.some(x=>x.tImg);
   viewer.innerHTML=`<div class="v-top"><div class="v-title"><small>${esc(t)}</small><b id="vName"></b></div>
     <div class="v-ctrl">${mixed?`<button type="button" class="v-btn v-img" data-v="-1">‹ 이전</button><span class="v-count v-img" id="vCount"></span><button type="button" class="v-btn v-img" data-v="1">다음 ›</button><a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`:isImg?(vPages.length>1?`<button type="button" class="v-btn" data-v="-1">‹ 이전</button><span class="v-count" id="vCount"></span><button type="button" class="v-btn" data-v="1">다음 ›</button>`:""):`<a class="v-btn" id="vOut" target="_blank" rel="noopener">새 창에서 열기 ↗</a>`}<button type="button" class="v-btn v-close" data-vclose>닫기 ✕</button></div></div>
-    ${items.length>1?`<div class="v-tabs" role="tablist">${items.map((x,k)=>`<button type="button" role="tab" data-vt="${k}">${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</button>`).join("")}</div>`:""}
+    ${items.length>1?`<div class="v-tabs" role="tablist">${items.map((x,k)=>`${x.grp&&(k===0||items[k-1].grp!==x.grp)?`<div class="v-grp" role="presentation">${esc(x.grp)}</div>`:""}<button type="button" role="tab" data-vt="${k}">${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:""}</button>`).join("")}</div>`:""}
     <div class="v-body" id="vBody">${isImg?(hasPair?`<div class="v-pair" id="vPair"><figure id="vFigS"><figcaption>학생용</figcaption><img id="vImg" alt="" draggable="false"></figure><figure class="t" id="vFigT"><figcaption>교사용 해설 (예시 답안·지도 방법·피드백)</figcaption><img id="vImgT" alt="" draggable="false"></figure></div>`:`<img id="vImg" alt="" draggable="false">`):""}</div>
     ${(isImg||mixed)&&vPages.length>2?`<div class="v-strip">${vPages.map((pg,i)=>`<button type="button" data-vp="${i}" aria-label="${i+1}쪽"><img src="${pg.src||pg.tsrc}" alt="" draggable="false" loading="lazy"></button>`).join("")}</div>`:""}
     <p class="v-note" id="vNote"></p>`;
