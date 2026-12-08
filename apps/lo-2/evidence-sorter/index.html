@@ -723,7 +723,7 @@ function t1Card(i, score){ clearTimers();
         </div>
         <div class="verdict" aria-live="polite"></div>
       </div>
-      ${momoHTML('curious','먼저 <b>자리에서</b> 손으로 ○ 또는 × 를 만들어요. 셋을 세면 손을 들어요!')}
+      ${momoHTML('curious','먼저 <b>자리에서</b> 손으로 ○ 또는 ×를 만들어요. 셋을 세면 손을 들어요!')}
     </div></section>`);
   const cd=el.querySelector('.countdown'), btns=[...el.querySelectorAll('.ox .itda-btn')];
   const seq=['3','2','1'];
@@ -1117,7 +1117,7 @@ function bonusCompare(){ clearTimers();
 function setupCount(L, acc){
   const el=L.el;
   el.querySelector('.shelf').remove(); el.querySelector('.baskets').remove();
-  el.querySelector('.lane-hint p').innerHTML='바구니를 하나씩 열고, 물건을 눌러 / 를 그어요.';
+  el.querySelector('.lane-hint p').innerHTML='바구니를 하나씩 열고, 물건을 눌러 / 표시를 그어요.';
   const box=h(`<div class="copen"><div class="ctabs">${KIND_ORDER.map(k=>`<button class="ctab" type="button" data-k="${k}" style="--c:${KINDS[k].c}">${img('basket-empty','','')}<span>${KINDS[k].name}</span><span class="v">?</span></button>`).join('')}</div>
     <div class="tray"></div></div>`);
   el.querySelector('.lane-hint').after(box);
