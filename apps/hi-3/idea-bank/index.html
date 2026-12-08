@@ -266,7 +266,13 @@ footer small{font-size:max(18px,calc(var(--fs-small)*.85));color:#4b6386}
 .team-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);flex:1;min-height:0}
 .src{display:flex;flex-direction:column;gap:10px;background:var(--paper);border-radius:var(--r-m);padding:10px;border:2px solid var(--sky)}
 .src h3{font-size:var(--fsm);margin:6px 0 0}
+.card-count{margin:0;padding:.4em .75em;border:2px solid var(--mint);border-radius:var(--r-m);background:#e7f8f3;color:var(--navy);font-size:var(--fsm);font-weight:800;overflow-wrap:anywhere}
+.card-count.short{background:#fff8e6;border-color:var(--gold)}
 .tcard{cursor:grab}
+.tcard.taken{background:#f7faff;border-color:var(--sky)}
+.tcard.taken .txt,.tcard.taken .meta,.tcard.taken .sheets{opacity:.45}
+.tcard .owner{display:flex;align-items:center;justify-content:flex-end;gap:.4em;margin:.8em 0 .35em;color:var(--navy);font-size:max(16px,calc(var(--fs-small)*.8*var(--k)));font-weight:800}
+.tcard .owner span:last-child{overflow-wrap:anywhere}
 .tcard.sel{outline:5px solid var(--orange);outline-offset:2px}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-content:start}
 .tslot{border:4px dashed var(--line);border-radius:var(--r-l);padding:10px;min-height:min(15vh,200px);display:flex;flex-direction:column;gap:8px;background:#fbfdff;transition:background .2s}
@@ -420,6 +426,17 @@ function normalize(o){
   for(const c of [1,2,3]){s.votes[c]=s.votes[c]||{};s.preds[c]=s.preds[c]||{};}
   s.cards=s.cards.filter(k=>k&&typeof k.text==='string'&&[1,2,3].includes(+k.cat)).map(k=>({id:String(k.id),text:k.text.slice(0,40),cat:+k.cat,who:k.who||'',when:k.when||'',where:k.where||'',src:k.src||'',n:Math.min(99,Math.max(1,+k.n||1)),ex:!!k.ex,t:+k.t||0}));
   s.vlog=Array.isArray(s.vlog)?s.vlog:[]; s.teams=s.teams||{}; s.got=Array.isArray(s.got)?s.got:[];
+  const teams={};
+  const assignedIds=new Set();
+  for(let g=1;g<=6;g++){
+    const id=s.teams[g];
+    if(id==null||id==='') continue;
+    const key=String(id);
+    if(assignedIds.has(key)) continue;
+    assignedIds.add(key);
+    teams[g]=key;
+  }
+  s.teams=teams;
   return s;
 }
 let S; try{S=normalize(JSON.parse(localStorage.getItem(KEY)))||fresh();}catch(e){S=fresh();}
@@ -791,17 +808,21 @@ function sortResult(){
 }
 
 /* ---------- 4. 모둠 불편 정하기 ---------- */
+function cardOwner(id){return Object.keys(S.teams).find(g=>S.teams[g]===id);}
 function rTeam(){
   const G=S.set.g; const assigned=Object.entries(S.teams).filter(([g])=>+g<=G);
+  const count=S.cards.length, needed=G*2, short=count<needed;
   const covered=c=>assigned.filter(([g,id])=>cardById(id)?.cat===c).map(([g])=>g);
   const allFull=Array.from({length:G},(_,i)=>i+1).every(g=>S.teams[g]&&cardById(S.teams[g]));
   return `<section class="screen">
-   <div class="shead"><h1>모둠 불편 정하기</h1><p class="note">투표 결과 카드를 모둠 칸으로 끌어 놓아요(모둠마다 1장). 카드를 누른 뒤 모둠 칸을 눌러도 돼요. 활동지 ③-3 1번 '우리 모둠이 맡은 불편'에 옮겨 적어요.</p><span class="didi-slot">${didiImg()}</span></div>
+   <div class="shead"><h1>모둠 불편 정하기</h1><p class="note">투표 결과 카드를 모둠 칸으로 끌어 놓아요. 모둠마다 1장, 한 카드는 한 모둠만 고를 수 있어요. 카드를 누른 뒤 모둠 칸을 눌러도 돼요. 활동지 ③-3 1번 '우리 모둠이 맡은 불편'에 옮겨 적어요.</p><span class="didi-slot">${didiImg()}</span></div>
+   <p class="card-count ${short?'short':''}">${short?`고를 카드가 ${needed-count}장 더 있으면 좋아요. 모둠마다 고를 거리가 넉넉해야 해요. (지금 ${count}장 / 모둠 ${G}개 × 2 = ${needed}장) 1번 '카드 넣기'에서 더 모아요.`:`카드 ${count}장 — 모둠 ${G}개가 넉넉하게 고를 수 있어요.`}</p>
    <div class="team-grid">
     <div class="src">${CATS.map(c=>{const tops=topIds(c.id); const cs=catCards(c.id).slice().sort((a,b)=>starsOf(c.id,b.id)-starsOf(c.id,a.id)||b.n-a.n);
-      return `<h3 class="cat-pill" style="color:var(--navy)">${catIco(c.id)}${c.no} ${c.name}</h3>${cs.length?cs.map(k=>`<div class="acard tcard ${T.selTeam===k.id?'sel':''} ${tops.includes(k.id)?'lit':''}" data-id="${k.id}" style="${tops.includes(k.id)?'border-color:var(--gold);box-shadow:0 0 0 4px rgb(224 165 38/.4)':''}"><span class="dots"><i></i><i></i><i></i></span>
+      return `<h3 class="cat-pill" style="color:var(--navy)">${catIco(c.id)}${c.no} ${c.name}</h3>${cs.length?cs.map(k=>{const owner=cardOwner(k.id);return `<div class="acard tcard ${owner?'taken':''} ${T.selTeam===k.id?'sel':''} ${tops.includes(k.id)?'lit':''}" data-id="${k.id}" style="${tops.includes(k.id)?'border-color:var(--gold);box-shadow:0 0 0 4px rgb(224 165 38/.4)':''}"><span class="dots"><i></i><i></i><i></i></span>
         <span class="sheets" style="background:var(--navy)"><img src="${UI}icon-star.webp" alt="별" style="width:1em;height:1em;vertical-align:-.12em"> ${starsOf(c.id,k.id)}</span>${tops.includes(k.id)?`<svg class="hex" style="position:absolute;left:-12px;top:-16px;width:1.5em;height:1.5em" viewBox="0 0 60 60" role="img" aria-label="1등"><use href="#ic-hex"/><text x="30" y="39" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">1</text></svg>`:''}
-        <p class="txt">${esc(k.text)}</p><div class="meta"><span class="mchip">${esc(k.who)}</span><span class="mchip">같은 답 ${k.n}장</span></div></div>`).join(''):'<p class="empty">카드가 없어요.</p>'}`;}).join('')}</div>
+        ${owner?`<span class="owner">${flag(+owner)}<span>${owner}모둠이 골랐어요</span></span>`:''}
+        <p class="txt">${esc(k.text)}</p><div class="meta"><span class="mchip">${esc(k.who)}</span><span class="mchip">같은 답 ${k.n}장</span></div></div>`;}).join(''):'<p class="empty">카드가 없어요.</p>'}`;}).join('')}</div>
     <div style="display:flex;flex-direction:column;gap:var(--gap)">
      <div class="slots">${Array.from({length:G},(_,i)=>i+1).map(g=>{const k=cardById(S.teams[g]); return `<div class="tslot ${k?'full':''}" data-g="${g}" role="button" tabindex="0" aria-label="${g}모둠 칸">
         <div class="sname">${flag(g)}${g}모둠${k?`<button class="itda-btn itda-btn--light sm clear" data-act="clearSlot" data-g="${g}" style="margin-bottom:6px">비우기</button>`:''}</div>
@@ -813,11 +834,27 @@ function rTeam(){
    </div></section>`;
 }
 after.team=()=>{
-  document.querySelectorAll('.tcard').forEach(el=>dragify(el,{targets:'.tslot',onDrop:t=>assign(+t.dataset.g,el.dataset.id),onTap:()=>{T.selTeam=T.selTeam===el.dataset.id?null:el.dataset.id;SND.click();render();if(T.selTeam)toast('이제 모둠 칸을 눌러요.');}}));
+  document.querySelectorAll('.tcard').forEach(el=>dragify(el,{targets:'.tslot',onDrop:t=>assign(+t.dataset.g,el.dataset.id),onTap:()=>{
+    const owner=cardOwner(el.dataset.id);
+    if(owner){warnTaken(owner);return;}
+    T.selTeam=T.selTeam===el.dataset.id?null:el.dataset.id;
+    SND.click();render();if(T.selTeam)toast('이제 모둠 칸을 눌러요.');
+  }}));
   document.querySelectorAll('.tslot').forEach(el=>{const f=e=>{if(e.target.closest('[data-act]'))return; if(T.selTeam){assign(+el.dataset.g,T.selTeam);}};
     el.addEventListener('click',f); el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e);}});});
 };
-function assign(g,id){S.teams[g]=id; T.selTeam=null; save(); SND.coin(); didi('joy'); render(); toast(`${g}모둠이 맡을 불편을 정했어요.`);}
+function warnTaken(owner){
+  T.selTeam=null;
+  document.querySelector('.tcard.sel')?.classList.remove('sel');
+  SND.oops(); didi('oops'); toast(`이미 ${owner}모둠이 고른 카드예요. 다른 카드를 골라요.`,true);
+}
+function assign(g,id){
+  const owner=cardOwner(id);
+  if(owner){
+    if(+owner!==g) warnTaken(owner);
+    return;
+  }
+  S.teams[g]=id; T.selTeam=null; save(); SND.coin(); didi('joy'); render(); toast(`${g}모둠이 맡을 불편을 정했어요.`);}
 function sheetView(){
   const G=S.set.g; let h='';
   for(let g=1;g<=G;g++){const k=cardById(S.teams[g]); const top=k?topIds(k.cat).map(cardById).filter(Boolean):[];
