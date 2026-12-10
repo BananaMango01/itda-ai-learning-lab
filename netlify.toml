@@ -20,3 +20,14 @@
   status = 404
   force = true
 
+
+# 그림은 하루 동안 기기에 저장해 두고 다시 받지 않게(두 번째부터 빨라짐)
+[[headers]]
+  for = "/materials/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
