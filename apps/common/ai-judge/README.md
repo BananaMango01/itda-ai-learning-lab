@@ -1,6 +1,6 @@
 # AI 맡김 판정소 (공통 프로젝트 「잇:다 노선의 약속 승차권」)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/common/ai-judge/
+주소: https://itda-ai-learning-lab.netlify.app/apps/common/ai-judge/
 
 6학년 모둠이 상황 카드 8장을 네 문(내가 할 일 / AI와 함께, 표시하고 / AI에게 맡겨도 좋아요 / 멈춤)으로 판정하고
 까닭 낱말을 고르면 '판정 번호'가 나오고, 전자칠판에서 모든 모둠 번호를 모아 의견이 갈린 카드를 찾아 토론하는 앱입니다.

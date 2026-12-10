@@ -1,6 +1,6 @@
 # 우리들의 앱 박람회 (hi-3 · 앱 디자인 랩)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/app-fair/
+주소: https://itda-ai-learning-lab.netlify.app/apps/hi-3/app-fair/
 
 10차시 앱 박람회에서 전자칠판에 모둠 부스를 펼쳐 놓고, 모둠마다 정해진 시간 안에 '영상 → 시연 → 질문' 순서로 발표합니다. 관람객이 응원 스티커와 한 줄 의견을 남기면, 끝에 모든 모둠이 상을 하나씩 받습니다.
 

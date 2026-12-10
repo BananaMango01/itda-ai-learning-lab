@@ -1,6 +1,6 @@
 # 추천의 비밀 실험실 (공통 프로젝트 「잇:다 노선의 약속 승차권」)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/common/recommend-lab/
+주소: https://itda-ai-learning-lab.netlify.app/apps/common/recommend-lab/
 
 6학년이 그림 카드로 된 가짜 영상 목록에서 영상을 하나씩 고르면, 앱 안의 단순한 추천 규칙이 목록을 바꾸어
 한쪽으로 쏠리는 모습을 눈으로 보고, 기록하고, 규칙을 바꿔 비교하는 실험 앱입니다.

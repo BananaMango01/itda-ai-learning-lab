@@ -1,0 +1,13 @@
+# 잇:다 AI 러닝랩 — 검색과 AI 학습용 수집을 모두 거부합니다.
+# (메신저 링크 미리보기만 허용)
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: *
+Disallow: /

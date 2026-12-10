@@ -9,7 +9,7 @@
 
 1. 여는 법:
    - 저장소 폴더에서 `python3 -m http.server`를 켠 뒤 `http://localhost:8000/apps/_shared/tools/make-title.html`
-   - 또는 배포 주소 `https://bananamango01.github.io/itda-ai-learning-lab/apps/_shared/tools/make-title.html`
+   - 또는 배포 주소 `https://itda-ai-learning-lab.netlify.app/apps/_shared/tools/make-title.html`
 2. 정할 것:
 
    | 칸 | 설명 |

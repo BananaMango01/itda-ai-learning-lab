@@ -1,6 +1,6 @@
 # 사용자 테스트 피드백 보드 (hi-3 · 앱 디자인 랩)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/feedback-board/
+주소: https://itda-ai-learning-lab.netlify.app/apps/hi-3/feedback-board/
 
 6학년이 만든 앱을 다른 학년 친구(주로 2학년)가 써 본 뒤, 글을 쓰지 않고 표정·그림·말 카드만 눌러 의견을 남깁니다. 앱이 서버 없이 '피드백 번호 + 결과 암호'를 만들고, 6학년 연구원은 그 번호를 넣어 결과를 그래프로 봅니다.
 

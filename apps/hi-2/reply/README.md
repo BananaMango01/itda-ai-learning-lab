@@ -1,7 +1,7 @@
 # 안용복의 답장 — 설명하는 글 피드백 카드 만들기 (교사용)
 
 「동래 사람 안용복과 펼치는 우리 반 독도 안내 책」 7차시 수업 전에 **선생님 혼자** 쓰는 앱입니다.
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-2/reply/
+주소: https://itda-ai-learning-lab.netlify.app/apps/hi-2/reply/
 
 - 이 앱은 AI나 바깥 서버를 부르지 않습니다. 선생님이 쓰는 AI(예: 학교 계정 제미나이)에 붙여 넣을 **요청 글**만 만들어 줍니다.
 - 학생 이름은 받지 않습니다. **학생 번호와 모둠**만 씁니다.

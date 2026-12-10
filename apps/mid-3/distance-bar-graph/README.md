@@ -1,6 +1,6 @@
 # 거리 막대 직접 그리기 (푸드 마일리지 탐사대 · 웹앱 ②)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/mid-3/distance-bar-graph/
+주소: https://itda-ai-learning-lab.netlify.app/apps/mid-3/distance-bar-graph/
 
 모둠마다 **다른 하루 급식 식단**을 맡아, 그 식단의 메뉴별 대표 재료가 우리 학교까지 온 거리를 태블릿에서 막대그래프로 직접 그려요.
 다 그린 뒤에는 막대를 그림 그래프 3가지(거리 과녁 / 그림그래프 / 지도 화살표)로 바꿔 볼 수 있어요.

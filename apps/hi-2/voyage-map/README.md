@@ -1,7 +1,7 @@
 # 안용복의 뱃길 지도 (hi-2 · 5학년 사회)
 
 「동래 사람 안용복과 펼치는 우리 반 독도 안내 책」 프로젝트의 웹앱입니다.
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-2/voyage-map/
+주소: https://itda-ai-learning-lab.netlify.app/apps/hi-2/voyage-map/
 
 ## 1. 쓰는 차시
 

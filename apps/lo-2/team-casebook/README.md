@@ -1,6 +1,6 @@
 # 모둠 수사 수첩 (lo-2 · 시장 탐정단의 그래프 수사 일지 · 6차시)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/lo-2/team-casebook/
+주소: https://itda-ai-learning-lab.netlify.app/apps/lo-2/team-casebook/
 
 모둠 태블릿(크롬북도) 하나를 4명 안팎이 함께 쓰는 앱입니다. 아무것도 저장하지 않습니다(공용 기기).
 

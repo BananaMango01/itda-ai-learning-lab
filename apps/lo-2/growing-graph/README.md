@@ -1,6 +1,6 @@
 # 쑥쑥 자라는 그래프 수사판 (lo-2 · 시장 탐정단의 그래프 수사 일지)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/lo-2/growing-graph/
+주소: https://itda-ai-learning-lab.netlify.app/apps/lo-2/growing-graph/
 
 선생님이 수업마다 전자칠판에서 여는 반 전체 수사판입니다. 위쪽 탭은 다음과 같습니다.
 

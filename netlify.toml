@@ -1,0 +1,22 @@
+# 잇:다 AI 러닝랩 — Netlify 설정
+# 그대로 올리는 사이트라 빌드 명령이 없다.
+[build]
+  publish = "."
+  command = "echo 'no build'"
+  # 크레딧 아끼기: 커밋 메시지에 [deploy] 가 있을 때만 새로 배포한다.
+  # (없으면 0으로 끝나 배포를 건너뜀)
+  ignore = "git log -1 --pretty=%B | grep -qF '[deploy]' && exit 1 || exit 0"
+
+# 검색·AI 수집 거부 표시를 모든 파일에 붙인다.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, noimageindex, nosnippet, noai, noimageai"
+
+# 작업용 파일은 사이트에 보이지 않게
+[[redirects]]
+  from = "/_work/*"
+  to = "/404.html"
+  status = 404
+  force = true
+

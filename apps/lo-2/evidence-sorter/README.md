@@ -1,6 +1,6 @@
 # 증거 분류함 (lo-2 · 시장 탐정단의 그래프 수사 일지 · 2차시)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/lo-2/evidence-sorter/
+주소: https://itda-ai-learning-lab.netlify.app/apps/lo-2/evidence-sorter/
 
 전자칠판용 웹앱입니다. 2차시 「증거 분류 훈련소」(T 찾다)에서 씁니다.
 - 칠판을 2~4칸으로 나눠 여러 모둠이 동시에 분류합니다. 기본은 6모둠 · 3칸 · 2판입니다.

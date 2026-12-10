@@ -1,6 +1,6 @@
 # 태풍 대비 앱 공방 (hi-1 · 우리 가족을 지키는 태풍 대비 앱 프로젝트)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-1/app-workshop/
+주소: https://itda-ai-learning-lab.netlify.app/apps/hi-1/app-workshop/
 
 모둠이 **가족 상황 카드**와 **앱 콘셉트**를 고르면, 캔바 AI의 **캔바 코드**에 그대로 붙여 넣을 '앱 만들기 프롬프트'를 만들어 주는 앱이에요.
 이 앱은 AI를 부르지 않아요(인터넷 요청 없음). 학생 이름은 받지 않고 반·모둠만 받아요. 고른 내용은 그 기기 안에만 저장돼요.

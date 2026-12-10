@@ -1,6 +1,6 @@
 # 느리미의 식판 이동 거리 지도 (푸드 마일리지 탐사대 · 웹앱 ①)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/mid-3/food-distance-map/
+주소: https://itda-ai-learning-lab.netlify.app/apps/mid-3/food-distance-map/
 
 급식 식판의 재료를 누르면 그 재료가 자란 곳(원산지)에서 우리 학교까지 길이 지도 위에 그어지고, 직선거리 어림값이 나와요.
 AI를 쓰지 않고, 인터넷에서 아무것도 불러오지 않아요. 학생 이름이나 개인정보는 받지 않아요.

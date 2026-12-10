@@ -1,6 +1,6 @@
 # 불편 아이디어 은행 (hi-3 · 앱 디자인 랩)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/idea-bank/
+주소: https://itda-ai-learning-lab.netlify.app/apps/hi-3/idea-bank/
 
 6학년 동아리 '앱 디자인 랩 연구원'들이 설문 쪽지·QR 설문·면담에서 모은 '학교 안의 불편'을 카드로 저금하고, 세 갈래로 나누어 보고, 스티커 투표로 모둠마다 해결할 불편 하나를 고르는 전자칠판 앱입니다.
 

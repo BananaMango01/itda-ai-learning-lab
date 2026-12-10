@@ -1,6 +1,6 @@
 # 앱 디자인 랩 연구 일지 (hi-3 · 앱 디자인 랩)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/hi-3/lab-log/
+주소: https://itda-ai-learning-lab.netlify.app/apps/hi-3/lab-log/
 
 모둠이 만든 앱이 1.0 → 2.0 → 3.0으로 자라는 과정을 '누구의 말 → 무엇을 고쳤나 → 왜'로 기록합니다. 버전 계단이 한 칸씩 올라가고, 10차시 앱 박람회 발표 자료로 씁니다.
 

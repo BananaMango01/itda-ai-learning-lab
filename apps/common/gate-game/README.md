@@ -1,6 +1,6 @@
 # 개찰구 놀이 (공통 프로젝트 「잇:다 노선의 약속 승차권」)
 
-주소: https://bananamango01.github.io/itda-ai-learning-lab/apps/common/gate-game/
+주소: https://itda-ai-learning-lab.netlify.app/apps/common/gate-game/
 
 2학년 반 전체가 두 팀(라일락 열차·민트 열차)으로 나뉘어, 상황 카드를
 '선생님과 함께 / 혼자 해도 돼요 / 멈춰요' 세 개의 개찰구 문으로 보내며 디지털 약속을 익히는 놀이입니다.
